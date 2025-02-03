@@ -17,16 +17,19 @@
 
 
 ## General Information
-- Programmers: Aidan Vickers, Bruce Homoya, Jennifer Imafidon, Rudy Garcilazo, Ally Imperial 
+Programmers: Aidan Vickers, Bruce Homoya, Jennifer Imafidon, Rudy Garcilazo, Ally Imperial 
 
-- What problem does it (intend to) solve?
+What problem does it (intend to) solve?
+
 - The problem we intend to solve is for an easier and more enjoyable way to find recipes and create new meals. Many recipe websites and apps tend to be convoluted or monotonous, ensuring our goal is to combine the interactiveness of a dating app like Tinder and integrate different food and recipes for many users to try.
 
 
-- What is the purpose of your project?
+What is the purpose of your project?
+
 - We are creating a food app that functions “similarly” to Tinder, from a functionality standpoint. This app would allow users to swipe through different recipes, saving liked recipes, and adding them to a list. 
 
-- Who you’re doing it for, your audience (may be the same as the previous question)?
+Who you’re doing it for, your audience (may be the same as the previous question)?
+
 - Our project is designed for college students and young adults who struggle with deciding what meals to cook at home. We will offer a swipe-based experience, making meal selection engaging and effortless.
 
 
@@ -42,8 +45,7 @@ List the ready features here:
 
 - Log In/Profile Feature
 - Tinder Card Swipes (left or right)
-- Awesome feature 3
-
+- Storing meals once matched (swiped right to like)
 
 ## Screenshots
 ![Example screenshot](./img/screenshot.png)
@@ -58,9 +60,9 @@ List the ready features here:
 
 ## Usage
 How does one go about using it?
+
 - It will be usable on web and on mobile. 
 
-`write-your-code-here`
 
 
 ## Project Status
