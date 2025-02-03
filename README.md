@@ -38,6 +38,8 @@
 
 ## Features
 List the ready features here:
+
+
 - Log In/Profile Feature
 - Tinder Card Swipes (left or right)
 - Awesome feature 3
@@ -69,6 +71,8 @@ Project is: _in progress_ .
 Include areas you believe need improvement / could be improved. Also add TODOs for future development.
 
 To do:
+
+
 - Matched Meals: Storing favorable meals when swiped right
 - User Story: As a user, I want to be able to access the meals that I like in the future
 
