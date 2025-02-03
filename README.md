@@ -1,6 +1,6 @@
-# Project Name
-> Outline a brief description of your project.
-> Live demo [_here_](https://www.example.com). <!-- If you have the project hosted somewhere, include the link here. -->
+# Cardassians: Food Tinder
+> A Food Dating App where you can like or dislike meals with a simple swipe, left or right!
+> Live demo: TBD
 
 ## Table of Contents
 * [General Info](#general-information)
@@ -17,23 +17,29 @@
 
 
 ## General Information
-- Provide general information about your project here.
+- Programmers: Aidan Vickers, Bruce Homoya, Jennifer Imafidon, Rudy Garcilazo, Ally Imperial 
+
 - What problem does it (intend to) solve?
+- The problem we intend to solve is for an easier and more enjoyable way to find recipes and create new meals. Many recipe websites and apps tend to be convoluted or monotonous, ensuring our goal is to combine the interactiveness of a dating app like Tinder and integrate different food and recipes for many users to try.
+
+
 - What is the purpose of your project?
-- Why did you undertake it?
-<!-- You don't have to answer all the questions - just the ones relevant to your project. -->
+- We are creating a food app that functions “similarly” to Tinder, from a functionality standpoint. This app would allow users to swipe through different recipes, saving liked recipes, and adding them to a list. 
+
+- Who you’re doing it for, your audience (may be the same as the previous question)?
+- Our project is designed for college students and young adults who struggle with deciding what meals to cook at home. We will offer a swipe-based experience, making meal selection engaging and effortless.
 
 
 ## Technologies Used
-- Tech 1 - version 1.0
-- Tech 2 - version 2.0
-- Tech 3 - version 3.0
+- Frontend: NextJS, React/React Native
+- Backend - Firebase (BaaS)
+- Jira, BitBucket
 
 
 ## Features
 List the ready features here:
-- Awesome feature 1
-- Awesome feature 2
+- Log In/Profile Feature
+- Tinder Card Swipes (left or right)
 - Awesome feature 3
 
 
@@ -42,44 +48,42 @@ List the ready features here:
 <!-- If you have screenshots you'd like to share, include them here. -->
 
 
-## Setup
-What are the project requirements/dependencies? Where are they listed? A requirements.txt or a Pipfile.lock file perhaps? Where is it located?
-
-Proceed to describe how to install / setup one's local environment / get started with the project.
 
 
 ## Usage
 How does one go about using it?
-Provide various use cases and code examples here.
+- It will be usable on web and on mobile. 
 
 `write-your-code-here`
 
 
 ## Project Status
-Project is: _in progress_ / _complete_ / _no longer being worked on_. If you are no longer working on it, provide reasons why.
+Project is: _in progress_ .
 
 
 ## Room for Improvement
 Include areas you believe need improvement / could be improved. Also add TODOs for future development.
 
-Room for improvement:
-- Improvement to be done 1
-- Improvement to be done 2
-
 To do:
-- Feature to be added 1
-- Feature to be added 2
+- Matched Meals: Storing favorable meals when swiped right
+- User Story: As a user, I want to be able to access the meals that I like in the future
+
+- Profile: users are able to log in/sign up to create a profile
+- User Story: As a user, I want to be able to log in and create  a personalized profile. 
+
+- Tinder Card: Be able to swipe left for an unliked recipe, and swipe right for liked recipes
+- User Story: As a user, I want to be able to log in and create  a personalized profile. 
 
 
 ## Acknowledgements
 Give credit here.
-- This project was inspired by...
+- This project was inspired by... 
 - This project was based on [this tutorial](https://www.example.com).
 - Many thanks to...
 
 
 ## Contact
-Created by [@flynerdpl](https://www.flynerd.pl/) - feel free to contact me!
+TBA
 
 
 <!-- Optional -->
