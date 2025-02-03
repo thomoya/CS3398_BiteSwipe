@@ -46,6 +46,10 @@ List the ready features here:
 ## Screenshots
 ![Example screenshot](./img/screenshot.png)
 <!-- If you have screenshots you'd like to share, include them here. -->
+![Food Tinder Logo](images/idea1.jpg)
+![Search Screen](images/idea2.jpg)
+![Match Screen](images/idea3.jpg)
+![Potential Logo](images/IMG_5527.PNG)
 
 
 
