@@ -1,104 +1,132 @@
 'use client';
-import { useState } from 'react';
+import React, { useState, useRef } from 'react';
+import TinderCard from 'react-tinder-card';
 
 export default function Home() {
-  const [recipe, setRecipe] = useState<any>(null);
+  const [recipes, setRecipes] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
+  const [likedRecipes, setLikedRecipes] = useState<any[]>([]);
+  
+  const alreadyRemoved = useRef<string[]>([]);
+  const childRefs = useRef<any[]>([]);
 
-  const fetchRecipe = async () => {
+  const fetchRecipes = async () => {
     setLoading(true);
     try {
-      const response = await fetch('http://localhost:8000/api/test-recipe');
-      const data = await response.json();
-      setRecipe(data.meals[0]);
+      const recipes = [];
+      for (let i = 0; i < 5; i++) {
+        const response = await fetch('http://localhost:8000/api/test-recipe');
+        const data = await response.json();
+        recipes.push(data.meals[0]);
+      }
+      setRecipes(recipes);
+      alreadyRemoved.current = [];
+      childRefs.current = Array(recipes.length).fill(0).map((i) => React.createRef());
     } catch (error) {
       console.error('Error:', error);
     }
     setLoading(false);
   };
 
-  // Helper function to get all ingredients
-  const getIngredients = (recipe: any) => {
-    const ingredients = [];
-    for (let i = 1; i <= 20; i++) {
-      const ingredient = recipe[`strIngredient${i}`];
-      const measure = recipe[`strMeasure${i}`];
-      if (ingredient && ingredient.trim()) {
-        ingredients.push(`${measure} ${ingredient}`);
-      }
+  const swiped = (direction: string, recipe: any) => {
+    if (direction === 'right') {
+      setLikedRecipes((prev) => [...prev, recipe]);
     }
-    return ingredients;
+    alreadyRemoved.current.push(recipe.idMeal);
+  };
+
+  const outOfFrame = (recipe: any) => {
+    setRecipes((prev) => prev.filter(r => r.idMeal !== recipe.idMeal));
+    if (recipes.length <= 2) {
+      fetchRecipes();
+    }
+  };
+
+  const swipe = (dir: string) => {
+    const cardsLeft = recipes.filter(recipe => !alreadyRemoved.current.includes(recipe.idMeal));
+    if (cardsLeft.length) {
+      const toBeRemoved = cardsLeft[cardsLeft.length - 1].idMeal;
+      const index = recipes.map(recipe => recipe.idMeal).indexOf(toBeRemoved);
+      alreadyRemoved.current.push(toBeRemoved);
+      childRefs.current[index]?.current?.swipe(dir);
+    }
   };
 
   return (
     <main className="flex min-h-screen flex-col items-center p-8">
-      <button
-        onClick={fetchRecipe}
-        disabled={loading}
-        className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 disabled:bg-gray-400 mb-8"
-      >
-        {loading ? 'Loading...' : 'Get Random Recipe'}
-      </button>
+      {recipes.length === 0 && !loading && (
+        <button
+          onClick={fetchRecipes}
+          className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
+        >
+          Start Swiping
+        </button>
+      )}
 
-      {recipe && (
-        <div className="max-w-2xl w-full bg-white rounded-lg shadow-lg p-6">
-          {/* Changed text-gray-700 to text-black */}
-          <h2 className="text-3xl font-bold mb-4 text-center text-black">{recipe.strMeal}</h2>
-          
-          <div className="mb-6">
-            <img 
-              src={recipe.strMealThumb} 
-              alt={recipe.strMeal} 
-              className="w-full rounded-lg shadow-md"
-            />
-          </div>
+      {loading && (
+        <div className="text-xl">Loading recipes...</div>
+      )}
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
-              <h3 className="text-xl font-semibold mb-3 text-black">Ingredients</h3>
-              <ul className="list-disc pl-5 space-y-1">
-                {getIngredients(recipe).map((ingredient, index) => (
-                  <li key={index} className="text-black">{ingredient}</li>
-                ))}
-              </ul>
+      <div className="relative w-full max-w-md h-[600px]">
+        {recipes.map((recipe, index) => (
+          <TinderCard
+            ref={childRefs.current[index]}
+            key={recipe.idMeal}
+            onSwipe={(dir) => swiped(dir, recipe)}
+            onCardLeftScreen={() => outOfFrame(recipe)}
+            className="absolute w-full h-[500px]"
+          >
+            <div className="relative w-full h-full bg-white rounded-2xl shadow-xl overflow-hidden">
+              <img 
+                src={recipe.strMealThumb} 
+                alt={recipe.strMeal}
+                className="w-full h-3/5 object-cover"
+              />
+              <div className="p-4">
+                <h2 className="text-2xl font-bold text-black mb-2">{recipe.strMeal}</h2>
+                <p className="text-black">Category: {recipe.strCategory}</p>
+                <p className="text-black">Cuisine: {recipe.strArea}</p>
+              </div>
             </div>
+          </TinderCard>
+        ))}
+      </div>
 
-            <div>
-              <h3 className="text-xl font-semibold mb-3 text-black">Details</h3>
-              <p className="text-black mb-2">Category: {recipe.strCategory}</p>
-              <p className="text-black mb-2">Area: {recipe.strArea}</p>
-              {recipe.strTags && (
-                <p className="text-black mb-2">Tags: {recipe.strTags}</p>
-              )}
-            </div>
-          </div>
+      {recipes.length > 0 && (
+        <div className="flex gap-4 mt-4">
+          <button
+            onClick={() => swipe('left')}
+            className="px-6 py-3 bg-red-500 text-white rounded-full hover:bg-red-600"
+          >
+            ✕
+          </button>
+          <button
+            onClick={() => swipe('right')}
+            className="px-6 py-3 bg-green-500 text-white rounded-full hover:bg-green-600"
+          >
+            ♥
+          </button>
+        </div>
+      )}
 
-          <div className="mt-6">
-            <h3 className="text-xl font-semibold mb-3 text-black">Instructions</h3>
-            <div className="space-y-4">
-              {recipe.strInstructions.split('\r\n').map((instruction: string, index: number) => (
-                instruction.trim() && (
-                  <p key={index} className="text-black">
-                    {instruction}
-                  </p>
-                )
-              ))}
-            </div>
-          </div>
-
-          {recipe.strYoutube && (
-            <div className="mt-6">
-              <h3 className="text-xl font-semibold mb-3 text-black">Video Tutorial</h3>
-              <a 
-                href={recipe.strYoutube} 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="text-blue-500 hover:text-blue-600"
+      {likedRecipes.length > 0 && (
+        <div className="mt-8 w-full max-w-md">
+          <h2 className="text-xl font-bold mb-4">Liked Recipes</h2>
+          <div className="space-y-2">
+            {likedRecipes.map((recipe) => (
+              <div 
+                key={recipe.idMeal}
+                className="flex items-center gap-2 p-2 bg-white rounded shadow"
               >
-                Watch on YouTube
-              </a>
-            </div>
-          )}
+                <img 
+                  src={recipe.strMealThumb} 
+                  alt={recipe.strMeal}
+                  className="w-16 h-16 object-cover rounded"
+                />
+                <span className="text-black">{recipe.strMeal}</span>
+              </div>
+            ))}
+          </div>
         </div>
       )}
     </main>
