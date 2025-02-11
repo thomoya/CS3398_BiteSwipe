@@ -42,7 +42,8 @@ export default function Home() {
 
       {recipe && (
         <div className="max-w-2xl w-full bg-white rounded-lg shadow-lg p-6">
-          <h2 className="text-3xl font-bold mb-4 text-center">{recipe.strMeal}</h2>
+          {/* Changed text-gray-700 to text-black */}
+          <h2 className="text-3xl font-bold mb-4 text-center text-black">{recipe.strMeal}</h2>
           
           <div className="mb-6">
             <img 
@@ -54,30 +55,30 @@ export default function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <h3 className="text-xl font-semibold mb-3">Ingredients</h3>
+              <h3 className="text-xl font-semibold mb-3 text-black">Ingredients</h3>
               <ul className="list-disc pl-5 space-y-1">
                 {getIngredients(recipe).map((ingredient, index) => (
-                  <li key={index} className="text-gray-700">{ingredient}</li>
+                  <li key={index} className="text-black">{ingredient}</li>
                 ))}
               </ul>
             </div>
 
             <div>
-              <h3 className="text-xl font-semibold mb-3">Details</h3>
-              <p className="text-gray-700 mb-2">Category: {recipe.strCategory}</p>
-              <p className="text-gray-700 mb-2">Area: {recipe.strArea}</p>
+              <h3 className="text-xl font-semibold mb-3 text-black">Details</h3>
+              <p className="text-black mb-2">Category: {recipe.strCategory}</p>
+              <p className="text-black mb-2">Area: {recipe.strArea}</p>
               {recipe.strTags && (
-                <p className="text-gray-700 mb-2">Tags: {recipe.strTags}</p>
+                <p className="text-black mb-2">Tags: {recipe.strTags}</p>
               )}
             </div>
           </div>
 
           <div className="mt-6">
-            <h3 className="text-xl font-semibold mb-3">Instructions</h3>
+            <h3 className="text-xl font-semibold mb-3 text-black">Instructions</h3>
             <div className="space-y-4">
               {recipe.strInstructions.split('\r\n').map((instruction: string, index: number) => (
                 instruction.trim() && (
-                  <p key={index} className="text-gray-700">
+                  <p key={index} className="text-black">
                     {instruction}
                   </p>
                 )
@@ -87,7 +88,7 @@ export default function Home() {
 
           {recipe.strYoutube && (
             <div className="mt-6">
-              <h3 className="text-xl font-semibold mb-3">Video Tutorial</h3>
+              <h3 className="text-xl font-semibold mb-3 text-black">Video Tutorial</h3>
               <a 
                 href={recipe.strYoutube} 
                 target="_blank" 
