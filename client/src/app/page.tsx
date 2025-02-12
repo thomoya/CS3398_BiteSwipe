@@ -53,18 +53,18 @@ export default function Home() {
   };
 
   return (
-    <main className="flex min-h-screen flex-col items-center p-8">
+    <main className="flex min-h-screen flex-col items-center p-8 bg-pink-50">
       {recipes.length === 0 && !loading && (
         <button
           onClick={fetchRecipes}
-          className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
+          className="px-4 py-2 bg-blue-200 text-blue-800 rounded hover:bg-blue-300 transition-colors"
         >
           Start Swiping
         </button>
       )}
 
       {loading && (
-        <div className="text-xl">Loading recipes...</div>
+        <div className="text-xl text-purple-700">Loading recipes...</div>
       )}
 
       <div className="relative w-full max-w-md h-[600px]">
@@ -76,16 +76,16 @@ export default function Home() {
             onCardLeftScreen={() => outOfFrame(recipe)}
             className="absolute w-full h-[500px]"
           >
-            <div className="relative w-full h-full bg-white rounded-2xl shadow-xl overflow-hidden">
+            <div className="relative w-full h-full bg-white rounded-2xl shadow-xl overflow-hidden border-2 border-purple-100">
               <img 
                 src={recipe.strMealThumb} 
                 alt={recipe.strMeal}
                 className="w-full h-3/5 object-cover"
               />
-              <div className="p-4">
-                <h2 className="text-2xl font-bold text-black mb-2">{recipe.strMeal}</h2>
-                <p className="text-black">Category: {recipe.strCategory}</p>
-                <p className="text-black">Cuisine: {recipe.strArea}</p>
+              <div className="p-4 bg-purple-50">
+                <h2 className="text-2xl font-bold text-purple-800 mb-2">{recipe.strMeal}</h2>
+                <p className="text-purple-700">Category: {recipe.strCategory}</p>
+                <p className="text-purple-700">Cuisine: {recipe.strArea}</p>
               </div>
             </div>
           </TinderCard>
@@ -96,13 +96,13 @@ export default function Home() {
         <div className="flex gap-4 mt-4">
           <button
             onClick={() => swipe('left')}
-            className="px-6 py-3 bg-red-500 text-white rounded-full hover:bg-red-600"
+            className="px-6 py-3 bg-red-200 text-red-700 rounded-full hover:bg-red-300 transition-colors"
           >
             ✕
           </button>
           <button
             onClick={() => swipe('right')}
-            className="px-6 py-3 bg-green-500 text-white rounded-full hover:bg-green-600"
+            className="px-6 py-3 bg-green-200 text-green-700 rounded-full hover:bg-green-300 transition-colors"
           >
             ♥
           </button>
@@ -111,19 +111,19 @@ export default function Home() {
 
       {likedRecipes.length > 0 && (
         <div className="mt-8 w-full max-w-md">
-          <h2 className="text-xl font-bold mb-4">Liked Recipes</h2>
+          <h2 className="text-xl font-bold mb-4 text-purple-800">Liked Recipes</h2>
           <div className="space-y-2">
             {likedRecipes.map((recipe) => (
               <div 
                 key={recipe.idMeal}
-                className="flex items-center gap-2 p-2 bg-white rounded shadow"
+                className="flex items-center gap-2 p-2 bg-purple-50 rounded shadow border border-purple-100"
               >
                 <img 
                   src={recipe.strMealThumb} 
                   alt={recipe.strMeal}
                   className="w-16 h-16 object-cover rounded"
                 />
-                <span className="text-black">{recipe.strMeal}</span>
+                <span className="text-purple-700">{recipe.strMeal}</span>
               </div>
             ))}
           </div>
