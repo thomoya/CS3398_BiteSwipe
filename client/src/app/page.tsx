@@ -1,3 +1,4 @@
+// Get recipes page
 'use client';
 import React, { useState, useRef } from 'react';
 import TinderCard from 'react-tinder-card';
@@ -10,6 +11,7 @@ export default function Home() {
   const alreadyRemoved = useRef<string[]>([]);
   const childRefs = useRef<any[]>([]);
 
+  //fetches Recipes from API  
   const fetchRecipes = async () => {
     setLoading(true);
     try {
