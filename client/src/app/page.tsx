@@ -2,16 +2,29 @@
 'use client';
 import React, { useState, useRef } from 'react';
 import TinderCard from 'react-tinder-card';
+import { ChevronDown, ChevronUp, Clock, Users } from 'lucide-react';
+
+// defining interfaces
+interface Recipe {
+  idMeal: string;
+  strMeal: string;
+  strCategory: string;
+  strArea: string;
+  strMealThumb: string;
+  strInstructions: string;
+  [key: string]: string | undefined; // For dynamic ingredient properties
+}
 
 export default function Home() {
-  const [recipes, setRecipes] = useState<any[]>([]);
+  const [recipes, setRecipes] = useState<Recipe[]>([]);
   const [loading, setLoading] = useState(false);
-  const [likedRecipes, setLikedRecipes] = useState<any[]>([]);
+  const [likedRecipes, setLikedRecipes] = useState<Recipe[]>([]);
+  const [expandedCard, setExpandedCard] = useState<string | null>(null);
   
   const alreadyRemoved = useRef<string[]>([]);
   const childRefs = useRef<any[]>([]);
 
-  //fetches Recipes from API  
+  //fetches Recipes from API
   const fetchRecipes = async () => {
     setLoading(true);
     try {
@@ -30,14 +43,14 @@ export default function Home() {
     setLoading(false);
   };
 
-  const swiped = (direction: string, recipe: any) => {
+  const swiped = (direction: string, recipe: Recipe) => {
     if (direction === 'right') {
       setLikedRecipes((prev) => [...prev, recipe]);
     }
     alreadyRemoved.current.push(recipe.idMeal);
   };
 
-  const outOfFrame = (recipe: any) => {
+  const outOfFrame = (recipe: Recipe) => {
     setRecipes((prev) => prev.filter(r => r.idMeal !== recipe.idMeal));
     if (recipes.length <= 2) {
       fetchRecipes();
@@ -52,6 +65,22 @@ export default function Home() {
       alreadyRemoved.current.push(toBeRemoved);
       childRefs.current[index]?.current?.swipe(dir);
     }
+  };
+
+  const toggleRecipeDetails = (recipeId: string) => {
+    setExpandedCard(expandedCard === recipeId ? null : recipeId);
+  };
+
+  const getIngredientsList = (recipe: Recipe): string[] => {
+    const ingredients: string[] = [];
+    for (let i = 1; i <= 20; i++) {
+      const ingredient = recipe[`strIngredient${i}`];
+      const measure = recipe[`strMeasure${i}`];
+      if (ingredient && ingredient.trim()) {
+        ingredients.push(`${measure} ${ingredient}`);
+      }
+    }
+    return ingredients;
   };
 
   return (
@@ -82,12 +111,57 @@ export default function Home() {
               <img 
                 src={recipe.strMealThumb} 
                 alt={recipe.strMeal}
-                className="w-full h-3/5 object-cover"
+                className="w-full h-2/5 object-cover"
               />
-              <div className="p-4 bg-purple-50">
+              <div className="p-4 bg-purple-50 h-3/5 overflow-y-auto">
                 <h2 className="text-2xl font-bold text-purple-800 mb-2">{recipe.strMeal}</h2>
-                <p className="text-purple-700">Category: {recipe.strCategory}</p>
-                <p className="text-purple-700">Cuisine: {recipe.strArea}</p>
+                
+                <div className="flex gap-4 mb-4">
+                  <div className="flex items-center gap-1 text-purple-700">
+                    <Clock className="w-4 h-4" />
+                    <span>30 mins</span>
+                  </div>
+                  <div className="flex items-center gap-1 text-purple-700">
+                    <Users className="w-4 h-4" />
+                    <span>4 servings</span>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap gap-2 mb-4">
+                  <span className="px-2 py-1 bg-purple-200 text-purple-800 rounded-full text-sm">
+                    {recipe.strCategory}
+                  </span>
+                  <span className="px-2 py-1 bg-purple-200 text-purple-800 rounded-full text-sm">
+                    {recipe.strArea}
+                  </span>
+                </div>
+
+                <button
+                  onClick={() => toggleRecipeDetails(recipe.idMeal)}
+                  className="flex items-center gap-2 text-purple-700 mb-2"
+                >
+                  View {expandedCard === recipe.idMeal ? 'Less' : 'More'}
+                  {expandedCard === recipe.idMeal ? (
+                    <ChevronUp className="w-4 h-4" />
+                  ) : (
+                    <ChevronDown className="w-4 h-4" />
+                  )}
+                </button>
+
+                {expandedCard === recipe.idMeal && (
+                  <div className="mt-2">
+                    <h3 className="font-semibold text-purple-800 mb-2">Ingredients:</h3>
+                    <ul className="list-disc pl-4 mb-4">
+                      {getIngredientsList(recipe).map((ingredient, idx) => (
+                        <li key={idx} className="text-purple-700">{ingredient}</li>
+                      ))}
+                    </ul>
+                    <h3 className="font-semibold text-purple-800 mb-2">Instructions:</h3>
+                    <p className="text-purple-700 whitespace-pre-line">
+                      {recipe.strInstructions}
+                    </p>
+                  </div>
+                )}
               </div>
             </div>
           </TinderCard>
@@ -113,7 +187,7 @@ export default function Home() {
 
       {likedRecipes.length > 0 && (
         <div className="mt-8 w-full max-w-md">
-          <h2 className="text-xl font-bold mb-4 text-purple-800">Liked Recipes</h2>
+          <h2 className="text-xl font-bold mb-4 text-purple-800">Saved Recipes</h2>
           <div className="space-y-2">
             {likedRecipes.map((recipe) => (
               <div 
@@ -125,7 +199,12 @@ export default function Home() {
                   alt={recipe.strMeal}
                   className="w-16 h-16 object-cover rounded"
                 />
-                <span className="text-purple-700">{recipe.strMeal}</span>
+                <div className="flex-1">
+                  <span className="text-purple-700 font-medium">{recipe.strMeal}</span>
+                  <div className="text-sm text-purple-600">
+                    {recipe.strCategory} • {recipe.strArea}
+                  </div>
+                </div>
               </div>
             ))}
           </div>
