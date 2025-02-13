@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 //Just a skeleton of a login page, this will later be changed 
 //depending on the UI team
@@ -32,6 +33,9 @@ export default function Login() {
             Login
           </button>
         </form>
+
+        <p>Don't have an account yet? <Link to= "/signup">Sign UP!</Link></p> 
+
       </div>
     </div>
   );
