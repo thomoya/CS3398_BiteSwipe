@@ -6,8 +6,6 @@ import Pantry from "./pages/pantry.jsx";
 import Likes from "./pages/likes.jsx";
 import Account from "./pages/account.jsx";
 import Home from "./pages/home.jsx";
-import Login from "./pages/login.jsx";
-import SignUp from "./pages/signup.jsx";
 
 function App() {
   return (
@@ -20,8 +18,6 @@ function App() {
         <Route path="/pantry" element={<Pantry />} />
         <Route path="/likes" element={<Likes />} />
         <Route path="/account" element={<Account />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/signup" element={<SignUp />} />
       </Routes>
     </Router>
   );
