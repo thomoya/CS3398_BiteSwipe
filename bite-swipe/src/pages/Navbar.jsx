@@ -1,0 +1,47 @@
+import { NavLink } from "react-router-dom";
+import {
+  FaHome,
+  FaHeart,
+  FaShoppingCart,
+  FaUser,
+  FaSearch,
+} from "react-icons/fa"; // Import icons
+
+export default function Navbar() {
+  return (
+    <nav className="nav">
+      {/* 
+      <NavLink to="/" className="site-title">
+        Site Name
+      </NavLink>
+      */}
+      <ul>
+        <li>
+          <NavLink to="/swipe">
+            <FaSearch /> {/* Swipe Icon */}
+          </NavLink>
+        </li>
+        <li>
+          <NavLink to="/scan">
+            <FaShoppingCart /> {/* Scan Icon */}
+          </NavLink>
+        </li>
+        <li>
+          <NavLink to="/pantry">
+            <FaHome /> {/* Pantry Icon */}
+          </NavLink>
+        </li>
+        <li>
+          <NavLink to="/account">
+            <FaUser /> {/* Account Icon */}
+          </NavLink>
+        </li>
+        <li>
+          <NavLink to="/likes">
+            <FaHeart /> {/* Likes Icon */}
+          </NavLink>
+        </li>
+      </ul>
+    </nav>
+  );
+}
