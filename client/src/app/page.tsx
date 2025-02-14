@@ -115,15 +115,15 @@ export default function Home() {
               />
               <div className="p-4 bg-purple-50 h-3/5 overflow-y-auto">
                 <h2 className="text-2xl font-bold text-purple-800 mb-2">{recipe.strMeal}</h2>
-                
+              
                 <div className="flex gap-4 mb-4">
                   <div className="flex items-center gap-1 text-purple-700">
                     <Clock className="w-4 h-4" />
-                    <span>30 mins</span>
+                    <span>x mins</span> 
                   </div>
                   <div className="flex items-center gap-1 text-purple-700">
                     <Users className="w-4 h-4" />
-                    <span>4 servings</span>
+                    <span>x servings</span> 
                   </div>
                 </div>
 
