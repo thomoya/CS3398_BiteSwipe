@@ -1,0 +1,16 @@
+.body {
+    background-color: #ECB984;
+    height: 200dvh;
+}
+
+.circle{
+    width: 150px;
+    height: 150px;
+    background-color: #D58258;
+    border-radius: 50%;
+    position: absolute;
+    justify-content: center;
+    top: 20%; 
+    left: 50%; 
+    transform: translate(-50%, -50%); 
+}
