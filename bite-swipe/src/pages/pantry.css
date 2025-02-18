@@ -19,7 +19,11 @@
 .element {
   display: flex;
   justify-content: space-evenly;
+  flex-wrap: wrap; /* ✅ Ensures cards wrap instead of squeezing */
   width: 100%;
+  gap: 20px; /* ✅ Adds spacing between items */
+  height: calc(100vh - 72px); /* ✅ Limits height to viewport minus menu bar */
+  overflow-y: auto; /* ✅ Allows scrolling inside this container if needed */
 }
 
 .card-inner {

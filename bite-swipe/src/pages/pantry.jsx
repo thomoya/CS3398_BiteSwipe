@@ -119,10 +119,10 @@ export default function Pantry() {
             <div
               key={recipe.idMeal}
               className={`recipe-card ${
-                index === recipes.length - 1 ? "top-card" : ""
+                index === recipes.length - 3 ? "top-card" : ""
               }`}
             >
-              {index === recipes.length - 1 && (
+              {index === recipes.length - 3 && (
                 <div className="card-inner">
                   <div className="card-front">
                     <img
@@ -169,10 +169,60 @@ export default function Pantry() {
             <div
               key={recipe.idMeal}
               className={`recipe-card ${
-                index === recipes.length - 1 ? "top-card" : ""
+                index === recipes.length - 2 ? "top-card" : ""
               }`}
             >
-              {index === recipes.length - 1 && (
+              {index === recipes.length - 2 && (
+                <div className="card-inner">
+                  <div className="card-front">
+                    <img
+                      src={recipe.strMealThumb}
+                      alt={recipe.strMeal}
+                      className="recipe-image"
+                      onClick={() => setShowDetails(!showDetails)}
+                    />
+                    <div className="recipe-content">
+                      <h2 className="recipe-title">{recipe.strMeal}</h2>
+                      <p className="recipe-category">
+                        {recipe.strCategory} • {recipe.strArea}
+                      </p>
+                      <div className="recipe-tags">
+                        {recipe.strTags &&
+                          recipe.strTags.split(",").map((tag, i) => (
+                            <span key={i} className="tag">
+                              {tag.trim()}
+                            </span>
+                          ))}
+                      </div>
+                    </div>
+                    <div className="action-buttons"></div>
+                    {showDetails && (
+                      <div className="recipe-details">
+                        <h3>Ingredients:</h3>
+                        <ul className="ingredients-list">
+                          {getIngredients(recipe).map((ingredient, i) => (
+                            <li key={i}>{ingredient}</li>
+                          ))}
+                        </ul>
+                        <h3>Instructions:</h3>
+                        <p className="instructions">{recipe.strInstructions}</p>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+        <div className="card-container">
+          {recipes.map((recipe, index) => (
+            <div
+              key={recipe.idMeal}
+              className={`recipe-card ${
+                index === recipes.length - 4 ? "top-card" : ""
+              }`}
+            >
+              {index === recipes.length - 4 && (
                 <div className="card-inner">
                   <div className="card-front">
                     <img
