@@ -3,6 +3,7 @@ import styles from './account.module.css';
 export default function Account() {
   return (
     <>
+        <Username />
         <ProfilePic />
         <Background /> 
     </>
@@ -22,3 +23,10 @@ function Background() {
         </div>
     );
  }
+
+function Username(){
+        return(
+         <div className={styles.username}>@Username</div>
+         
+        );
+}

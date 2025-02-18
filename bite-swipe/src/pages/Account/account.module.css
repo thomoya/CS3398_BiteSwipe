@@ -14,3 +14,13 @@
     left: 50%; 
     transform: translate(-50%, -50%); 
 }
+
+.username{
+    position: absolute; 
+    top: 38%; 
+    left: 50%; 
+    transform: translateX(-50%);
+    color: #503431; 
+    font-weight: bold;
+    font-size: x-large;
+}
