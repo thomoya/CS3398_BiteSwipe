@@ -4,7 +4,7 @@ import Swipe from "./pages/swipe.jsx";
 import Scan from "./pages/scan.jsx";
 import Pantry from "./pages/pantry.jsx";
 import Likes from "./pages/likes.jsx";
-import Account from "./pages/account.jsx";
+import Account from "./pages/Account/account.jsx";
 import Home from "./pages/home.jsx";
 import Login from "./pages/login.jsx";
 import SignUp from "./pages/signup.jsx";
