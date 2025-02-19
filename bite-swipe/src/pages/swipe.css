@@ -1,255 +1,255 @@
 .swipe-container {
-    display: flex;
-    min-height: 100vh;
-    flex-direction: column;
-    align-items: center;
-    padding: 2rem;
-    background-color: #f5f5f5;
-  }
-  
-  .loading-text {
-    font-size: 1.25rem;
-    color: #333;
-  }
-  
-  .error-message {
-    color: #333;
-    text-align: center;
-    margin: 20px;
-    padding: 20px;
-    background-color: #fff;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  }
-  
-  .retry-button {
-    margin-top: 10px;
-    padding: 8px 16px;
-    background-color: #333;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-  }
-  
-  .card-container {
-    position: relative;
-    width: 100%;
-    max-width: 28rem;
-    height: 600px;
-    margin: 0 auto;
-  }
-  
-  .recipe-card {
-    position: absolute;
-    left: 0;
-    right: 0;
-    margin: auto;
-    width: 100%;
-    height: 500px;
-    background-color: white;
-    border-radius: 1rem;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    overflow: hidden;
-    border: 1px solid #e0e0e0;
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  background-color: #f5f5f5;
+}
+
+.loading-text {
+  font-size: 1.25rem;
+  color: #333;
+}
+
+.error-message {
+  color: #333;
+  text-align: center;
+  margin: 20px;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.retry-button {
+  margin-top: 10px;
+  padding: 8px 16px;
+  background-color: #333;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.card-container {
+  position: relative;
+  width: 100%;
+  max-width: 28rem;
+  height: 600px;
+  margin: 0 auto;
+}
+
+.recipe-card {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin: auto;
+  width: 100%;
+  height: 500px;
+  background-color: white;
+  border-radius: 1rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  border: 1px solid #e0e0e0;
+  transform: translateX(0) rotate(0);
+  transition: transform 0.5s;
+  will-change: transform;
+  touch-action: none;
+}
+
+.recipe-card.top-card {
+  z-index: 2;
+}
+
+.swipeable-wrapper {
+  height: 100%;
+  width: 100%;
+}
+
+.card-inner {
+  height: 100%;
+  width: 100%;
+}
+
+.card-front {
+  height: 100%;
+  width: 100%;
+}
+
+.recipe-image {
+  width: 100%;
+  height: 40%;
+  object-fit: cover;
+}
+
+.recipe-content {
+  padding: 1rem;
+  background-color: white;
+  height: 60%;
+  overflow-y: auto;
+}
+
+.recipe-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #111;
+  margin-bottom: 0.5rem;
+}
+
+.recipe-category {
+  margin: 5px 0;
+  color: #666;
+  font-size: 1.1em;
+}
+
+.recipe-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.tag {
+  padding: 0.25rem 0.5rem;
+  background-color: #f0f0f0;
+  color: #333;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+}
+
+.recipe-details {
+  margin-top: 0.5rem;
+  padding: 1rem;
+  background-color: #fff;
+  border-radius: 0.5rem;
+}
+
+.recipe-details h3 {
+  font-weight: 600;
+  color: #111;
+  margin-bottom: 0.5rem;
+}
+
+.ingredients-list {
+  list-style-type: disc;
+  padding-left: 1rem;
+  margin-bottom: 1rem;
+}
+
+.ingredients-list li {
+  color: #333;
+  margin-bottom: 0.25rem;
+}
+
+.instructions {
+  color: #333;
+  white-space: pre-line;
+  line-height: 1.5;
+}
+
+.action-buttons {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  padding: 20px;
+  z-index: 3;
+}
+
+.like-button,
+.dislike-button {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  background-color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.like-button {
+  color: #333;
+}
+
+.dislike-button {
+  color: #333;
+}
+
+.like-button:hover {
+  background-color: #333;
+  color: white;
+  transform: scale(1.1);
+}
+
+.dislike-button:hover {
+  background-color: #333;
+  color: white;
+  transform: scale(1.1);
+}
+
+.like-button svg,
+.dislike-button svg {
+  width: 20px;
+  height: 20px;
+}
+
+@keyframes swipeLeft {
+  from {
     transform: translateX(0) rotate(0);
-    transition: transform 0.5s;
-    will-change: transform;
-    touch-action: none;
   }
-  
-  .recipe-card.top-card {
-    z-index: 2;
+  to {
+    transform: translateX(-150%) rotate(-30deg);
   }
-  
-  .swipeable-wrapper {
-    height: 100%;
-    width: 100%;
+}
+
+@keyframes swipeRight {
+  from {
+    transform: translateX(0) rotate(0);
   }
-  
-  .card-inner {
-    height: 100%;
-    width: 100%;
+  to {
+    transform: translateX(150%) rotate(30deg);
   }
-  
-  .card-front {
-    height: 100%;
-    width: 100%;
+}
+
+.swipe-left {
+  animation: swipeLeft 0.5s forwards;
+}
+
+.swipe-right {
+  animation: swipeRight 0.5s forwards;
+}
+
+@media (hover: none) {
+  .like-button:hover,
+  .dislike-button:hover {
+    transform: none;
   }
-  
-  .recipe-image {
-    width: 100%;
-    height: 40%;
-    object-fit: cover;
+}
+
+@media (max-width: 640px) {
+  .card-container {
+    max-width: 100%;
+    padding: 0 1rem;
   }
-  
-  .recipe-content {
-    padding: 1rem;
-    background-color: white;
-    height: 60%;
-    overflow-y: auto;
+
+  .recipe-card {
+    height: 550px;
   }
-  
-  .recipe-title {
-    font-size: 1.5rem;
-    font-weight: bold;
-    color: #111;
-    margin-bottom: 0.5rem;
-  }
-  
-  .recipe-category {
-    margin: 5px 0;
-    color: #666;
-    font-size: 1.1em;
-  }
-  
-  .recipe-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 1rem;
-  }
-  
-  .tag {
-    padding: 0.25rem 0.5rem;
-    background-color: #f0f0f0;
-    color: #333;
-    border-radius: 9999px;
-    font-size: 0.875rem;
-  }
-  
-  .recipe-details {
-    margin-top: 0.5rem;
-    padding: 1rem;
-    background-color: #fff;
-    border-radius: 0.5rem;
-  }
-  
-  .recipe-details h3 {
-    font-weight: 600;
-    color: #111;
-    margin-bottom: 0.5rem;
-  }
-  
-  .ingredients-list {
-    list-style-type: disc;
-    padding-left: 1rem;
-    margin-bottom: 1rem;
-  }
-  
-  .ingredients-list li {
-    color: #333;
-    margin-bottom: 0.25rem;
-  }
-  
-  .instructions {
-    color: #333;
-    white-space: pre-line;
-    line-height: 1.5;
-  }
-  
+
   .action-buttons {
-    position: absolute;
-    bottom: 20px;
-    left: 0;
-    right: 0;
-    display: flex;
-    justify-content: center;
-    gap: 40px;
-    padding: 20px;
-    z-index: 3;
+    bottom: 10px;
   }
-  
+
   .like-button,
   .dislike-button {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    border: 1.5px solid currentColor;
-    background-color: white;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s ease;
+    width: 44px;
+    height: 44px;
   }
-  
-  .like-button {
-    color: #333;
-  }
-  
-  .dislike-button {
-    color: #333;
-  }
-  
-  .like-button:hover {
-    background-color: #333;
-    color: white;
-    transform: scale(1.1);
-  }
-  
-  .dislike-button:hover {
-    background-color: #333;
-    color: white;
-    transform: scale(1.1);
-  }
-  
-  .like-button svg,
-  .dislike-button svg {
-    width: 20px;
-    height: 20px;
-  }
-  
-  @keyframes swipeLeft {
-    from {
-      transform: translateX(0) rotate(0);
-    }
-    to {
-      transform: translateX(-150%) rotate(-30deg);
-    }
-  }
-  
-  @keyframes swipeRight {
-    from {
-      transform: translateX(0) rotate(0);
-    }
-    to {
-      transform: translateX(150%) rotate(30deg);
-    }
-  }
-  
-  .swipe-left {
-    animation: swipeLeft 0.5s forwards;
-  }
-  
-  .swipe-right {
-    animation: swipeRight 0.5s forwards;
-  }
-  
-  @media (hover: none) {
-    .like-button:hover,
-    .dislike-button:hover {
-      transform: none;
-    }
-  }
-  
-  @media (max-width: 640px) {
-    .card-container {
-      max-width: 100%;
-      padding: 0 1rem;
-    }
-  
-    .recipe-card {
-      height: 550px;
-    }
-  
-    .action-buttons {
-      bottom: 10px;
-    }
-  
-    .like-button,
-    .dislike-button {
-      width: 44px;
-      height: 44px;
-    }
-  }
+}
