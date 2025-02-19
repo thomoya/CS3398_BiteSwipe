@@ -1,139 +1,236 @@
-.body {
+/* Main Container */
+.likes-page {
+  padding: 2rem;
+  min-height: 100vh;
   background-color: lightblue;
 }
 
-html,
-body {
-  overflow: hidden;
-  height: 100vh;
+.likes-title {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 2rem;
+  font-family: "Papyrus", fantasy;
 }
 
-.likes-page .swipe-container {
-  margin-top: 0 !important; /* ✅ Removes any extra margin */
-  padding-top: 0 !important; /* ✅ Removes any extra padding */
-}
-
-.swipe-container {
-  background-color: lightblue;
-}
-
-.recipe-card {
-  position: absolute;
-  left: 0;
-  right: 0;
-  margin: auto;
-  width: 100%;
-  height: 500px;
+/* Empty State */
+.no-likes-message {
+  text-align: center;
+  padding: 3rem;
   background-color: white;
   border-radius: 1rem;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  overflow: hidden;
-  border: 1px solid #e0e0e0;
-  transform: translateX(0) rotate(0);
-  transition: transform 0.5s;
-  will-change: transform;
-  touch-action: none;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin: 2rem auto;
+  max-width: 500px;
 }
 
-.card-container {
+.no-likes-message p {
+  color: #666;
+  margin: 0.5rem 0;
+  font-size: 1.1rem;
+}
+
+/* Grid Layout */
+.likes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Recipe Cards */
+.liked-recipe-card {
+  background-color: white;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
   position: relative;
 }
 
-.title {
-  font-family: "Papyrus", Times, serif;
-  text-align: center;
-  background-color: lightblue;
-  margin: 0;
-  padding-top: 10px;
+.liked-recipe-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
 }
 
-.element {
-  display: flex;
-  justify-content: space-evenly;
-  flex-wrap: wrap; /* ✅ Ensures cards wrap instead of squeezing */
+/* Image Container */
+.liked-recipe-image-container {
+  position: relative;
+  padding-top: 66.67%; /* 3:2 aspect ratio */
+  overflow: hidden;
+}
+
+.liked-recipe-image {
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
-  gap: 20px; /* ✅ Adds spacing between items */
-  height: calc(100vh - 72px); /* ✅ Limits height to viewport minus menu bar */
-  overflow-y: auto; /* ✅ Allows scrolling inside this container if needed */
-}
-
-.card-inner {
   height: 100%;
-  width: 100%;
-}
-
-.card-front {
-  height: 100%;
-  width: 100%;
-}
-
-.recipe-image {
-  width: 100%;
-  height: 40%;
   object-fit: cover;
+  transition: transform 0.3s ease;
 }
 
-.recipe-content {
-  padding: 1rem;
-  background-color: white;
-  height: 60%;
-  overflow-y: auto;
+.liked-recipe-card:hover .liked-recipe-image {
+  transform: scale(1.05);
 }
 
-.recipe-title {
+/* Remove Button */
+.remove-button {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.9);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ff3b30;
+  transition: all 0.2s ease;
+}
+
+.remove-button:hover {
+  background-color: #ff3b30;
+  color: white;
+  transform: scale(1.1);
+}
+
+/* Recipe Content */
+.liked-recipe-content {
+  padding: 1.5rem;
+}
+
+.liked-recipe-title {
   font-size: 1.5rem;
   font-weight: bold;
-  color: #111;
+  color: #333;
   margin-bottom: 0.5rem;
 }
 
-.recipe-category {
-  margin: 5px 0;
+.liked-recipe-category {
   color: #666;
-  font-size: 1.1em;
+  font-size: 1rem;
+  margin-bottom: 1rem;
 }
 
-.recipe-tags {
+/* Tags */
+.liked-recipe-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
   margin-bottom: 1rem;
 }
 
-.tag {
-  padding: 0.25rem 0.5rem;
+.liked-tag {
+  padding: 0.25rem 0.75rem;
   background-color: #f0f0f0;
-  color: #333;
-  border-radius: 9999px;
+  color: #666;
+  border-radius: 1rem;
   font-size: 0.875rem;
 }
 
-.recipe-details {
-  margin-top: 0.5rem;
-  padding: 1rem;
-  background-color: #fff;
+/* Details Toggle Button */
+.details-toggle-button {
+  width: 100%;
+  padding: 0.75rem;
+  background-color: #f8f8f8;
+  border: none;
   border-radius: 0.5rem;
+  color: #333;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
 }
 
-.recipe-details h3 {
+.details-toggle-button:hover {
+  background-color: #eee;
+}
+
+/* Recipe Details */
+.liked-recipe-details {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #eee;
+}
+
+.ingredients-section,
+.instructions-section {
+  margin-bottom: 1.5rem;
+}
+
+.liked-recipe-details h3 {
+  font-size: 1.1rem;
   font-weight: 600;
-  color: #111;
-  margin-bottom: 0.5rem;
+  color: #333;
+  margin-bottom: 0.75rem;
 }
 
-.ingredients-list {
+.liked-ingredients-list {
   list-style-type: disc;
-  padding-left: 1rem;
+  padding-left: 1.5rem;
   margin-bottom: 1rem;
 }
 
-.ingredients-list li {
-  color: #333;
+.liked-ingredients-list li {
+  color: #666;
   margin-bottom: 0.25rem;
+  line-height: 1.4;
 }
 
-.instructions {
-  color: #333;
+.liked-instructions {
+  color: #666;
+  line-height: 1.6;
   white-space: pre-line;
-  line-height: 1.5;
+}
+
+/* Error Message */
+.error-message {
+  color: #ff3b30;
+  text-align: center;
+  padding: 1rem;
+  margin: 1rem auto;
+  max-width: 500px;
+  background-color: #fff;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .likes-page {
+    padding: 1rem;
+  }
+
+  .likes-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+
+  .likes-title {
+    font-size: 1.75rem;
+    margin-bottom: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .likes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .liked-recipe-card {
+    margin-bottom: 1rem;
+  }
+
+  .liked-recipe-content {
+    padding: 1rem;
+  }
+
+  .liked-recipe-title {
+    font-size: 1.25rem;
+  }
 }

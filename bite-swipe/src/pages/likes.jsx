@@ -1,40 +1,10 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
+import { useRecipes } from "../context/RecipeContext";
 import "./likes.css";
 
 export default function Likes() {
-  const [recipes, setRecipes] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const [showDetails, setShowDetails] = useState(false);
-
-  const fetchRecipes = async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const recipePromises = Array(5)
-        .fill()
-        .map(async () => {
-          const response = await fetch(
-            "https://www.themealdb.com/api/json/v1/1/random.php"
-          );
-          if (!response.ok) throw new Error("Failed to fetch recipe");
-          const data = await response.json();
-          return data.meals[0];
-        });
-
-      const newRecipes = await Promise.all(recipePromises);
-      setRecipes((prevRecipes) => [...prevRecipes, ...newRecipes]);
-    } catch (err) {
-      setError("Failed to fetch recipes. Please try again.");
-      console.error("Error fetching recipes:", err);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchRecipes();
-  }, []);
+  const { likedRecipes, unlikeRecipe, error } = useRecipes();
+  const [showDetails, setShowDetails] = useState({});
 
   const getIngredients = (recipe) => {
     const ingredients = [];
@@ -48,392 +18,106 @@ export default function Likes() {
     return ingredients;
   };
 
+  const toggleDetails = (recipeId) => {
+    setShowDetails(prev => ({
+      ...prev,
+      [recipeId]: !prev[recipeId]
+    }));
+  };
+
+  // Remove recipe from liked recipes
+  const handleRemove = (recipeId) => {
+    unlikeRecipe(recipeId);
+  };
+
   return (
-    <>
-      <div className="likes-page">
-        <h1 class="title">Liked Recipes: 👅</h1>
-        <div className="swipe-container">
-          {loading && recipes.length === 0 && (
-            <div className="loading-text">Loading recipes...</div>
-          )}
-
-          {error && (
-            <div className="error-message">
-              {error}
-              <button onClick={fetchRecipes} className="retry-button">
-                Retry
-              </button>
-            </div>
-          )}
-
-          <div className="element">
-            <div className="card-container">
-              {recipes.map((recipe, index) => (
-                <div
-                  key={recipe.idMeal}
-                  className={`recipe-card ${
-                    index === recipes.length - 1 ? "top-card" : ""
-                  }`}
-                >
-                  {index === recipes.length - 1 && (
-                    <div className="card-inner">
-                      <div className="card-front">
-                        <img
-                          src={recipe.strMealThumb}
-                          alt={recipe.strMeal}
-                          className="recipe-image"
-                          onClick={() => setShowDetails(!showDetails)}
-                        />
-                        <div className="recipe-content">
-                          <h2 className="recipe-title">{recipe.strMeal}</h2>
-                          <p className="recipe-category">
-                            {recipe.strCategory} • {recipe.strArea}
-                          </p>
-                          <div className="recipe-tags">
-                            {recipe.strTags &&
-                              recipe.strTags.split(",").map((tag, i) => (
-                                <span key={i} className="tag">
-                                  {tag.trim()}
-                                </span>
-                              ))}
-                          </div>
-                        </div>
-                        <div className="action-buttons"></div>
-                        {showDetails && (
-                          <div className="recipe-details">
-                            <h3>Ingredients:</h3>
-                            <ul className="ingredients-list">
-                              {getIngredients(recipe).map((ingredient, i) => (
-                                <li key={i}>{ingredient}</li>
-                              ))}
-                            </ul>
-                            <h3>Instructions:</h3>
-                            <p className="instructions">
-                              {recipe.strInstructions}
-                            </p>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-            <div className="card-container">
-              {recipes.map((recipe, index) => (
-                <div
-                  key={recipe.idMeal}
-                  className={`recipe-card ${
-                    index === recipes.length - 3 ? "top-card" : ""
-                  }`}
-                >
-                  {index === recipes.length - 3 && (
-                    <div className="card-inner">
-                      <div className="card-front">
-                        <img
-                          src={recipe.strMealThumb}
-                          alt={recipe.strMeal}
-                          className="recipe-image"
-                          onClick={() => setShowDetails(!showDetails)}
-                        />
-                        <div className="recipe-content">
-                          <h2 className="recipe-title">{recipe.strMeal}</h2>
-                          <p className="recipe-category">
-                            {recipe.strCategory} • {recipe.strArea}
-                          </p>
-                          <div className="recipe-tags">
-                            {recipe.strTags &&
-                              recipe.strTags.split(",").map((tag, i) => (
-                                <span key={i} className="tag">
-                                  {tag.trim()}
-                                </span>
-                              ))}
-                          </div>
-                        </div>
-                        <div className="action-buttons"></div>
-                        {showDetails && (
-                          <div className="recipe-details">
-                            <h3>Ingredients:</h3>
-                            <ul className="ingredients-list">
-                              {getIngredients(recipe).map((ingredient, i) => (
-                                <li key={i}>{ingredient}</li>
-                              ))}
-                            </ul>
-                            <h3>Instructions:</h3>
-                            <p className="instructions">
-                              {recipe.strInstructions}
-                            </p>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-            <div className="card-container">
-              {recipes.map((recipe, index) => (
-                <div
-                  key={recipe.idMeal}
-                  className={`recipe-card ${
-                    index === recipes.length - 2 ? "top-card" : ""
-                  }`}
-                >
-                  {index === recipes.length - 2 && (
-                    <div className="card-inner">
-                      <div className="card-front">
-                        <img
-                          src={recipe.strMealThumb}
-                          alt={recipe.strMeal}
-                          className="recipe-image"
-                          onClick={() => setShowDetails(!showDetails)}
-                        />
-                        <div className="recipe-content">
-                          <h2 className="recipe-title">{recipe.strMeal}</h2>
-                          <p className="recipe-category">
-                            {recipe.strCategory} • {recipe.strArea}
-                          </p>
-                          <div className="recipe-tags">
-                            {recipe.strTags &&
-                              recipe.strTags.split(",").map((tag, i) => (
-                                <span key={i} className="tag">
-                                  {tag.trim()}
-                                </span>
-                              ))}
-                          </div>
-                        </div>
-                        <div className="action-buttons"></div>
-                        {showDetails && (
-                          <div className="recipe-details">
-                            <h3>Ingredients:</h3>
-                            <ul className="ingredients-list">
-                              {getIngredients(recipe).map((ingredient, i) => (
-                                <li key={i}>{ingredient}</li>
-                              ))}
-                            </ul>
-                            <h3>Instructions:</h3>
-                            <p className="instructions">
-                              {recipe.strInstructions}
-                            </p>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-            <div className="card-container">
-              {recipes.map((recipe, index) => (
-                <div
-                  key={recipe.idMeal}
-                  className={`recipe-card ${
-                    index === recipes.length - 4 ? "top-card" : ""
-                  }`}
-                >
-                  {index === recipes.length - 4 && (
-                    <div className="card-inner">
-                      <div className="card-front">
-                        <img
-                          src={recipe.strMealThumb}
-                          alt={recipe.strMeal}
-                          className="recipe-image"
-                          onClick={() => setShowDetails(!showDetails)}
-                        />
-                        <div className="recipe-content">
-                          <h2 className="recipe-title">{recipe.strMeal}</h2>
-                          <p className="recipe-category">
-                            {recipe.strCategory} • {recipe.strArea}
-                          </p>
-                          <div className="recipe-tags">
-                            {recipe.strTags &&
-                              recipe.strTags.split(",").map((tag, i) => (
-                                <span key={i} className="tag">
-                                  {tag.trim()}
-                                </span>
-                              ))}
-                          </div>
-                        </div>
-                        <div className="action-buttons"></div>
-                        {showDetails && (
-                          <div className="recipe-details">
-                            <h3>Ingredients:</h3>
-                            <ul className="ingredients-list">
-                              {getIngredients(recipe).map((ingredient, i) => (
-                                <li key={i}>{ingredient}</li>
-                              ))}
-                            </ul>
-                            <h3>Instructions:</h3>
-                            <p className="instructions">
-                              {recipe.strInstructions}
-                            </p>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-            <div className="card-container">
-              {recipes.map((recipe, index) => (
-                <div
-                  key={recipe.idMeal}
-                  className={`recipe-card ${
-                    index === recipes.length - 5 ? "top-card" : ""
-                  }`}
-                >
-                  {index === recipes.length - 5 && (
-                    <div className="card-inner">
-                      <div className="card-front">
-                        <img
-                          src={recipe.strMealThumb}
-                          alt={recipe.strMeal}
-                          className="recipe-image"
-                          onClick={() => setShowDetails(!showDetails)}
-                        />
-                        <div className="recipe-content">
-                          <h2 className="recipe-title">{recipe.strMeal}</h2>
-                          <p className="recipe-category">
-                            {recipe.strCategory} • {recipe.strArea}
-                          </p>
-                          <div className="recipe-tags">
-                            {recipe.strTags &&
-                              recipe.strTags.split(",").map((tag, i) => (
-                                <span key={i} className="tag">
-                                  {tag.trim()}
-                                </span>
-                              ))}
-                          </div>
-                        </div>
-                        <div className="action-buttons"></div>
-                        {showDetails && (
-                          <div className="recipe-details">
-                            <h3>Ingredients:</h3>
-                            <ul className="ingredients-list">
-                              {getIngredients(recipe).map((ingredient, i) => (
-                                <li key={i}>{ingredient}</li>
-                              ))}
-                            </ul>
-                            <h3>Instructions:</h3>
-                            <p className="instructions">
-                              {recipe.strInstructions}
-                            </p>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-            <div className="card-container">
-              {recipes.map((recipe, index) => (
-                <div
-                  key={recipe.idMeal}
-                  className={`recipe-card ${
-                    index === recipes.length - 6 ? "top-card" : ""
-                  }`}
-                >
-                  {index === recipes.length - 6 && (
-                    <div className="card-inner">
-                      <div className="card-front">
-                        <img
-                          src={recipe.strMealThumb}
-                          alt={recipe.strMeal}
-                          className="recipe-image"
-                          onClick={() => setShowDetails(!showDetails)}
-                        />
-                        <div className="recipe-content">
-                          <h2 className="recipe-title">{recipe.strMeal}</h2>
-                          <p className="recipe-category">
-                            {recipe.strCategory} • {recipe.strArea}
-                          </p>
-                          <div className="recipe-tags">
-                            {recipe.strTags &&
-                              recipe.strTags.split(",").map((tag, i) => (
-                                <span key={i} className="tag">
-                                  {tag.trim()}
-                                </span>
-                              ))}
-                          </div>
-                        </div>
-                        <div className="action-buttons"></div>
-                        {showDetails && (
-                          <div className="recipe-details">
-                            <h3>Ingredients:</h3>
-                            <ul className="ingredients-list">
-                              {getIngredients(recipe).map((ingredient, i) => (
-                                <li key={i}>{ingredient}</li>
-                              ))}
-                            </ul>
-                            <h3>Instructions:</h3>
-                            <p className="instructions">
-                              {recipe.strInstructions}
-                            </p>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-            <div className="card-container">
-              {recipes.map((recipe, index) => (
-                <div
-                  key={recipe.idMeal}
-                  className={`recipe-card ${
-                    index === recipes.length - 7 ? "top-card" : ""
-                  }`}
-                >
-                  {index === recipes.length - 7 && (
-                    <div className="card-inner">
-                      <div className="card-front">
-                        <img
-                          src={recipe.strMealThumb}
-                          alt={recipe.strMeal}
-                          className="recipe-image"
-                          onClick={() => setShowDetails(!showDetails)}
-                        />
-                        <div className="recipe-content">
-                          <h2 className="recipe-title">{recipe.strMeal}</h2>
-                          <p className="recipe-category">
-                            {recipe.strCategory} • {recipe.strArea}
-                          </p>
-                          <div className="recipe-tags">
-                            {recipe.strTags &&
-                              recipe.strTags.split(",").map((tag, i) => (
-                                <span key={i} className="tag">
-                                  {tag.trim()}
-                                </span>
-                              ))}
-                          </div>
-                        </div>
-                        <div className="action-buttons"></div>
-                        {showDetails && (
-                          <div className="recipe-details">
-                            <h3>Ingredients:</h3>
-                            <ul className="ingredients-list">
-                              {getIngredients(recipe).map((ingredient, i) => (
-                                <li key={i}>{ingredient}</li>
-                              ))}
-                            </ul>
-                            <h3>Instructions:</h3>
-                            <p className="instructions">
-                              {recipe.strInstructions}
-                            </p>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
+    <div className="likes-page">
+      <h1 className="likes-title">Liked Recipes: 👅</h1>
+      
+      {error && (
+        <div className="error-message">
+          {error}
         </div>
-      </div>
-    </>
+      )}
+
+      {likedRecipes.length === 0 ? (
+        <div className="no-likes-message">
+          <p>You haven't liked any recipes yet!</p>
+          <p>Start swiping to discover and save your favorite recipes.</p>
+        </div>
+      ) : (
+        <div className="likes-grid">
+          {likedRecipes.map((recipe) => (
+            <div key={recipe.idMeal} className="liked-recipe-card">
+              <div className="liked-recipe-image-container">
+                <img
+                  src={recipe.strMealThumb}
+                  alt={recipe.strMeal}
+                  className="liked-recipe-image"
+                />
+                <button
+                  onClick={() => handleRemove(recipe.idMeal)}
+                  className="remove-button"
+                  aria-label="Remove from likes"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="24"
+                    height="24"
+                    strokeWidth="1.5"
+                    fill="none"
+                    stroke="currentColor"
+                  >
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                  </svg>
+                </button>
+              </div>
+
+              <div className="liked-recipe-content">
+                <h2 className="liked-recipe-title">{recipe.strMeal}</h2>
+                <p className="liked-recipe-category">
+                  {recipe.strCategory} • {recipe.strArea}
+                </p>
+                
+                <div className="liked-recipe-tags">
+                  {recipe.strTags &&
+                    recipe.strTags.split(",").map((tag, i) => (
+                      <span key={i} className="liked-tag">
+                        {tag.trim()}
+                      </span>
+                    ))}
+                </div>
+
+                <button
+                  className="details-toggle-button"
+                  onClick={() => toggleDetails(recipe.idMeal)}
+                >
+                  {showDetails[recipe.idMeal] ? "Hide Details" : "Show Details"}
+                </button>
+
+                {showDetails[recipe.idMeal] && (
+                  <div className="liked-recipe-details">
+                    <div className="ingredients-section">
+                      <h3>Ingredients:</h3>
+                      <ul className="liked-ingredients-list">
+                        {getIngredients(recipe).map((ingredient, i) => (
+                          <li key={i}>{ingredient}</li>
+                        ))}
+                      </ul>
+                    </div>
+                    
+                    <div className="instructions-section">
+                      <h3>Instructions:</h3>
+                      <p className="liked-instructions">{recipe.strInstructions}</p>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }
