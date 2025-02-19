@@ -1,7 +1,7 @@
 import { BrowserRouter as Router, Route, Routes, Navigate } from "react-router-dom";
-import { onAuthStateChanged } from "firebase/auth";
-import { useEffect, useState } from "react";
-import { auth } from "./firebase";
+//import { onAuthStateChanged } from "firebase/auth";
+//import { useEffect, useState } from "react";
+//import { auth } from "./firebase";
 import Navbar from "./Navbar.jsx";
 import Swipe from "./pages/swipe.jsx";
 import Scan from "./pages/scan.jsx";
@@ -13,28 +13,29 @@ import Login from "./pages/login.jsx";
 import SignUp from "./pages/signup.jsx";
 
 
-//added protected route component
-//will authenticate user based on if credentials are correct
+//saving protected route component for later
+//commented out so people can navigate out of it
+//by just taking out "/login"
 const ProtectedRoute = ({ children }) => {
-  const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
+  // const [user, setUser] = useState(null);
+  // const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      setUser(currentUser);
-      setLoading(false);
-    });
+  // useEffect(() => {
+  //   const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+  //     setUser(currentUser);
+  //     setLoading(false);
+  //   });
 
-    return () => unsubscribe();
-  }, []);
+  //   return () => unsubscribe();
+  // }, []);
 
-  if (loading) {
-    return <div>Loading...</div>;
-  }
+  // if (loading) {
+  //   return <div>Loading...</div>;
+  // }
 
-  if (!user) {
-    return <Navigate to="/login" />;
-  }
+  // if (!user) {
+  //   return <Navigate to="/login" />;
+  // }
 
   return children;
 };
