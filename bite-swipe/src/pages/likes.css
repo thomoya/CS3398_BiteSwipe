@@ -16,6 +16,10 @@
   touch-action: none;
 }
 
+.card-container {
+  position: relative;
+}
+
 .element {
   display: flex;
   justify-content: space-evenly;
