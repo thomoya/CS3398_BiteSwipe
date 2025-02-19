@@ -2,6 +2,21 @@
   background-color: lightblue;
 }
 
+html,
+body {
+  overflow: hidden;
+  height: 100vh;
+}
+
+.likes-page .swipe-container {
+  margin-top: 0 !important; /* ✅ Removes any extra margin */
+  padding-top: 0 !important; /* ✅ Removes any extra padding */
+}
+
+.swipe-container {
+  background-color: lightblue;
+}
+
 .recipe-card {
   position: absolute;
   left: 0;
@@ -29,7 +44,7 @@
   text-align: center;
   background-color: lightblue;
   margin: 0;
-  padding: 10px;
+  padding-top: 10px;
 }
 
 .element {

@@ -21,6 +21,7 @@ body {
   gap: 2rem;
   padding: 0 1rem;
   font-size: 2rem;
+  height: 60px;
 }
 
 .site-title {
