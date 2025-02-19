@@ -5,10 +5,17 @@ export default function Account() {
   const [darkMode, setDarkMode] = useState(false);
 
   return (
-    <div className="mx-auto p-6 flex flex-col gap-4 bg-gray-100 min-h-screen">
+    <div className="mx-auto p-6 flex flex-col gap-4 bg-white min-h-screen mt-40">
       {/* Profile Section */}
+      <div className="relative flex justify-center">
+        <img
+          src="/batman.jpg"
+          className="w-40 h-40 rounded-full object-cover absolute top-[-160px] left-1/2 transform -translate-x-1/2"
+        />
+      </div>
+
       <div className="bg-white rounded-xl p-4 flex items-center shadow-md">
-        <img src="/avatar.png" alt="Profile" className="w-12 h-12 rounded-full object-cover" />
+        <img src="/batman.png" alt="Profile" className="w-12 h-12 rounded-full object-cover" />
         <div className="ml-4">
           <h2 className="text-lg font-semibold">Bruce Wayne</h2>
           <p className="text-sm text-gray-500">iamnotbatman@gmail.com</p>
@@ -44,7 +51,7 @@ export default function Account() {
         </div>
       </div>
 
-      {/* Preferences */}
+      {/* Preferences/ Dark mode */}
       <div className="bg-white rounded-xl p-4 shadow-md">
         <div className="flex justify-between items-center">
           <div className="flex items-center gap-2">
