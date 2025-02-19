@@ -21,7 +21,7 @@ function App() {
         <Route path="/likes" element={<Likes />} />
         <Route path="/account" element={<Account />} />
         <Route path="/login" element={<Login />} />
-        <Route path="/signup" element={<SignUp />} />
+        <Route path="/signup" element={<SignUp />} />Remove-Item -Recurse -Force node_modules, package-lock.json
       </Routes>
     </Router>
   );

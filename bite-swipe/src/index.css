@@ -1,3 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
 * {
   box-sizing: border-box;
 }
@@ -12,7 +17,7 @@ body {
   bottom: 0;
   left: 0;
   width: 100%;
-  background-color: #333;
+  background-color: #c82280;
   color: white;
   display: flex;
   justify-content: space-between;
@@ -56,5 +61,5 @@ body {
 .active {
   font-weight: bold;
   text-decoration: underline;
-  color: #f39c12; /* Highlight color */
+  color: #f39c12; 
 }
