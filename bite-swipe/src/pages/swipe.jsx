@@ -1,13 +1,37 @@
 import React, { useState, useEffect } from "react";
 import { useSwipeable } from "react-swipeable";
+import { useRecipes } from "../context/RecipeContext";
 import "./swipe.css";
 
 export default function Swipe() {
-  const [recipes, setRecipes] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const {
+    recipes,
+    loading,
+    error,
+    areas,
+    categories,
+    fetchRandomRecipes,
+    filterRecipes,
+    likeRecipe,
+    unlikeRecipe,
+    removeRecipeFromStack,
+    isRecipeLiked
+  } = useRecipes();
+
   const [showDetails, setShowDetails] = useState(false);
+  const [selectedArea, setSelectedArea] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("");
   const [swipeDirection, setSwipeDirection] = useState(null);
+
+  useEffect(() => {
+    if (selectedArea || selectedCategory) {
+      const filterType = selectedArea ? 'area' : 'category';
+      const filterValue = selectedArea || selectedCategory;
+      filterRecipes(filterType, filterValue);
+    } else {
+      fetchRandomRecipes(5);
+    }
+  }, [selectedArea, selectedCategory]);
 
   const handlers = useSwipeable({
     onSwipeStart: () => {
@@ -55,35 +79,6 @@ export default function Swipe() {
     trackMouse: true,
   });
 
-  const fetchRecipes = async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const recipePromises = Array(5)
-        .fill()
-        .map(async () => {
-          const response = await fetch(
-            "https://www.themealdb.com/api/json/v1/1/random.php"
-          );
-          if (!response.ok) throw new Error("Failed to fetch recipe");
-          const data = await response.json();
-          return data.meals[0];
-        });
-
-      const newRecipes = await Promise.all(recipePromises);
-      setRecipes((prevRecipes) => [...prevRecipes, ...newRecipes]);
-    } catch (err) {
-      setError("Failed to fetch recipes. Please try again.");
-      console.error("Error fetching recipes:", err);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchRecipes();
-  }, []);
-
   const handleLike = (recipe) => {
     const card = document.querySelector(".recipe-card.top-card");
     if (card) {
@@ -91,10 +86,17 @@ export default function Swipe() {
       card.style.transition = "transform 0.5s";
 
       setTimeout(() => {
-        setRecipes((prevRecipes) =>
-          prevRecipes.filter((r) => r.idMeal !== recipe.idMeal)
-        );
-        if (recipes.length <= 2) fetchRecipes();
+        likeRecipe(recipe);
+        removeRecipeFromStack(recipe.idMeal);
+        if (recipes.length <= 2) {
+          if (selectedArea || selectedCategory) {
+            const filterType = selectedArea ? 'area' : 'category';
+            const filterValue = selectedArea || selectedCategory;
+            filterRecipes(filterType, filterValue);
+          } else {
+            fetchRandomRecipes(5);
+          }
+        }
       }, 500);
     }
   };
@@ -106,10 +108,17 @@ export default function Swipe() {
       card.style.transition = "transform 0.5s";
 
       setTimeout(() => {
-        setRecipes((prevRecipes) =>
-          prevRecipes.filter((r) => r.idMeal !== recipe.idMeal)
-        );
-        if (recipes.length <= 2) fetchRecipes();
+        unlikeRecipe(recipe.idMeal);
+        removeRecipeFromStack(recipe.idMeal);
+        if (recipes.length <= 2) {
+          if (selectedArea || selectedCategory) {
+            const filterType = selectedArea ? 'area' : 'category';
+            const filterValue = selectedArea || selectedCategory;
+            filterRecipes(filterType, filterValue);
+          } else {
+            fetchRandomRecipes(5);
+          }
+        }
       }, 500);
     }
   };
@@ -126,8 +135,53 @@ export default function Swipe() {
     return ingredients;
   };
 
+  const handleAreaChange = (e) => {
+    setSelectedArea(e.target.value);
+    setSelectedCategory(""); // Reset category when area changes
+  };
+
+  const handleCategoryChange = (e) => {
+    setSelectedCategory(e.target.value);
+    setSelectedArea(""); // Reset area when category changes
+  };
+
+  const getValidTags = (tagString) => {
+    if (!tagString) return [];
+    return tagString.split(',')
+      .map(tag => tag.trim())
+      .filter(tag => tag && tag !== 'null' && tag !== 'undefined');
+  };
+
   return (
     <div className="swipe-container">
+      <div className="filter-container">
+        <select 
+          value={selectedArea} 
+          onChange={handleAreaChange}
+          className="filter-select"
+        >
+          <option value="">All Cuisines</option>
+          {areas?.map((area) => (
+            <option key={area.strArea} value={area.strArea}>
+              {area.strArea}
+            </option>
+          ))}
+        </select>
+
+        <select 
+          value={selectedCategory} 
+          onChange={handleCategoryChange}
+          className="filter-select"
+        >
+          <option value="">All Categories</option>
+          {categories?.map((category) => (
+            <option key={category.strCategory} value={category.strCategory}>
+              {category.strCategory}
+            </option>
+          ))}
+        </select>
+      </div>
+
       {loading && recipes.length === 0 && (
         <div className="loading-text">Loading recipes...</div>
       )}
@@ -135,7 +189,7 @@ export default function Swipe() {
       {error && (
         <div className="error-message">
           {error}
-          <button onClick={fetchRecipes} className="retry-button">
+          <button onClick={fetchRandomRecipes} className="retry-button">
             Retry
           </button>
         </div>
@@ -164,14 +218,14 @@ export default function Swipe() {
                       <p className="recipe-category">
                         {recipe.strCategory} • {recipe.strArea}
                       </p>
-                      <div className="recipe-tags">
-                        {recipe.strTags &&
-                          recipe.strTags.split(",").map((tag, i) => (
-                            <span key={i} className="tag">
-                              {tag.trim()}
-                            </span>
+                      {/* Only render tags section if there are valid tags */}
+                      {getValidTags(recipe.strTags).length > 0 && (
+                        <div className="recipe-tags">
+                          {getValidTags(recipe.strTags).map((tag, i) => (
+                            <span key={i} className="tag">{tag}</span>
                           ))}
-                      </div>
+                        </div>
+                      )}
                     </div>
                     <div className="action-buttons">
                       <button
@@ -193,7 +247,9 @@ export default function Swipe() {
                       </button>
                       <button
                         onClick={() => handleLike(recipe)}
-                        className="like-button"
+                        className={`like-button ${
+                          isRecipeLiked(recipe.idMeal) ? "liked" : ""
+                        }`}
                         aria-label="Like recipe"
                       >
                         <svg
@@ -201,7 +257,7 @@ export default function Swipe() {
                           width="24"
                           height="24"
                           strokeWidth="1.5"
-                          fill="none"
+                          fill={isRecipeLiked(recipe.idMeal) ? "currentColor" : "none"}
                           stroke="currentColor"
                         >
                           <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
