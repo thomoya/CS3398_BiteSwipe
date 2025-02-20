@@ -13,6 +13,10 @@ export default function SignUp() {
                     <label htmlFor="password">Password:</label>
                     <input type="password" id="password" name="password" required />
                 </div>
+                <div className="form-group">
+                    <label htmlFor="confirm-password">Confirm Password:</label>
+                    <input type="password" id="confirm-password" name="confirm-password" required />
+                </div>
                 <button type="submit">Sign up</button>
             </form>
         </div>
