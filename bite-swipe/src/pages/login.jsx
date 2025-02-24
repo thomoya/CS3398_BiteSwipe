@@ -20,7 +20,7 @@ export default function Login() {
     };
 
     return (
-        <div className="login-page">
+        <body className="login-page">
             <div className="login-container">
                 <h1><b>LOGIN</b></h1>
                 <form onSubmit={handleSubmit}>
@@ -50,6 +50,6 @@ export default function Login() {
                 </form>
                 <p>Don't have an account yet? <Link to= "/signup">Sign UP!</Link></p> 
             </div>
-        </div>
+        </body>
     );
 }
