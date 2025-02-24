@@ -1,42 +1,55 @@
-import React from 'react';
+import React, { useState } from 'react';
+import './login.css';
 import { Link } from 'react-router-dom';
-
-//Just a skeleton of a login page, this will later be changed 
-//depending on the UI team
+import { getAuth, signInWithEmailAndPassword } from "firebase/auth";
+import { auth } from '../firebase';
 
 export default function Login() {
-  return (
-    <div className="login-container">
-      <div className="login-box">
-        <h2 className="login-title">Login</h2>
-        
-        <form className="login-form">
-          <div className="form-group">
-            <label>Username</label>
-            <input
-              type="text"
-              placeholder="Username"
-              className="form-input"
-            />
-          </div>
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
 
-          <div className="form-group">
-            <label>Password</label>
-            <input
-              type="password"
-              placeholder="Password"
-              className="form-input"
-            />
-          </div>
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        try {
+            await signInWithEmailAndPassword(auth, email, password);
+            alert("User signed in successfully");
+        } catch (error) {
+            console.error("Error signing in: ", error);
+            alert("Error signing in: " + error.message);
+        }
+    };
 
-          <button type="submit" className="login-button">
-            Login
-          </button>
-        </form>
-
-        <p>Don't have an account yet? <Link to= "/signup">Sign UP!</Link></p> 
-
-      </div>
-    </div>
-  );
+    return (
+        <div className="login-page">
+            <div className="login-container">
+                <h1><b>LOGIN</b></h1>
+                <form onSubmit={handleSubmit}>
+                    <div className="form-group">
+                        <label htmlFor="email">Email:</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            required
+                        />
+                    </div>
+                    <div className="form-group">
+                        <label htmlFor="password">Password:</label>
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            required
+                        />
+                    </div>
+                    <button type="submit">Login</button>
+                </form>
+                <p>Don't have an account yet? <Link to= "/signup">Sign UP!</Link></p> 
+            </div>
+        </div>
+    );
 }
