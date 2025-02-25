@@ -23,15 +23,16 @@ body {
     position: relative;
     display: flex;
     justify-content: center;
+    margin-top: 100px;
 }
 
 .profile-image {
-    width: 160px;
-    height: 160px;
+    width: 120px;
+    height: 120px;
     border-radius: 50%;
     object-fit: cover;
     position: absolute;
-    top: -160px;
+    top: -110px;
     left: 50%;
     transform: translateX(-50%);
 }
@@ -44,6 +45,7 @@ body {
     display: flex;
     align-items: center;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-top: 10px;
 }
 
 .card img {
@@ -96,6 +98,7 @@ body {
 
 .setting-item button:hover {
     text-decoration: underline;
+    transform: translateX(-50%);
 }
 
 /* Dark Mode Toggle */
@@ -122,3 +125,5 @@ body {
 .logout-button:hover {
     background-color: #dc2626; /* Red-600 */
 }
+
+/*adding this silly little thing to the code for it to merge into dev :D*/
