@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import './login.css';
 import { Link } from 'react-router-dom';
-import { getAuth, signInWithEmailAndPassword } from "firebase/auth";
+import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from '../firebase';
 
 export default function Login() {
@@ -21,11 +21,11 @@ export default function Login() {
 
     return (
         <body className="login-page">
+            <h1 className="title">bite swipe</h1>
             <div className="login-container">
                 <h1><b>LOGIN</b></h1>
                 <form onSubmit={handleSubmit}>
                     <div className="form-group">
-                        <label htmlFor="email">Email:</label>
                         <input
                             type="email"
                             id="email"
@@ -34,9 +34,9 @@ export default function Login() {
                             onChange={(e) => setEmail(e.target.value)}
                             required
                         />
+                        <label htmlFor="email">Email:</label>
                     </div>
                     <div className="form-group">
-                        <label htmlFor="password">Password:</label>
                         <input
                             type="password"
                             id="password"
@@ -45,10 +45,11 @@ export default function Login() {
                             onChange={(e) => setPassword(e.target.value)}
                             required
                         />
+                        <label htmlFor="password">Password:</label>
                     </div>
                     <button type="submit">Login</button>
                 </form>
-                <p>Don't have an account yet? <Link to= "/signup">Sign UP!</Link></p> 
+                <p>Don't have an account yet? <Link to="/signup">Sign UP!</Link></p>
             </div>
         </body>
     );

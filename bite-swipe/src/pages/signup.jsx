@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import './signup.css';
-import { getAuth, createUserWithEmailAndPassword } from "firebase/auth";
+import { createUserWithEmailAndPassword } from "firebase/auth";
 import { auth } from '../firebase';
-
 
 export default function SignUp() {
     const [email, setEmail] = useState('');
@@ -26,11 +25,11 @@ export default function SignUp() {
 
     return (
         <body className="signup-page">
+            <h1 className="title">bite swipe</h1>
             <div className="signup-container">
                 <h1><b>SIGN UP</b></h1>
                 <form onSubmit={handleSubmit}>
                     <div className="form-group">
-                        <label htmlFor="email">Email:</label>
                         <input
                             type="email"
                             id="email"
@@ -39,9 +38,9 @@ export default function SignUp() {
                             onChange={(e) => setEmail(e.target.value)}
                             required
                         />
+                        <label htmlFor="email">Email:</label>
                     </div>
                     <div className="form-group">
-                        <label htmlFor="password">Password:</label>
                         <input
                             type="password"
                             id="password"
@@ -50,9 +49,9 @@ export default function SignUp() {
                             onChange={(e) => setPassword(e.target.value)}
                             required
                         />
+                        <label htmlFor="password">Password:</label>
                     </div>
                     <div className="form-group">
-                        <label htmlFor="confirm-password">Confirm Password:</label>
                         <input
                             type="password"
                             id="confirm-password"
@@ -61,6 +60,7 @@ export default function SignUp() {
                             onChange={(e) => setConfirmPassword(e.target.value)}
                             required
                         />
+                        <label htmlFor="confirm-password">Confirm Password:</label>
                     </div>
                     <button type="submit">Sign up</button>
                 </form>

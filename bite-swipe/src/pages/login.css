@@ -9,6 +9,13 @@ body.login-page {
     overflow: hidden;
 }
 
+.title {
+    text-align: center;
+    font-size: 72px;
+    color: white;
+    margin-top: 100px;
+}
+
 .login-container {
     display: flex;
     flex-direction: column;
@@ -70,6 +77,14 @@ input {
     color: #82896E;
 }
 
+input:focus ~ label,
+input:valid ~ label {
+    top: -20px;
+    left: 0;
+    color: #2691d9;
+    font-size: 12px;
+}
+
 button {
     padding: 10px;
     font-size: 16px;
@@ -94,12 +109,6 @@ button:hover {
     height: 2px;
     background: #2691d9;
     transition: 0.5s;
-}
-
-.form-group input:focus ~ label,
-.form-group input:valid ~ label {
-    top: -5px;
-    color: #2691d9;
 }
 
 .form-group input:focus ~ span::before,
