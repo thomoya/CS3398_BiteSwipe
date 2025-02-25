@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useSwipeable } from "react-swipeable";
-import { useRecipes } from "../context/RecipeContext";
+import { useRecipes } from "../../context/RecipeContext";
 import "./swipe.css";
 
 export default function Swipe() {

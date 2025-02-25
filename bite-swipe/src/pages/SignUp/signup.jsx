@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import './signup.css';
 import { createUserWithEmailAndPassword } from "firebase/auth";
-import { auth } from '../firebase';
+import { auth } from '../../firebase';
 
 export default function SignUp() {
     const [email, setEmail] = useState('');

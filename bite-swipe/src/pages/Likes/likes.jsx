@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useRecipes } from "../context/RecipeContext";
+import { useRecipes } from "../../context/RecipeContext";
 import "./likes.css";
 
 export default function Likes() {
