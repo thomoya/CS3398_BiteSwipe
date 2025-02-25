@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import './login.css';
 import { Link } from 'react-router-dom';
-import { getAuth, signInWithEmailAndPassword } from "firebase/auth";
+import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from '../firebase';
 
 export default function Login() {

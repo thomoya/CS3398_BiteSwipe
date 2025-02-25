@@ -25,6 +25,7 @@ export default function SignUp() {
 
     return (
         <body className="signup-page">
+            <h1 className="title">bite swipe</h1>
             <div className="signup-container">
                 <h1><b>SIGN UP</b></h1>
                 <form onSubmit={handleSubmit}>
