@@ -1,14 +1,14 @@
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
-import Navbar from "./Navbar.jsx";
-import Swipe from "./pages/swipe.jsx";
-import Scan from "./pages/scan.jsx";
-import Pantry from "./pages/pantry.jsx";
-import Likes from "./pages/likes.jsx";
-import Account from "./pages/account.jsx";
-import Home from "./pages/home.jsx";
-import Login from "./pages/login.jsx";
-import SignUp from "./pages/signup.jsx";
-import { RecipeProvider } from './context/RecipeContext';
+import Navbar from "./pages/Navbar/Navbar.jsx";
+import Swipe from "./pages/Swipe/swipe.jsx";
+import Scan from "./pages/Scan/scan.jsx";
+import Pantry from "./pages/Pantry/pantry.jsx";
+import Likes from "./pages/Likes/likes.jsx";
+import Account from "./pages/Account/account.jsx";
+import Home from "./pages/Home/home.jsx";
+import Login from "./pages/Login/login.jsx";
+import SignUp from "./pages/SignUp/signup.jsx";
+import { RecipeProvider } from "./context/RecipeContext.jsx";
 
 function App() {
   return (
