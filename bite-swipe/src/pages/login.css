@@ -9,6 +9,13 @@ body.login-page {
     overflow: hidden;
 }
 
+.title {
+    text-align: center;
+    font-size: 72px;
+    color: white;
+    margin-top: 100px;
+}
+
 .login-container {
     display: flex;
     flex-direction: column;

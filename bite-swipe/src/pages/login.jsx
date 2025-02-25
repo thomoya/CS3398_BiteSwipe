@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import './login.css';
 import { Link } from 'react-router-dom';
-import { signInWithEmailAndPassword } from "firebase/auth";
+import { getAuth, signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from '../firebase';
 
 export default function Login() {
@@ -21,6 +21,7 @@ export default function Login() {
 
     return (
         <body className="login-page">
+            <h1 className="title">bite swipe</h1>
             <div className="login-container">
                 <h1><b>LOGIN</b></h1>
                 <form onSubmit={handleSubmit}>
