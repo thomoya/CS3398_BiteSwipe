@@ -81,13 +81,13 @@ Why are you doing this, the impact or change you hope to make?
 
 - `Jira Task: Bruce -  Design the Login Page UI (Wireframe & Mockups)` 
     - [Scrum-8](https://cs3308-cardassians-spring.atlassian.net/browse/SCRUM-8?atlOrigin=eyJpIjoiY2YyNmEwNjg1MzM1NDBmMGFhMzEwNmY3NGUwYzVmNjYiLCJwIjoiaiJ9), 
-    [Bitbucket]() 
+    [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/cardassians/branch/SCRUM-8-design-the-login-page-ui-wirefra) 
 - `Jira Task: Bruce - Implement the Login Page UI in React` 
     - [Scrum-10](https://cs3308-cardassians-spring.atlassian.net/browse/SCRUM-10?atlOrigin=eyJpIjoiNTVhNTYyYjM1NGU2NDQyMDgxOGUxY2VkMGY2MTQ0YTMiLCJwIjoiaiJ9), 
-    [Bitbucket]() 
+    [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/cardassians/branch/feature/SCRUM-10-implement-the-login-page-ui-in-) 
 - `Jira Task: Bruce - Perform UI/UX Testing and Refinement` 
     - [Scrum-13](https://cs3308-cardassians-spring.atlassian.net/browse/SCRUM-13?atlOrigin=eyJpIjoiNGM4ZGQ5YmNjNWE2NDkwMGE5NWFlYmQxNzI3OWMyYjgiLCJwIjoiaiJ9), 
-    [Bitbucket]() 
+    [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/cardassians/branch/SCRUM-13-perform-ui-ux-testing-and-refin) 
 <br />
 
 **Jennifer** : "insert features implemented here"
