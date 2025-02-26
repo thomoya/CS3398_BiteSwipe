@@ -91,10 +91,10 @@ Why are you doing this, the impact or change you hope to make?
 <br />
 
 **Jennifer** : "insert features implemented here"
-- `Jira Task: Jennifer -  ` 
+- `Jira Task: Jennifer - Create Account Page ` 
     - [Scrum-55](https://cs3308-cardassians-spring.atlassian.net/browse/SCRUM-55), 
     [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/cardassians/commits/619536dd20386c61fa085bd057576247f4571208) 
-- `Jira Task: Jennifer - ` 
+- `Jira Task: Jennifer - Organize Workspace` 
     - [Scrum-60](https://cs3308-cardassians-spring.atlassian.net/browse/SCRUM-60), 
     [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/cardassians/commits/70f354c29b4a81113ca536955a584de9d0a138de) 
 <br />
