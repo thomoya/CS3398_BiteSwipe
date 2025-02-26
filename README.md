@@ -103,15 +103,18 @@ Why are you doing this, the impact or change you hope to make?
 <br />
 
 **Rudy** : "Utilize an API for Recipes"
-- `Jira Task: Rudy - ` 
-    - [Scrum-](), 
-    [Bitbucket]() 
-- `Jira Task: Rudy - ` 
-    - [Scrum-](), 
-    [Bitbucket]() 
-- `Jira Task: Rudy - ` 
-    - [Scrum-](), 
-    [Bitbucket]() 
+- `Jira Task: Rudy - "Get Recipes Button"` 
+    - [Scrum-43](https://cs3308-cardassians-spring.atlassian.net/browse/SCRUM-43), 
+    [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/cardassians/branch/SCRUM-43-get-recipes-button-that-trigger) 
+- `Jira Task: Rudy - Implement function for recipe fetching` 
+    - [Scrum-44](https://cs3308-cardassians-spring.atlassian.net/browse/SCRUM-44), 
+    [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/cardassians/branch/SCRUM-44-implement-function-for-recipe-f) 
+- `Jira Task: Rudy -  Integrate APIS in frontend` 
+    - [Scrum-45](https://cs3308-cardassians-spring.atlassian.net/browse/SCRUM-45), 
+    [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/cardassians/branch/SCRUM-45-integrate-apis-in-frontend) 
+- `Jira Task: Rudy - Test API on different pages` 
+    - [Scrum-46](https://cs3308-cardassians-spring.atlassian.net/browse/SCRUM-46), 
+    [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/cardassians/branch/SCRUM-46-test-api-on-different-pages) 
 <br />
 
 
@@ -119,6 +122,8 @@ Why are you doing this, the impact or change you hope to make?
 
 - Debug & Firebase Authentication fully working
 - Receipt Scanner Implemented and Populating Pantry Page
+- Implement a database to store user likes and dislikes
+
 
 
 ### Reports
