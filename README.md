@@ -51,27 +51,78 @@ Why are you doing this, the impact or change you hope to make?
 ## Features
 ### Sprint 1 Contributions
 
-*** Alyana ***
-"Initialized the application's database to allow login/account for user's account information to be stored, and provided a page for users to populate their pantry by adding and deleting ingredients."
+**Alyana** :"Initialized the app's database to allow login/signup for user account information to be stored, and provided a page for users to populate their pantry."
 
-*** Aidan ***
-"insert features implemented here"
+- `Jira Task: Alyana -  Creation of Login and Signup Pages` 
+    - [Scrum-50](https://cs3308-cardassians-spring.atlassian.net/jira/software/projects/SCRUM/boards/1?selectedIssue=SCRUM-50), 
+    [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/cardassians/src/SCRUM-50-as-a-user-i-would-like-to-acces/) 
+- `Jira Task: Alyana - Setup Firebase Authentication` 
+    - [Scrum-59](https://cs3308-cardassians-spring.atlassian.net/jira/software/projects/SCRUM/boards/1?selectedIssue=SCRUM-59), 
+    [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/cardassians/src/SCRUM-59-fix-pantry-implementation/) 
+- `Jira Task: Alyana - Pantry Implementation` 
+    - [Scrum-30](https://cs3308-cardassians-spring.atlassian.net/jira/software/projects/SCRUM/boards/1?selectedIssue=SCRUM-30), 
+    [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/cardassians/src/SCRUM-30-setup-firebase-authentication/) 
+<br />
 
-*** Bruce ***
-"insert features implemented here"
+**Aidan** : "Created a menu bar that routes between pages, created the liked recipe page and initialized the repo with all dependencies"
 
-*** Jennifer ***
-"insert features implemented here"
+- `Jira Task: Aidan -  Create main pages with and menu bar (Installed all dependencies and got react app running` 
+    - [Scrum-48](https://cs3308-cardassians-spring.atlassian.net/jira/software/projects/SCRUM/boards/1?selectedIssue=SCRUM-48), 
+    [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/cardassians/commits/branch/feature%2FSCRUM-48-create-main-pages-with-and-menu) 
+- `Jira Task: Aidan - Create menu bar` 
+    - [Scrum-49](https://cs3308-cardassians-spring.atlassian.net/jira/software/projects/SCRUM/boards/1?selectedIssue=SCRUM-49), 
+    [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/cardassians/commits/branch/SCRUM-49-create-menu-bar) 
+- `Jira Task: Aidan - Likes Page` 
+    - [Scrum-27](https://cs3308-cardassians-spring.atlassian.net/jira/software/projects/SCRUM/boards/1?selectedIssue=SCRUM-27), 
+    [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/cardassians/commits/branch/SCRUM-27-likes-page) 
+<br />
 
-*** Rudy ***
-"insert features implemented here"
+**Bruce** : "Designed the login and signup page UI concepts, building the HTML framework, creating CSS templates, and implementing one additional Firebase integration.”
 
+- `Jira Task: Bruce -  Design the Login Page UI (Wireframe & Mockups)` 
+    - [Scrum-8](https://cs3308-cardassians-spring.atlassian.net/browse/SCRUM-8?atlOrigin=eyJpIjoiY2YyNmEwNjg1MzM1NDBmMGFhMzEwNmY3NGUwYzVmNjYiLCJwIjoiaiJ9), 
+    [Bitbucket]() 
+- `Jira Task: Bruce - Implement the Login Page UI in React` 
+    - [Scrum-10](https://cs3308-cardassians-spring.atlassian.net/browse/SCRUM-10?atlOrigin=eyJpIjoiNTVhNTYyYjM1NGU2NDQyMDgxOGUxY2VkMGY2MTQ0YTMiLCJwIjoiaiJ9), 
+    [Bitbucket]() 
+- `Jira Task: Bruce - Perform UI/UX Testing and Refinement` 
+    - [Scrum-13](https://cs3308-cardassians-spring.atlassian.net/browse/SCRUM-13?atlOrigin=eyJpIjoiNGM4ZGQ5YmNjNWE2NDkwMGE5NWFlYmQxNzI3OWMyYjgiLCJwIjoiaiJ9), 
+    [Bitbucket]() 
+<br />
+
+**Jennifer** : "insert features implemented here"
+- `Jira Task: Jennifer -  ` 
+    - [Scrum-](), 
+    [Bitbucket]() 
+- `Jira Task: Jennifer - ` 
+    - [Scrum-](), 
+    [Bitbucket]() 
+- `Jira Task: Jennifer - ` 
+    - [Scrum-](), 
+    [Bitbucket]() 
+<br />
+
+**Rudy** : "Utilize an API for Recipes"
+- `Jira Task: Rudy - ` 
+    - [Scrum-](), 
+    [Bitbucket]() 
+- `Jira Task: Rudy - ` 
+    - [Scrum-](), 
+    [Bitbucket]() 
+- `Jira Task: Rudy - ` 
+    - [Scrum-](), 
+    [Bitbucket]() 
+<br />
 
 
 ### Sprint 2 Next Steps ###
 
 - Debug & Firebase Authentication fully working
-- Reciept Scanner Implemented and Populating Pantry Page
+- Receipt Scanner Implemented and Populating Pantry Page
+
+
+### Reports
+
 
 ## Visuals
 > will change later on
