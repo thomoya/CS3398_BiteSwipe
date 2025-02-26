@@ -92,14 +92,11 @@ Why are you doing this, the impact or change you hope to make?
 
 **Jennifer** : "insert features implemented here"
 - `Jira Task: Jennifer -  ` 
-    - [Scrum-](), 
-    [Bitbucket]() 
+    - [Scrum-55](https://cs3308-cardassians-spring.atlassian.net/browse/SCRUM-55), 
+    [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/cardassians/commits/619536dd20386c61fa085bd057576247f4571208) 
 - `Jira Task: Jennifer - ` 
-    - [Scrum-](), 
-    [Bitbucket]() 
-- `Jira Task: Jennifer - ` 
-    - [Scrum-](), 
-    [Bitbucket]() 
+    - [Scrum-60](https://cs3308-cardassians-spring.atlassian.net/browse/SCRUM-60), 
+    [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/cardassians/commits/70f354c29b4a81113ca536955a584de9d0a138de) 
 <br />
 
 **Rudy** : "Utilize an API for Recipes"
@@ -124,6 +121,9 @@ Why are you doing this, the impact or change you hope to make?
 - Receipt Scanner Implemented and Populating Pantry Page
 - Implement a database to store user likes and dislikes
 - Improve existing UI and add new UI components to pages
+- Create on click links to another screen for each of the options in account page
+- Integrate UI to work with the API key on likes page
+
 
 
 ### Reports
