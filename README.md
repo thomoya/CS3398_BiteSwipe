@@ -45,16 +45,33 @@ Why are you doing this, the impact or change you hope to make?
 ## Technologies Used
 - Frontend: NextJS, React/React Native
 - Backend - Firebase (BaaS)
-- Jira, BitBucket
+- Jira, BitBucket for 
 
 
 ## Features
-List the ready features here:
+### Sprint 1 Contributions
+
+*** Alyana ***
+"Initialized the application's database to allow login/account for user's account information to be stored, and provided a page for users to populate their pantry by adding and deleting ingredients."
+
+*** Aidan ***
+"insert features implemented here"
+
+*** Bruce ***
+"insert features implemented here"
+
+*** Jennifer ***
+"insert features implemented here"
+
+*** Rudy ***
+"insert features implemented here"
 
 
-- Log In/Profile Feature
-- Tinder Card Swipes (left or right)
-- Storing meals once matched (swiped right to like)
+
+### Sprint 2 Next Steps ###
+
+- Debug & Firebase Authentication fully working
+- Reciept Scanner Implemented and Populating Pantry Page
 
 ## Visuals
 > will change later on
