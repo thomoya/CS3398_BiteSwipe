@@ -127,7 +127,7 @@ Why are you doing this, the impact or change you hope to make?
 
 
 ### Reports
-
+![Burnup Chart](images/Burnup_Chart.png)
 
 ## Visuals
 > will change later on
