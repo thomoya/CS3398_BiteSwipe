@@ -16,7 +16,7 @@ function App() {
       <RecipeProvider>
         <Navbar />
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<Login />} />
           <Route path="/swipe" element={<Swipe />} />
           <Route path="/scan" element={<Scan />} />
           <Route path="/pantry" element={<Pantry />} />
