@@ -123,7 +123,7 @@ Why are you doing this, the impact or change you hope to make?
 - Debug & Firebase Authentication fully working
 - Receipt Scanner Implemented and Populating Pantry Page
 - Implement a database to store user likes and dislikes
-
+- Improve existing UI and add new UI components to pages
 
 
 ### Reports
