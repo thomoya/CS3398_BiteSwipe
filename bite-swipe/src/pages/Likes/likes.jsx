@@ -4,7 +4,8 @@ import "./likes.css";
 
 export default function Likes() {
   const { likedRecipes, unlikeRecipe, error } = useRecipes();
-  const [showDetails, setShowDetails] = useState({});
+  const [selectedRecipe, setSelectedRecipe] = useState(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const getIngredients = (recipe) => {
     const ingredients = [];
@@ -18,16 +19,30 @@ export default function Likes() {
     return ingredients;
   };
 
-  const toggleDetails = (recipeId) => {
-    setShowDetails(prev => ({
-      ...prev,
-      [recipeId]: !prev[recipeId]
-    }));
+  // Open modal with selected recipe details
+  const openRecipeModal = (recipe) => {
+    setSelectedRecipe(recipe);
+    setIsModalOpen(true);
+    document.body.style.overflow = 'hidden'; // Prevent scrolling when modal is open
+  };
+
+  // Close the modal
+  const closeModal = () => {
+    setIsModalOpen(false);
+    document.body.style.overflow = 'auto'; // Restore scrolling
   };
 
   // Remove recipe from liked recipes
-  const handleRemove = (recipeId) => {
+  const handleRemove = (recipeId, event) => {
+    event.stopPropagation(); // Prevent opening modal when removing
     unlikeRecipe(recipeId);
+  };
+
+  // Close modal when clicking outside of content
+  const handleModalBackdropClick = (event) => {
+    if (event.target.classList.contains('modal-backdrop')) {
+      closeModal();
+    }
   };
 
   return (
@@ -56,7 +71,7 @@ export default function Likes() {
                   className="liked-recipe-image"
                 />
                 <button
-                  onClick={() => handleRemove(recipe.idMeal)}
+                  onClick={(e) => handleRemove(recipe.idMeal, e)}
                   className="remove-button"
                   aria-label="Remove from likes"
                 >
@@ -90,32 +105,89 @@ export default function Likes() {
                 </div>
 
                 <button
-                  className="details-toggle-button"
-                  onClick={() => toggleDetails(recipe.idMeal)}
+                  className="view-details-button"
+                  onClick={() => openRecipeModal(recipe)}
                 >
-                  {showDetails[recipe.idMeal] ? "Hide Details" : "Show Details"}
+                  View Details
                 </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
 
-                {showDetails[recipe.idMeal] && (
-                  <div className="liked-recipe-details">
-                    <div className="ingredients-section">
-                      <h3>Ingredients:</h3>
-                      <ul className="liked-ingredients-list">
-                        {getIngredients(recipe).map((ingredient, i) => (
-                          <li key={i}>{ingredient}</li>
-                        ))}
-                      </ul>
-                    </div>
-                    
-                    <div className="instructions-section">
-                      <h3>Instructions:</h3>
-                      <p className="liked-instructions">{recipe.strInstructions}</p>
-                    </div>
+      {/* Recipe Details Modal */}
+      {isModalOpen && selectedRecipe && (
+        <div className="modal-backdrop" onClick={handleModalBackdropClick}>
+          <div className="recipe-modal">
+            <button className="modal-close-button" onClick={closeModal}>
+              <svg
+                viewBox="0 0 24 24"
+                width="24"
+                height="24"
+                strokeWidth="1.5"
+                fill="none"
+                stroke="currentColor"
+              >
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+            
+            <div className="modal-content">
+              <div className="modal-recipe-header">
+                <img 
+                  src={selectedRecipe.strMealThumb} 
+                  alt={selectedRecipe.strMeal} 
+                  className="modal-recipe-image" 
+                />
+                <div className="modal-recipe-info">
+                  <h2 className="modal-recipe-title">{selectedRecipe.strMeal}</h2>
+                  <p className="modal-recipe-category">
+                    {selectedRecipe.strCategory} • {selectedRecipe.strArea}
+                  </p>
+                  <div className="modal-recipe-tags">
+                    {selectedRecipe.strTags &&
+                      selectedRecipe.strTags.split(",").map((tag, i) => (
+                        <span key={i} className="modal-tag">
+                          {tag.trim()}
+                        </span>
+                      ))}
+                  </div>
+                </div>
+              </div>
+              
+              <div className="modal-recipe-details">
+                <div className="modal-ingredients-section">
+                  <h3>Ingredients</h3>
+                  <ul className="modal-ingredients-list">
+                    {getIngredients(selectedRecipe).map((ingredient, i) => (
+                      <li key={i}>{ingredient}</li>
+                    ))}
+                  </ul>
+                </div>
+                
+                <div className="modal-instructions-section">
+                  <h3>Instructions</h3>
+                  <p className="modal-instructions">{selectedRecipe.strInstructions}</p>
+                </div>
+                
+                {selectedRecipe.strYoutube && (
+                  <div className="modal-video-section">
+                    <h3>Video Tutorial</h3>
+                    <a 
+                      href={selectedRecipe.strYoutube} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="modal-video-link"
+                    >
+                      Watch on YouTube
+                    </a>
                   </div>
                 )}
               </div>
             </div>
-          ))}
+          </div>
         </div>
       )}
     </div>
