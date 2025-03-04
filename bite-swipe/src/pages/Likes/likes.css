@@ -77,13 +77,13 @@
   transform: scale(1.05);
 }
 
-/* Remove Button */
+/* Remove Button - Increased size for mobile touch */
 .remove-button {
   position: absolute;
   top: 0.75rem;
   right: 0.75rem;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 3rem; /* Increased from 2.5rem */
+  height: 3rem; /* Increased from 2.5rem */
   border-radius: 50%;
   background-color: rgba(255, 255, 255, 0.9);
   border: none;
@@ -136,10 +136,10 @@
   font-size: 0.875rem;
 }
 
-/* View Details Button */
+/* View Details Button - Increased padding for mobile touch */
 .view-details-button {
   width: 100%;
-  padding: 0.75rem;
+  padding: 1rem; /* Increased from 0.75rem */
   background-color: #007AFF;
   border: none;
   border-radius: 0.5rem;
@@ -206,12 +206,13 @@
   }
 }
 
+/* Increased size for mobile touch */
 .modal-close-button {
   position: absolute;
   top: 1rem;
   right: 1rem;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 3rem; /* Increased from 2.5rem */
+  height: 3rem; /* Increased from 2.5rem */
   border-radius: 50%;
   background-color: rgba(255, 255, 255, 0.9);
   border: none;
@@ -321,9 +322,10 @@
   white-space: pre-line;
 }
 
+/* Video button made larger for touch */
 .modal-video-link {
   display: inline-block;
-  padding: 0.75rem 1.5rem;
+  padding: 1rem 1.5rem; /* Increased from 0.75rem */
   background-color: #ff0000;
   color: white;
   border-radius: 0.5rem;
@@ -336,7 +338,7 @@
   background-color: #cc0000;
 }
 
-/* Responsive Design */
+/* Responsive Design - Enhanced */
 @media (max-width: 768px) {
   .likes-page {
     padding: 1rem;
@@ -344,7 +346,7 @@
 
   .likes-grid {
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 1rem;
+    gap: 1.5rem;
   }
 
   .likes-title {
@@ -370,15 +372,24 @@
     margin: 1rem;
     max-height: calc(100vh - 2rem);
   }
+  
+  .modal-recipe-title {
+    font-size: 1.75rem;
+  }
 }
 
 @media (max-width: 480px) {
+  .likes-page {
+    padding: 0.75rem;
+  }
+  
   .likes-grid {
     grid-template-columns: 1fr;
+    gap: 1rem;
   }
 
   .liked-recipe-card {
-    margin-bottom: 1rem;
+    margin-bottom: 0; /* Removed redundant margin */
   }
 
   .liked-recipe-content {
@@ -390,17 +401,65 @@
   }
   
   .modal-backdrop {
-    padding: 0;
+    padding: 1rem; /* Add some padding instead of removing it */
   }
   
   .recipe-modal {
-    width: 100%;
-    margin: 0;
-    border-radius: 0;
-    max-height: 100vh;
+    width: 95%;
+    margin: 0 auto;
+    border-radius: 0.75rem; /* Keep border radius */
+    max-height: 90vh; /* Keep it from being full height */
+    overflow-y: auto;
   }
   
   .modal-recipe-image {
-    border-radius: 0;
+    border-top-left-radius: 0.75rem;
+    border-top-right-radius: 0.75rem;
+    height: 180px; /* Reduced height for small screens */
+  }
+  
+  .modal-recipe-info,
+  .modal-recipe-details {
+    padding: 1.25rem; /* More compact padding */
+  }
+  
+  .modal-recipe-title {
+    font-size: 1.5rem;
+  }
+  
+  .modal-close-button {
+    top: 0.5rem;
+    right: 0.5rem;
+  }
+  
+  .no-likes-message {
+    padding: 2rem 1rem;
+  }
+}
+
+/* Additional breakpoint for very small screens */
+@media (max-width: 360px) {
+  .likes-title {
+    font-size: 1.5rem;
+  }
+  
+  .liked-recipe-title {
+    font-size: 1.15rem;
+  }
+  
+  .modal-recipe-image {
+    height: 150px;
+  }
+  
+  .modal-recipe-title {
+    font-size: 1.35rem;
+  }
+  
+  .liked-recipe-image-container {
+    padding-top: 60%; /* Slightly different aspect ratio for very small screens */
+  }
+  
+  .modal-ingredients-list li {
+    margin-bottom: 0.75rem;
   }
 }
