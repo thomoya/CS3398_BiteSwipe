@@ -48,6 +48,7 @@
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   position: relative;
+  cursor: pointer;
 }
 
 .liked-recipe-card:hover {
@@ -76,13 +77,13 @@
   transform: scale(1.05);
 }
 
-/* Remove Button */
+/* Remove Button - Increased size for mobile touch */
 .remove-button {
   position: absolute;
   top: 0.75rem;
   right: 0.75rem;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 3rem; /* Increased from 2.5rem */
+  height: 3rem; /* Increased from 2.5rem */
   border-radius: 50%;
   background-color: rgba(255, 255, 255, 0.9);
   border: none;
@@ -92,6 +93,7 @@
   justify-content: center;
   color: #ff3b30;
   transition: all 0.2s ease;
+  z-index: 1;
 }
 
 .remove-button:hover {
@@ -134,58 +136,22 @@
   font-size: 0.875rem;
 }
 
-/* Details Toggle Button */
-.details-toggle-button {
+/* View Details Button - Increased padding for mobile touch */
+.view-details-button {
   width: 100%;
-  padding: 0.75rem;
-  background-color: #f8f8f8;
+  padding: 1rem; /* Increased from 0.75rem */
+  background-color: #007AFF;
   border: none;
   border-radius: 0.5rem;
-  color: #333;
+  color: white;
   font-size: 1rem;
+  font-weight: 500;
   cursor: pointer;
   transition: background-color 0.2s ease;
 }
 
-.details-toggle-button:hover {
-  background-color: #eee;
-}
-
-/* Recipe Details */
-.liked-recipe-details {
-  margin-top: 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid #eee;
-}
-
-.ingredients-section,
-.instructions-section {
-  margin-bottom: 1.5rem;
-}
-
-.liked-recipe-details h3 {
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: #333;
-  margin-bottom: 0.75rem;
-}
-
-.liked-ingredients-list {
-  list-style-type: disc;
-  padding-left: 1.5rem;
-  margin-bottom: 1rem;
-}
-
-.liked-ingredients-list li {
-  color: #666;
-  margin-bottom: 0.25rem;
-  line-height: 1.4;
-}
-
-.liked-instructions {
-  color: #666;
-  line-height: 1.6;
-  white-space: pre-line;
+.view-details-button:hover {
+  background-color: #0062CC;
 }
 
 /* Error Message */
@@ -200,7 +166,179 @@
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-/* Responsive Design */
+/* Modal Styles */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+.recipe-modal {
+  background-color: white;
+  border-radius: 1rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 900px;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  animation: modal-appear 0.3s ease;
+}
+
+@keyframes modal-appear {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Increased size for mobile touch */
+.modal-close-button {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 3rem; /* Increased from 2.5rem */
+  height: 3rem; /* Increased from 2.5rem */
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.9);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 10;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.modal-close-button:hover {
+  background-color: #f0f0f0;
+  transform: scale(1.1);
+}
+
+.modal-content {
+  padding: 0;
+}
+
+/* Modal Recipe Header */
+.modal-recipe-header {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.modal-recipe-image {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-top-left-radius: 1rem;
+  border-top-right-radius: 1rem;
+}
+
+.modal-recipe-info {
+  padding: 2rem;
+  background-color: white;
+}
+
+.modal-recipe-title {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.modal-recipe-category {
+  color: #666;
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.modal-recipe-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.modal-tag {
+  padding: 0.25rem 0.75rem;
+  background-color: #f0f0f0;
+  color: #666;
+  border-radius: 1rem;
+  font-size: 0.875rem;
+}
+
+/* Modal Recipe Details */
+.modal-recipe-details {
+  padding: 0 2rem 2rem;
+}
+
+.modal-ingredients-section,
+.modal-instructions-section,
+.modal-video-section {
+  margin-bottom: 2rem;
+}
+
+.modal-recipe-details h3 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 0.5rem;
+}
+
+.modal-ingredients-list {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+  columns: 2;
+}
+
+.modal-ingredients-list li {
+  color: #666;
+  margin-bottom: 0.5rem;
+  line-height: 1.4;
+  break-inside: avoid;
+}
+
+.modal-instructions {
+  color: #666;
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+/* Video button made larger for touch */
+.modal-video-link {
+  display: inline-block;
+  padding: 1rem 1.5rem; /* Increased from 0.75rem */
+  background-color: #ff0000;
+  color: white;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.modal-video-link:hover {
+  background-color: #cc0000;
+}
+
+/* Responsive Design - Enhanced */
 @media (max-width: 768px) {
   .likes-page {
     padding: 1rem;
@@ -208,22 +346,50 @@
 
   .likes-grid {
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 1rem;
+    gap: 1.5rem;
   }
 
   .likes-title {
     font-size: 1.75rem;
     margin-bottom: 1.5rem;
   }
+  
+  .modal-recipe-header {
+    flex-direction: column;
+  }
+  
+  .modal-recipe-image {
+    width: 100%;
+    height: 200px;
+  }
+  
+  .modal-ingredients-list {
+    columns: 1;
+  }
+  
+  .recipe-modal {
+    width: calc(100% - 2rem);
+    margin: 1rem;
+    max-height: calc(100vh - 2rem);
+  }
+  
+  .modal-recipe-title {
+    font-size: 1.75rem;
+  }
 }
 
 @media (max-width: 480px) {
+  .likes-page {
+    padding: 0.75rem;
+  }
+  
   .likes-grid {
     grid-template-columns: 1fr;
+    gap: 1rem;
   }
 
   .liked-recipe-card {
-    margin-bottom: 1rem;
+    margin-bottom: 0; /* Removed redundant margin */
   }
 
   .liked-recipe-content {
@@ -232,5 +398,68 @@
 
   .liked-recipe-title {
     font-size: 1.25rem;
+  }
+  
+  .modal-backdrop {
+    padding: 1rem; /* Add some padding instead of removing it */
+  }
+  
+  .recipe-modal {
+    width: 95%;
+    margin: 0 auto;
+    border-radius: 0.75rem; /* Keep border radius */
+    max-height: 90vh; /* Keep it from being full height */
+    overflow-y: auto;
+  }
+  
+  .modal-recipe-image {
+    border-top-left-radius: 0.75rem;
+    border-top-right-radius: 0.75rem;
+    height: 180px; /* Reduced height for small screens */
+  }
+  
+  .modal-recipe-info,
+  .modal-recipe-details {
+    padding: 1.25rem; /* More compact padding */
+  }
+  
+  .modal-recipe-title {
+    font-size: 1.5rem;
+  }
+  
+  .modal-close-button {
+    top: 0.5rem;
+    right: 0.5rem;
+  }
+  
+  .no-likes-message {
+    padding: 2rem 1rem;
+  }
+}
+
+/* Additional breakpoint for very small screens */
+@media (max-width: 360px) {
+  .likes-title {
+    font-size: 1.5rem;
+  }
+  
+  .liked-recipe-title {
+    font-size: 1.15rem;
+  }
+  
+  .modal-recipe-image {
+    height: 150px;
+  }
+  
+  .modal-recipe-title {
+    font-size: 1.35rem;
+  }
+  
+  .liked-recipe-image-container {
+    padding-top: 60%; /* Slightly different aspect ratio for very small screens */
+  }
+  
+  .modal-ingredients-list li {
+    margin-bottom: 0.75rem;
   }
 }
