@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
 import './login.css';
 import { Link } from 'react-router-dom';
-import { signInWithEmailAndPassword } from "firebase/auth";
+import { signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup } from "firebase/auth";
 import { auth } from '../../firebase';
 
-/* This is a test */
 export default function Login() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
@@ -17,6 +16,17 @@ export default function Login() {
         } catch (error) {
             console.error("Error signing in: ", error);
             alert("Error signing in: " + error.message);
+        }
+    };
+
+    const handleGoogleLogin = async () => {
+        const provider = new GoogleAuthProvider();
+        try {
+            await signInWithPopup(auth, provider);
+            alert("User signed in with Google successfully");
+        } catch (error) {
+            console.error("Error signing in with Google: ", error);
+            alert("Error signing in with Google: " + error.message);
         }
     };
 
@@ -50,6 +60,9 @@ export default function Login() {
                     </div>
                     <button type="submit">Login</button>
                 </form>
+                <button onClick={handleGoogleLogin} className="google-login-button">
+                    Login with Google
+                </button>
                 <p>Don't have an account yet? <Link to="/signup">Sign UP!</Link></p>
             </div>
         </body>
