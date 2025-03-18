@@ -18,7 +18,7 @@ export default function Navbar() {
       */}
       <ul>
         <li>
-          <NavLink to="/swipe">
+          <NavLink to="/Pantry">
             <FaSearch /> {/* Swipe Icon */}
           </NavLink>
         </li>
@@ -28,7 +28,7 @@ export default function Navbar() {
           </NavLink>
         </li>
         <li>
-          <NavLink to="/pantry">
+          <NavLink to="/swipe">
             <FaHome /> {/* Pantry Icon */}
           </NavLink>
         </li>
