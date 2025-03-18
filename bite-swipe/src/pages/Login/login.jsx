@@ -76,7 +76,7 @@ export default function Login() {
                         <span style={{ display: 'none' }}>Sign in with Google</span>
                     </div>
                 </button>
-                <p>Don't have an account yet? <Link to="/signup">Sign UP!</Link></p>
+                <p>Don't have an account yet? <Link to="/signup">Sign Up!</Link></p>
             </div>
         </body>
     );
