@@ -7,6 +7,7 @@ import {
   FaSearch,
 } from "react-icons/fa"; // Import icons
 
+// Test Commit
 export default function Navbar() {
   return (
     <nav className="nav">
