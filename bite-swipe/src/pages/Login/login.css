@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap');
+
 body.login-page {
     margin: 0;
     padding: 0;
@@ -13,30 +15,35 @@ body.login-page {
     text-align: center;
     font-size: 72px;
     color: white;
-    margin-top: 100px;
+    margin-top: 50px; /* Adjusted margin-top to move the title higher */
+    font-family: 'Poppins', sans-serif; /* Apply custom font */
+    background: linear-gradient(90deg, #d7754b, #a2c2a4); /* Gradient text with existing color scheme */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2); /* Add shadow effect */
 }
 
 .login-container {
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin-top: 50px;
+    margin-top: 25px;
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
     width: 35vw; /* Increased width */
     padding: 20px; /* Added padding */
-    background: #DDCBB7;
+    background: rgba(255, 255, 255, 0.5); /* White background with 50% opacity */
     border-radius: 10px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
 .login-container h1 {
     text-align: center;
-    padding: 20px 0;
-    border-bottom: 1px solid white;
+    padding: 5px 0;
     color: white;
+    font-size: 48px;
 }
 
 form {
@@ -63,6 +70,7 @@ label {
     font-size: 16px;
     pointer-events: none;
     transition: 0.5s;
+    opacity: 1; /* Ensure label is visible initially */
 }
 
 input {
@@ -83,12 +91,13 @@ input:valid ~ label {
     left: 0;
     color: #2691d9;
     font-size: 12px;
+    opacity: 0; /* Hide the label when input is focused or has a value */
 }
 
 button {
     padding: 10px;
     font-size: 16px;
-    background-color: #7B4B36;
+    background-color: #a48274;
     color: white;
     border: none;
     cursor: pointer;

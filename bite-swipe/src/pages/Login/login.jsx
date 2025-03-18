@@ -34,7 +34,7 @@ export default function Login() {
         <body className="login-page">
             <h1 className="title">bite swipe</h1>
             <div className="login-container">
-                <h1><b>LOGIN</b></h1>
+                <h1><b>Login</b></h1>
                 <form onSubmit={handleSubmit}>
                     <div className="form-group">
                         <input
@@ -72,7 +72,7 @@ export default function Login() {
                                 <path fill="none" d="M0 0h48v48H0z"></path>
                             </svg>
                         </div>
-                        <span className="gsi-material-button-contents">Sign in with Google</span>
+                        <span className="gsi-material-button-contents">Log in with Google</span>
                         <span style={{ display: 'none' }}>Sign in with Google</span>
                     </div>
                 </button>
