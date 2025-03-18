@@ -1,0 +1,32 @@
+.nav {
+    background-color: brown; /* Change the background color */
+    padding: 10px;
+    display: flex;
+    justify-content: space-around; /* Distribute items evenly */
+    align-items: center;
+}
+
+.nav ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 20px; /* Space between items */
+}
+
+.nav li {
+    display: inline;
+}
+
+.nav a {
+    color: white; /* Change the text color */
+    text-decoration: none;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    gap: 5px; /* Space between icon and text */
+}
+
+.nav a:hover {
+    color: #ff6347; /* Change color on hover */
+}
