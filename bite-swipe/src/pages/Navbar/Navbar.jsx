@@ -6,6 +6,7 @@ import {
   FaUser,
   FaSearch,
 } from "react-icons/fa"; // Import icons
+import "./Navbar.css";
 
 // Test Commit
 export default function Navbar() {
