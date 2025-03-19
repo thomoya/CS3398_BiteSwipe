@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import './MatchAnimation.css';
+import './matched.css';
 
 const MatchAnimation = ({ isVisible, recipe, onClose, onViewRecipe }) => {
   const heartsContainerRef = useRef(null);
