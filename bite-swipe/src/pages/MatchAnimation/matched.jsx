@@ -46,6 +46,12 @@ const MatchAnimation = ({ isVisible, recipe, onClose, onViewRecipe }) => {
       <div className="match-content">
         <h1 className="match-title">It's a Match!</h1>
         <div className="match-image-container">
+        {/* for adding in the profile picture
+         <img 
+          src="/default-profile.jpg" 
+          alt="Your profile"
+          className="profile-image"
+          /> */}
           <img 
             src={recipe.strMealThumb} 
             alt={recipe.strMeal}
