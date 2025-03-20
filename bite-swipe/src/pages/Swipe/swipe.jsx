@@ -1,3 +1,4 @@
+import MatchAnimation from '../MatchAnimation/matched';
 import React, { useState, useEffect } from "react";
 import { useSwipeable } from "react-swipeable";
 import { useRecipes } from "../../context/RecipeContext";
@@ -22,6 +23,8 @@ export default function Swipe() {
   const [selectedArea, setSelectedArea] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("");
   const [swipeDirection, setSwipeDirection] = useState(null);
+  const [showMatch, setShowMatch] = useState(false);
+  const [matchedRecipe, setMatchedRecipe] = useState(null);
 
   useEffect(() => {
     if (selectedArea || selectedCategory) {
@@ -85,9 +88,15 @@ export default function Swipe() {
       card.style.transform = "translateX(150%) rotate(30deg)";
       card.style.transition = "transform 0.5s";
 
+      // Set the matched recipe and show the match animation
+      setMatchedRecipe(recipe);
+
       setTimeout(() => {
         likeRecipe(recipe);
         removeRecipeFromStack(recipe.idMeal);
+
+        setShowMatch(true);
+
         if (recipes.length <= 2) {
           if (selectedArea || selectedCategory) {
             const filterType = selectedArea ? 'area' : 'category';
@@ -99,6 +108,15 @@ export default function Swipe() {
         }
       }, 500);
     }
+  };
+
+  const handleCloseMatch = () => {
+    setShowMatch(false);
+  };
+
+  const handleViewMatchedRecipe = () => {
+    setShowMatch(false);
+    setShowDetails(true);
   };
 
   const handleDislike = (recipe) => {
@@ -283,6 +301,14 @@ export default function Swipe() {
           </div>
         ))}
       </div>
+      
+      <MatchAnimation 
+  isVisible={showMatch}
+  recipe={matchedRecipe}
+  onClose={handleCloseMatch}
+  onViewRecipe={handleViewMatchedRecipe}
+/>
+
     </div>
   );
 }
