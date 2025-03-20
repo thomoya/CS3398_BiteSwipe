@@ -44,6 +44,7 @@ const MatchAnimation = ({ isVisible, recipe, onClose, onViewRecipe }) => {
   return (
     <div className={`match-overlay ${isVisible ? 'visible' : ''}`}>
       <div className="match-content">
+      <button className="match-close" onClick={onClose}>✕</button>
         <h1 className="match-title">It's a Match!</h1>
         <div className="match-image-container">
         {/* for adding in the profile picture
