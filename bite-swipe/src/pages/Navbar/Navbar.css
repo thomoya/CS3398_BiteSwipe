@@ -1,5 +1,5 @@
 .nav {
-    background-color: #82896E; /* Change the background color */
+    background-color: rgba(130, 137, 110, 0.2); /* Change the background color to translucent */
     padding: 10px;
     display: flex;
     justify-content: space-around; /* Distribute items evenly */
