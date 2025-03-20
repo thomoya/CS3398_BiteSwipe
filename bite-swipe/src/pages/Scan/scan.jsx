@@ -10,10 +10,79 @@ export default function Scan() {
     }
   };
 
+  const convertToBase64 = (file) => {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = (error) => reject(error);
+    });
+  };
+
+  const [openAIResponse, setOpenAIResponse] = useState("");
+
   const handleClick = async () => {
     if (!imageFile) {
       console.log("No image selected.");
       return;
+    }
+
+    try {
+      const base64Image = await convertToBase64(imageFile);
+
+      const response = await fetch(
+        "https://api.openai.com/v1/chat/completions",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${process.env.REACT_APP_OPENAI_API_KEY}`,
+          },
+          body: JSON.stringify({
+            model: "gpt-4o",
+            messages: [
+              {
+                role: "user",
+                content: [
+                  {
+                    type: "text",
+                    text: `Extract only the food ingredients or grocery items from this receipt.
+  
+  Exclude prices, quantities, and non-food items. Do not include any introductions or explanations.
+  
+  Output a single line of ingredient names, separated by commas only.
+  
+  Example output:
+  Eggs, Whole Milk, Chicken Breast, Spinach, Garlic`,
+                  },
+                  {
+                    type: "image_url",
+                    image_url: {
+                      url: base64Image,
+                    },
+                  },
+                ],
+              },
+            ],
+            max_tokens: 500,
+          }),
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        console.error("OpenAI Error:", data);
+        setOpenAIResponse("Error getting a response.");
+        return;
+      }
+
+      const reply = data.choices?.[0]?.message?.content;
+      console.log("Reply from OpenAI:", reply);
+      setOpenAIResponse(reply);
+    } catch (error) {
+      console.error("Error sending image to OpenAI:", error);
+      setOpenAIResponse("An unexpected error occurred.");
     }
   };
 
@@ -23,6 +92,12 @@ export default function Scan() {
       <label for="myfile">Select a file:</label>
       <input type="file" accept="image/*" onChange={handleFileChange} />
       <button onClick={handleClick}>Upload!</button>
+      {openAIResponse && (
+        <div className="response">
+          <h2>AI Description:</h2>
+          <p>{openAIResponse}</p>
+        </div>
+      )}
     </div>
   );
 }
