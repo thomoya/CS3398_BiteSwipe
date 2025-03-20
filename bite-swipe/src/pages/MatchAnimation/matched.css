@@ -94,8 +94,26 @@
     transition: transform 0.2s, background-color 0.2s;
   }
   
+
+  .match-close {
+    position: absolute;
+    cursor: pointer;
+    top: 16px;
+    right: 16px;
+    width: 20px;
+    height: 20px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
   .match-button:hover {
     transform: translateY(-2px);
+  }
+  
+  .match-close:hover {
+    opacity: 0.8;
   }
   
   .view-recipe-button {
