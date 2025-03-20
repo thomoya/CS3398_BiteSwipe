@@ -6,7 +6,9 @@ import {
   FaUser,
   FaSearch,
 } from "react-icons/fa"; // Import icons
+import "./Navbar.css";
 
+// Test Commit
 export default function Navbar() {
   return (
     <nav className="nav">
@@ -17,7 +19,7 @@ export default function Navbar() {
       */}
       <ul>
         <li>
-          <NavLink to="/swipe">
+          <NavLink to="/Pantry">
             <FaSearch /> {/* Swipe Icon */}
           </NavLink>
         </li>
@@ -27,7 +29,7 @@ export default function Navbar() {
           </NavLink>
         </li>
         <li>
-          <NavLink to="/pantry">
+          <NavLink to="/swipe">
             <FaHome /> {/* Pantry Icon */}
           </NavLink>
         </li>
