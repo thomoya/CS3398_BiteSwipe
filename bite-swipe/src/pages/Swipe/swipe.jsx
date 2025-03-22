@@ -25,6 +25,7 @@ export default function Swipe() {
   const [swipeDirection, setSwipeDirection] = useState(null);
   const [showMatch, setShowMatch] = useState(false);
   const [matchedRecipe, setMatchedRecipe] = useState(null);
+  const [dislikedRecipes, setDislikedRecipes] = useState([]);
 
   useEffect(() => {
     if (selectedArea || selectedCategory) {
@@ -128,6 +129,7 @@ export default function Swipe() {
       setTimeout(() => {
         unlikeRecipe(recipe.idMeal);
         removeRecipeFromStack(recipe.idMeal);
+        setDislikedRecipes([...dislikedRecipes, recipe]); // Add to disliked recipes
         if (recipes.length <= 2) {
           if (selectedArea || selectedCategory) {
             const filterType = selectedArea ? 'area' : 'category';
@@ -138,6 +140,14 @@ export default function Swipe() {
           }
         }
       }, 500);
+    }
+  };
+
+  const handleGoBack = () => {
+    if (dislikedRecipes.length > 0) {
+      const lastDisliked = dislikedRecipes.pop();
+      setDislikedRecipes([...dislikedRecipes]);
+      recipes.push(lastDisliked);
     }
   };
 
@@ -300,6 +310,23 @@ export default function Swipe() {
             stroke="currentColor"
           >
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+        </button>
+        <button
+          onClick={handleGoBack}
+          className="go-back-button"
+          aria-label="Go back to previous recipe"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="24"
+            height="24"
+            strokeWidth="1.5"
+            fill="none"
+            stroke="currentColor"
+          >
+            <polyline points="19 12 5 12"></polyline>
+            <polyline points="12 19 5 12 12 5"></polyline>
           </svg>
         </button>
       </div>
