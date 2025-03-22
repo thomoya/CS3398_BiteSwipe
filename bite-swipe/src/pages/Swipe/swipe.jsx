@@ -241,32 +241,34 @@ export default function Swipe() {
                       className="recipe-image"
                       onClick={() => setShowDetails(!showDetails)}
                     />
-                    <div className="recipe-content">
-                      <h2 className="recipe-title">{recipe.strMeal}</h2>
-                      <p className="recipe-category">
-                        {recipe.strCategory} • {recipe.strArea}
-                      </p>
-                      {/* Only render tags section if there are valid tags */}
-                      {getValidTags(recipe.strTags).length > 0 && (
-                        <div className="recipe-tags">
-                          {getValidTags(recipe.strTags).map((tag, i) => (
-                            <span key={i} className="tag">{tag}</span>
-                          ))}
+                    <div className="overlay">
+                      <div className="recipe-content">
+                        <h2 className="recipe-title">{recipe.strMeal}</h2>
+                        <p className="recipe-category">
+                          {recipe.strCategory} • {recipe.strArea}
+                        </p>
+                        {/* Only render tags section if there are valid tags */}
+                        {getValidTags(recipe.strTags).length > 0 && (
+                          <div className="recipe-tags">
+                            {getValidTags(recipe.strTags).map((tag, i) => (
+                              <span key={i} className="tag">{tag}</span>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                      {showDetails && (
+                        <div className="recipe-details">
+                          <h3>Ingredients:</h3>
+                          <ul className="ingredients-list">
+                            {getIngredients(recipe).map((ingredient, i) => (
+                              <li key={i}>{ingredient}</li>
+                            ))}
+                          </ul>
+                          <h3>Instructions:</h3>
+                          <p className="instructions">{recipe.strInstructions}</p>
                         </div>
                       )}
                     </div>
-                    {showDetails && (
-                      <div className="recipe-details">
-                        <h3>Ingredients:</h3>
-                        <ul className="ingredients-list">
-                          {getIngredients(recipe).map((ingredient, i) => (
-                            <li key={i}>{ingredient}</li>
-                          ))}
-                        </ul>
-                        <h3>Instructions:</h3>
-                        <p className="instructions">{recipe.strInstructions}</p>
-                      </div>
-                    )}
                   </div>
                 </div>
               </div>
