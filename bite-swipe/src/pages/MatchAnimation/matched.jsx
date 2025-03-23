@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import anime from 'animejs/lib/anime.es.js';
 import './matched.css';
 
@@ -9,6 +10,7 @@ const MatchAnimation = ({ isVisible, recipe, onClose, onViewRecipe }) => {
   const imageRef = useRef(null);
   const buttonsRef = useRef(null);
   const heartsContainerRef = useRef(null);
+  const navigate = useNavigate();
   
   // Create hearts animation
   useEffect(() => {
@@ -148,7 +150,10 @@ const MatchAnimation = ({ isVisible, recipe, onClose, onViewRecipe }) => {
         <div className="match-buttons">
           <button 
             className="match-button view-recipe-button"
-            onClick={onViewRecipe}
+            onClick={() => {
+              onClose();
+              navigate('/likes');
+            }}
           >
             View Recipe
           </button>
