@@ -5,6 +5,7 @@
   "dependencies": {
     "@firebasegen/default-connector": "file:dataconnect-generated/js/default-connector",
     "@react-spring/web": "^9.7.5",
+    "animejs": "^3.2.2",
     "cra-template-pwa": "2.0.0",
     "firebase": "^11.3.1",
     "lucide-react": "^0.475.0",

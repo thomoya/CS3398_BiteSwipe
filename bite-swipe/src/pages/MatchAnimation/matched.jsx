@@ -1,41 +1,126 @@
 import React, { useEffect, useRef } from 'react';
+import anime from 'animejs/lib/anime.es.js';
 import './matched.css';
 
 const MatchAnimation = ({ isVisible, recipe, onClose, onViewRecipe }) => {
+  
+  const contentRef = useRef(null);
+  const titleRef = useRef(null);
+  const imageRef = useRef(null);
+  const buttonsRef = useRef(null);
   const heartsContainerRef = useRef(null);
   
   // Create hearts animation
   useEffect(() => {
-    if (isVisible && heartsContainerRef.current) {
-      const container = heartsContainerRef.current;
-      const containerRect = container.getBoundingClientRect();
-      const centerX = containerRect.width / 2;
-      const centerY = containerRect.height / 2;
+    if (isVisible && contentRef.current) {
+      //anime.js animation inserts
+      anime.set(contentRef.current, {
+        scale: 0.5,
+        opacity: 0
+      });
       
-      // Clear existing hearts
-      container.innerHTML = '';
+      anime.set(titleRef.current, {
+        opacity: 0,
+        translateY: -20
+      });
       
-      // Create new hearts
-      for (let i = 0; i < 15; i++) {
-        const heart = document.createElement('div');
-        heart.classList.add('heart');
+      anime.set(imageRef.current, {
+        opacity: 0,
+        scale: 0.8
+      });
+      
+      anime.set(buttonsRef.current, {
+        opacity: 0,
+        translateY: 20
+      });
+
+
+      //creates timeline
+      const timeline = anime.timeline({
+        easing: 'easeOutElastic(1, .6)'
+      });
+
+      timeline
+        .add({
+          targets: contentRef.current,
+          scale: 1,
+          opacity: 1,
+          duration: 800
+        })
+        .add({
+          targets: titleRef.current,
+          opacity: 1,
+          translateY: 0,
+          duration: 600
+        }, '-=400')
+        .add({
+          targets: imageRef.current,
+          opacity: 0,
+          scale: 1,
+          duration: 800
+        }, '-=400')
+        .add({
+          targets: buttonsRef.current,
+          opacity: 1,
+          translateY: 0,
+          duration: 600
+        }, '-=400')
+
+        anime({
+          targets: imageRef.current,
+          scale:[1, 1.05, 1],
+          duration: 1500,
+          loop: true,
+          easing: 'easeInOutQuad'
+        });
+
+         // Create floating hearts
+      if (heartsContainerRef.current) {
+        const container = heartsContainerRef.current;
+        const containerRect = container.getBoundingClientRect();
+        const centerX = containerRect.width / 2;
+        const centerY = containerRect.height / 2;
         
-        // Random position and animation delay
+        // Clear existing hearts
+        container.innerHTML = '';
+        
+        // Create new hearts
+        for (let i = 0; i < 15; i++) {
+          const heart = document.createElement('div');
+          heart.classList.add('heart');
+
+       // Random position and animation delay
         const angle = Math.random() * 2 * Math.PI;
         const distance = 30 + Math.random() * 80;
         const x = Math.cos(angle) * distance;
         const y = Math.sin(angle) * distance;
-        
-        heart.style.setProperty('--x', `${x}px`);
-        heart.style.setProperty('--y', `${y}px`);
+               
         heart.style.left = `${centerX}px`;
         heart.style.top = `${centerY}px`;
-        heart.style.animationDelay = `${Math.random() * 2}s`;
         heart.style.width = `${10 + Math.random() * 15}px`;
         heart.style.height = `${10 + Math.random() * 15}px`;
-        
+               
         container.appendChild(heart);
+
+        //animates each heart individually with anime.js
+        anime({
+          targets: heart,
+          translateX: x,
+          translateY: y,
+          scale: [0, 1],
+          opacity: [0, 1, 0],
+          easing: 'easeOutCubic',
+          duration: 3000,
+          delay: Math.random() * 2000,
+          complete: () => {
+            // Remove heart after animation completes
+            if (container.contains(heart)) {
+              container.removeChild(heart);
+            }
+          }
+        });
       }
+    }
     }
   }, [isVisible]);
   
