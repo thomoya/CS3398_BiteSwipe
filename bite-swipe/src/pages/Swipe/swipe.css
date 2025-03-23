@@ -227,7 +227,7 @@
   display: flex;
   justify-content: center;
   gap: 40px;
-  padding: 20px;
+  padding: 40px;
   z-index: 3;
 }
 
@@ -427,6 +427,7 @@
   height: 50px;
   width: 50px;
   transition: transform 0.2s;
+  margin: 0 20px; /* Added margin for spacing */
 }
 
 .dislike-button:hover,
