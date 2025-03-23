@@ -142,7 +142,6 @@
 .overlay {
   position: absolute;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
   color: #fff;
   width: 100%;
   padding: 10px;
@@ -157,6 +156,7 @@
   height: 60%;
   overflow-y: auto;
   border-top: 2px solid #e0e0e0; /* Add a top border */
+  border-radius: 1rem; /* Added rounded edges */
 }
 
 .recipe-title {
