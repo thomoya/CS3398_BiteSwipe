@@ -256,18 +256,8 @@ export default function Swipe() {
                           </div>
                         )}
                       </div>
-                      {showDetails && (
-                        <div className="recipe-details">
-                          <h3>Ingredients:</h3>
-                          <ul className="ingredients-list">
-                            {getIngredients(recipe).map((ingredient, i) => (
-                              <li key={i}>{ingredient}</li>
-                            ))}
-                          </ul>
-                          <h3>Instructions:</h3>
-                          <p className="instructions">{recipe.strInstructions}</p>
-                        </div>
-                      )}
+                     
+                      {/* removed the ingredients section from here */}
                     </div>
                   </div>
                 </div>
