@@ -1,5 +1,5 @@
 import MatchAnimation from '../MatchAnimation/matched';
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { useSwipeable } from "react-swipeable";
 import { useRecipes } from "../../context/RecipeContext";
 import "./swipe.css";
@@ -7,6 +7,7 @@ import "./swipe.css";
 export default function Swipe() {
   const {
     recipes,
+    setRecipes,
     loading,
     error,
     areas,
@@ -14,20 +15,21 @@ export default function Swipe() {
     fetchRandomRecipes,
     filterRecipes,
     likeRecipe,
-    unlikeRecipe,
+    dislikeRecipe,
     removeRecipeFromStack,
-    isRecipeLiked
+    isRecipeLiked,
+    isRecipeDisliked
   } = useRecipes();
 
   const [showDetails, setShowDetails] = useState(false);
   const [selectedArea, setSelectedArea] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("");
-  const [swipeDirection, setSwipeDirection] = useState(null);
   const [showMatch, setShowMatch] = useState(false);
   const [matchedRecipe, setMatchedRecipe] = useState(null);
   const [dislikedRecipes, setDislikedRecipes] = useState([]);
 
-  useEffect(() => {
+  // Memoize the filter function to prevent unnecessary re-renders
+  const handleFilter = useCallback(() => {
     if (selectedArea || selectedCategory) {
       const filterType = selectedArea ? 'area' : 'category';
       const filterValue = selectedArea || selectedCategory;
@@ -35,12 +37,15 @@ export default function Swipe() {
     } else {
       fetchRandomRecipes(5);
     }
+  }, [selectedArea, selectedCategory, filterRecipes, fetchRandomRecipes]);
+
+  // Only fetch recipes when filters change
+  useEffect(() => {
+    handleFilter();
   }, [selectedArea, selectedCategory]);
 
   const handlers = useSwipeable({
-    onSwipeStart: () => {
-      setSwipeDirection(null);
-    },
+    onSwipeStart: () => {},
     onSwiping: (eventData) => {
       const card = document.querySelector(".recipe-card.top-card");
       if (card) {
@@ -51,25 +56,25 @@ export default function Swipe() {
       }
     },
     onSwipedLeft: () => {
-      setSwipeDirection("left");
       const card = document.querySelector(".recipe-card.top-card");
       if (card) {
         card.style.transform = "translateX(-150%) rotate(-30deg)";
         card.style.transition = "transform 0.5s";
-      }
-      if (recipes.length > 0) {
-        handleDislike(recipes[recipes.length - 1]);
+        
+        if (recipes.length > 0) {
+          handleDislike(recipes[recipes.length - 1]);
+        }
       }
     },
     onSwipedRight: () => {
-      setSwipeDirection("right");
       const card = document.querySelector(".recipe-card.top-card");
       if (card) {
         card.style.transform = "translateX(150%) rotate(30deg)";
         card.style.transition = "transform 0.5s";
-      }
-      if (recipes.length > 0) {
-        handleLike(recipes[recipes.length - 1]);
+        
+        if (recipes.length > 0) {
+          handleLike(recipes[recipes.length - 1]);
+        }
       }
     },
     onSwipeCancel: () => {
@@ -83,73 +88,70 @@ export default function Swipe() {
     trackMouse: true,
   });
 
-  const handleLike = (recipe) => {
+  const handleLike = useCallback(async (recipe) => {
+    if (!recipe) return;
+    
     const card = document.querySelector(".recipe-card.top-card");
     if (card) {
       card.style.transform = "translateX(150%) rotate(30deg)";
       card.style.transition = "transform 0.5s";
-
-      // Set the matched recipe and show the match animation
-      setMatchedRecipe(recipe);
-
-      setTimeout(() => {
-        likeRecipe(recipe);
-        removeRecipeFromStack(recipe.idMeal);
-
-        setShowMatch(true);
-
-        if (recipes.length <= 2) {
-          if (selectedArea || selectedCategory) {
-            const filterType = selectedArea ? 'area' : 'category';
-            const filterValue = selectedArea || selectedCategory;
-            filterRecipes(filterType, filterValue);
-          } else {
-            fetchRandomRecipes(5);
-          }
-        }
-      }, 500);
     }
-  };
 
-  const handleCloseMatch = () => {
+    // Set matched recipe before the animation starts
+    setMatchedRecipe(recipe);
+    setShowMatch(true);
+    
+    // Wait for card animation to complete before removing
+    setTimeout(async () => {
+      await likeRecipe(recipe);
+      removeRecipeFromStack(recipe.idMeal);
+
+      // Only fetch more recipes if we're running low
+      if (recipes.length <= 2) {
+        handleFilter();
+      }
+    }, 500);
+  }, [recipes.length, likeRecipe, removeRecipeFromStack, handleFilter]);
+
+  const handleDislike = useCallback(async (recipe) => {
+    if (!recipe) return;
+    
+    const card = document.querySelector(".recipe-card.top-card");
+    if (card) {
+      card.style.transform = "translateX(-150%) rotate(-30deg)";
+      card.style.transition = "transform 0.5s";
+    }
+
+    // Wait for card animation to complete before removing
+    setTimeout(async () => {
+      await dislikeRecipe(recipe);
+      removeRecipeFromStack(recipe.idMeal);
+      setDislikedRecipes(prev => [...prev, recipe]);
+
+      // Only fetch more recipes if we're running low
+      if (recipes.length <= 2) {
+        handleFilter();
+      }
+    }, 500);
+  }, [recipes.length, dislikeRecipe, removeRecipeFromStack, handleFilter]);
+
+  const handleCloseMatch = useCallback(() => {
     setShowMatch(false);
-  };
+    setMatchedRecipe(null);
+  }, []);
 
   const handleViewMatchedRecipe = () => {
     setShowMatch(false);
     setShowDetails(true);
   };
 
-  const handleDislike = (recipe) => {
-    const card = document.querySelector(".recipe-card.top-card");
-    if (card) {
-      card.style.transform = "translateX(-150%) rotate(-30deg)";
-      card.style.transition = "transform 0.5s";
-
-      setTimeout(() => {
-        unlikeRecipe(recipe.idMeal);
-        removeRecipeFromStack(recipe.idMeal);
-        setDislikedRecipes([...dislikedRecipes, recipe]); // Add to disliked recipes
-        if (recipes.length <= 2) {
-          if (selectedArea || selectedCategory) {
-            const filterType = selectedArea ? 'area' : 'category';
-            const filterValue = selectedArea || selectedCategory;
-            filterRecipes(filterType, filterValue);
-          } else {
-            fetchRandomRecipes(5);
-          }
-        }
-      }, 500);
-    }
-  };
-
-  const handleGoBack = () => {
-    if (dislikedRecipes.length > 0) {
-      const lastDisliked = dislikedRecipes.pop();
-      setDislikedRecipes([...dislikedRecipes]);
-      recipes.push(lastDisliked);
-    }
-  };
+  const handleGoBack = useCallback(() => {
+    if (dislikedRecipes.length === 0) return;
+    
+    const lastDisliked = dislikedRecipes[dislikedRecipes.length - 1];
+    setDislikedRecipes(prev => prev.slice(0, -1));
+    setRecipes(prev => [lastDisliked, ...prev]);
+  }, [dislikedRecipes, setRecipes]);
 
   const getIngredients = (recipe) => {
     const ingredients = [];
@@ -179,6 +181,16 @@ export default function Swipe() {
       .map(tag => tag.trim())
       .filter(tag => tag && tag !== 'null' && tag !== 'undefined');
   };
+
+  const currentRecipe = recipes[recipes.length - 1];
+
+  if (loading && recipes.length === 0) {
+    return <div className="loading">Loading recipes...</div>;
+  }
+
+  if (error) {
+    return <div className="error">{error}</div>;
+  }
 
   return (
     <div className="swipe-container">
@@ -210,19 +222,6 @@ export default function Swipe() {
         </select>
       </div>
 
-      {loading && recipes.length === 0 && (
-        <div className="loading-text">Loading recipes...</div>
-      )}
-
-      {error && (
-        <div className="error-message">
-          {error}
-          <button onClick={fetchRandomRecipes} className="retry-button">
-            Retry
-          </button>
-        </div>
-      )}
-
       <div className="card-container">
         {recipes.map((recipe, index) => (
           <div
@@ -247,29 +246,43 @@ export default function Swipe() {
                         <p className="recipe-category">
                           {recipe.strCategory} • {recipe.strArea}
                         </p>
-                        {/* Only render tags section if there are valid tags */}
                         {getValidTags(recipe.strTags).length > 0 && (
                           <div className="recipe-tags">
-                            {getValidTags(recipe.strTags).map((tag, i) => (
-                              <span key={i} className="tag">{tag}</span>
+                            {getValidTags(recipe.strTags).map((tag, index) => (
+                              <span key={index} className="tag">
+                                {tag}
+                              </span>
                             ))}
                           </div>
                         )}
                       </div>
-                      {showDetails && (
-                        <div className="recipe-details">
-                          <h3>Ingredients:</h3>
-                          <ul className="ingredients-list">
-                            {getIngredients(recipe).map((ingredient, i) => (
-                              <li key={i}>{ingredient}</li>
-                            ))}
-                          </ul>
-                          <h3>Instructions:</h3>
-                          <p className="instructions">{recipe.strInstructions}</p>
-                        </div>
-                      )}
                     </div>
                   </div>
+                  {showDetails && (
+                    <div className="card-back">
+                      <div className="recipe-details">
+                        <h2>{recipe.strMeal}</h2>
+                        <h3>Ingredients:</h3>
+                        <ul>
+                          {getIngredients(recipe).map((ingredient, index) => (
+                            <li key={index}>{ingredient}</li>
+                          ))}
+                        </ul>
+                        <h3>Instructions:</h3>
+                        <p>{recipe.strInstructions}</p>
+                        {recipe.strYoutube && (
+                          <a
+                            href={recipe.strYoutube}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="youtube-link"
+                          >
+                            Watch on YouTube
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
             )}
@@ -277,7 +290,7 @@ export default function Swipe() {
         ))}
       </div>
 
-      {/* Move action buttons here */}
+      {/* Action buttons */}
       <div className="action-buttons">
         {recipes.length > 0 && (
           <>
@@ -316,34 +329,35 @@ export default function Swipe() {
                 <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
               </svg>
             </button>
+            <button
+              onClick={handleGoBack}
+              className="go-back-button"
+              aria-label="Go back to previous recipe"
+              disabled={dislikedRecipes.length === 0}
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="24"
+                height="24"
+                strokeWidth="1.5"
+                fill="none"
+                stroke="currentColor"
+              >
+                <polyline points="19 12 5 12"></polyline>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+            </button>
           </>
         )}
-        <button
-          onClick={handleGoBack}
-          className="go-back-button"
-          aria-label="Go back to previous recipe"
-        >
-          <svg
-            viewBox="0 0 24 24"
-            width="24"
-            height="24"
-            strokeWidth="1.5"
-            fill="none"
-            stroke="currentColor"
-          >
-            <polyline points="19 12 5 12"></polyline>
-            <polyline points="12 19 5 12 12 5"></polyline>
-          </svg>
-        </button>
       </div>
 
-      <MatchAnimation 
-        isVisible={showMatch}
-        recipe={matchedRecipe}
-        onClose={handleCloseMatch}
-        onViewRecipe={handleViewMatchedRecipe}
-      />
-
+      {showMatch && matchedRecipe && (
+        <MatchAnimation
+          recipe={matchedRecipe}
+          onClose={handleCloseMatch}
+          onViewRecipe={handleViewMatchedRecipe}
+        />
+      )}
     </div>
   );
 }
