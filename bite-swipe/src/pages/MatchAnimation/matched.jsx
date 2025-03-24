@@ -1,8 +1,11 @@
 import React, { useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
+import anime from 'animejs/lib/anime.es.js';
 import './matched.css';
 
 const MatchAnimation = ({ recipe, onClose, onViewRecipe }) => {
   const heartsContainerRef = useRef(null);
+  const navigate = useNavigate();
   
   // Create hearts animation
   useEffect(() => {
@@ -46,6 +49,20 @@ const MatchAnimation = ({ recipe, onClose, onViewRecipe }) => {
     };
   }, []);
   
+  return () => {
+    anime.remove([
+      contentRef.current,
+      titleRef.current,
+      imageRef.current,
+      buttonsRef.current
+    ]);
+
+    if (heartsContainerRef.current) {
+      heartsContainerRef.current.innerHTML = '';
+    }
+  };
+}, [isVisible]);
+  
   if (!recipe) return null;
   
   return (
@@ -64,7 +81,10 @@ const MatchAnimation = ({ recipe, onClose, onViewRecipe }) => {
         <div className="match-buttons">
           <button 
             className="match-button view-recipe-button"
-            onClick={onViewRecipe}
+            onClick={() => {
+              onClose();
+              navigate('/likes');
+            }}
           >
             View Recipe
           </button>
