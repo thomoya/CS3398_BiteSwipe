@@ -5,7 +5,7 @@
   flex-direction: column;
   align-items: center;
   padding: 2rem;
-  background-color: lightblue;
+  background-color: #82896E;
 }
 
 /* Search Section */
@@ -107,13 +107,18 @@
   height: 500px;
   background-color: white;
   border-radius: 1rem;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Enhanced shadow */
   overflow: hidden;
   border: 1px solid #e0e0e0;
   transform: translateX(0) rotate(0);
-  transition: transform 0.5s;
+  transition: transform 0.5s, box-shadow 0.5s; /* Smooth transition for shadow */
   will-change: transform;
   touch-action: none;
+}
+
+.recipe-card:hover {
+  transform: translateY(-10px); /* Lift effect on hover */
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3); /* Deeper shadow on hover */
 }
 
 .recipe-card.top-card {
@@ -130,28 +135,47 @@
 
 .recipe-image {
   width: 100%;
-  height: 40%;
+  height: 100%;
   object-fit: cover;
 }
 
+.overlay {
+  position: absolute;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  width: 100%;
+  padding: 10px;
+}
+
 .recipe-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   padding: 1rem;
   background-color: white;
   height: 60%;
   overflow-y: auto;
+  border-top: 2px solid #e0e0e0; /* Add a top border */
 }
 
 .recipe-title {
   font-size: 1.5rem;
   font-weight: bold;
-  color: #111;
+  background: linear-gradient(to right, #ff7e5f, #feb47b); /* Gradient background */
+  -webkit-background-clip: text;
+  color: transparent; /* Text gradient effect */
   margin-bottom: 0.5rem;
+  font-size: 1.5em;
+  margin: 0;
 }
 
 .recipe-category {
   margin: 5px 0;
   color: #666;
   font-size: 1.1em;
+  font-size: 1em;
+  margin: 5px 0;
 }
 
 /* Tags */
@@ -160,6 +184,8 @@
   flex-wrap: wrap;
   gap: 0.5rem;
   margin-bottom: 1rem;
+  display: flex;
+  flex-wrap: wrap;
 }
 
 .tag {
@@ -168,6 +194,12 @@
   color: #333;
   border-radius: 9999px;
   font-size: 0.875rem;
+  background: #fff;
+  color: #000;
+  border-radius: 5px;
+  padding: 5px;
+  margin: 2px;
+  font-size: 0.8em;
 }
 
 /* Recipe Details */
@@ -176,6 +208,7 @@
   padding: 1rem;
   background-color: #fff;
   border-radius: 0.5rem;
+  margin-top: 10px;
 }
 
 .recipe-details h3 {
@@ -188,6 +221,8 @@
   list-style-type: disc;
   padding-left: 1rem;
   margin-bottom: 1rem;
+  list-style-type: none;
+  padding: 0;
 }
 
 .ingredients-list li {
@@ -199,12 +234,13 @@
   color: #333;
   white-space: pre-line;
   line-height: 1.5;
+  margin-top: 10px;
 }
 
 /* Action Buttons */
 .action-buttons {
   position: absolute;
-  bottom: 20px;
+  bottom: 100px;
   left: 0;
   right: 0;
   display: flex;
@@ -226,6 +262,7 @@
   align-items: center;
   justify-content: center;
   transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Add shadow to buttons */
 }
 
 .like-button,
@@ -238,6 +275,14 @@
   background-color: #333;
   color: white;
   transform: scale(1.1);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2), 0 0 10px 2px rgba(0, 255, 0, 0.5); /* Green glow effect */
+}
+
+.dislike-button:hover {
+  background-color: #333;
+  color: white;
+  transform: scale(1.1);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2), 0 0 10px 2px rgba(255, 0, 0, 0.5); /* Red glow effect */
 }
 
 .like-button svg,
@@ -378,4 +423,54 @@
   .filter-select {
     width: 100%;
   }
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.dislike-button,
+.like-button,
+.go-back-button {
+  background-color: white;
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 50px;
+  width: 50px;
+  transition: transform 0.2s;
+}
+
+.dislike-button:hover,
+.like-button:hover,
+.go-back-button:hover {
+  transform: scale(1.1);
+}
+
+.go-back-button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2), 0 0 10px 2px rgba(255, 255, 0, 0.5);
+  background-color: black;
+}
+
+.dislike-button svg,
+.like-button svg,
+.go-back-button svg {
+  stroke: #ff4d4d;
+}
+
+.like-button.liked svg {
+  fill: #ff4d4d;
+  stroke: #ff4d4d;
+}
+
+.go-back-button svg {
+  stroke: #4d4dff;
 }

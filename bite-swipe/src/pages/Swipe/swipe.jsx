@@ -25,6 +25,7 @@ export default function Swipe() {
   const [swipeDirection, setSwipeDirection] = useState(null);
   const [showMatch, setShowMatch] = useState(false);
   const [matchedRecipe, setMatchedRecipe] = useState(null);
+  const [dislikedRecipes, setDislikedRecipes] = useState([]);
 
   useEffect(() => {
     if (selectedArea || selectedCategory) {
@@ -128,6 +129,7 @@ export default function Swipe() {
       setTimeout(() => {
         unlikeRecipe(recipe.idMeal);
         removeRecipeFromStack(recipe.idMeal);
+        setDislikedRecipes([...dislikedRecipes, recipe]); // Add to disliked recipes
         if (recipes.length <= 2) {
           if (selectedArea || selectedCategory) {
             const filterType = selectedArea ? 'area' : 'category';
@@ -138,6 +140,14 @@ export default function Swipe() {
           }
         }
       }, 500);
+    }
+  };
+
+  const handleGoBack = () => {
+    if (dislikedRecipes.length > 0) {
+      const lastDisliked = dislikedRecipes.pop();
+      setDislikedRecipes([...dislikedRecipes]);
+      recipes.push(lastDisliked);
     }
   };
 
@@ -231,69 +241,34 @@ export default function Swipe() {
                       className="recipe-image"
                       onClick={() => setShowDetails(!showDetails)}
                     />
-                    <div className="recipe-content">
-                      <h2 className="recipe-title">{recipe.strMeal}</h2>
-                      <p className="recipe-category">
-                        {recipe.strCategory} • {recipe.strArea}
-                      </p>
-                      {/* Only render tags section if there are valid tags */}
-                      {getValidTags(recipe.strTags).length > 0 && (
-                        <div className="recipe-tags">
-                          {getValidTags(recipe.strTags).map((tag, i) => (
-                            <span key={i} className="tag">{tag}</span>
-                          ))}
+                    <div className="overlay">
+                      <div className="recipe-content">
+                        <h2 className="recipe-title">{recipe.strMeal}</h2>
+                        <p className="recipe-category">
+                          {recipe.strCategory} • {recipe.strArea}
+                        </p>
+                        {/* Only render tags section if there are valid tags */}
+                        {getValidTags(recipe.strTags).length > 0 && (
+                          <div className="recipe-tags">
+                            {getValidTags(recipe.strTags).map((tag, i) => (
+                              <span key={i} className="tag">{tag}</span>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                      {showDetails && (
+                        <div className="recipe-details">
+                          <h3>Ingredients:</h3>
+                          <ul className="ingredients-list">
+                            {getIngredients(recipe).map((ingredient, i) => (
+                              <li key={i}>{ingredient}</li>
+                            ))}
+                          </ul>
+                          <h3>Instructions:</h3>
+                          <p className="instructions">{recipe.strInstructions}</p>
                         </div>
                       )}
                     </div>
-                    <div className="action-buttons">
-                      <button
-                        onClick={() => handleDislike(recipe)}
-                        className="dislike-button"
-                        aria-label="Dislike recipe"
-                      >
-                        <svg
-                          viewBox="0 0 24 24"
-                          width="24"
-                          height="24"
-                          strokeWidth="1.5"
-                          fill="none"
-                          stroke="currentColor"
-                        >
-                          <line x1="18" y1="6" x2="6" y2="18"></line>
-                          <line x1="6" y1="6" x2="18" y2="18"></line>
-                        </svg>
-                      </button>
-                      <button
-                        onClick={() => handleLike(recipe)}
-                        className={`like-button ${
-                          isRecipeLiked(recipe.idMeal) ? "liked" : ""
-                        }`}
-                        aria-label="Like recipe"
-                      >
-                        <svg
-                          viewBox="0 0 24 24"
-                          width="24"
-                          height="24"
-                          strokeWidth="1.5"
-                          fill={isRecipeLiked(recipe.idMeal) ? "currentColor" : "none"}
-                          stroke="currentColor"
-                        >
-                          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-                        </svg>
-                      </button>
-                    </div>
-                    {showDetails && (
-                      <div className="recipe-details">
-                        <h3>Ingredients:</h3>
-                        <ul className="ingredients-list">
-                          {getIngredients(recipe).map((ingredient, i) => (
-                            <li key={i}>{ingredient}</li>
-                          ))}
-                        </ul>
-                        <h3>Instructions:</h3>
-                        <p className="instructions">{recipe.strInstructions}</p>
-                      </div>
-                    )}
                   </div>
                 </div>
               </div>
@@ -301,13 +276,73 @@ export default function Swipe() {
           </div>
         ))}
       </div>
-      
+
+      {/* Move action buttons here */}
+      <div className="action-buttons">
+        {recipes.length > 0 && (
+          <>
+            <button
+              onClick={() => handleDislike(recipes[recipes.length - 1])}
+              className="dislike-button"
+              aria-label="Dislike recipe"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="24"
+                height="24"
+                strokeWidth="1.5"
+                fill="none"
+                stroke="currentColor"
+              >
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+            <button
+              onClick={() => handleLike(recipes[recipes.length - 1])}
+              className={`like-button ${
+                isRecipeLiked(recipes[recipes.length - 1].idMeal) ? "liked" : ""
+              }`}
+              aria-label="Like recipe"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="24"
+                height="24"
+                strokeWidth="1.5"
+                fill={isRecipeLiked(recipes[recipes.length - 1].idMeal) ? "currentColor" : "none"}
+                stroke="currentColor"
+              >
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+            </button>
+          </>
+        )}
+        <button
+          onClick={handleGoBack}
+          className="go-back-button"
+          aria-label="Go back to previous recipe"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="24"
+            height="24"
+            strokeWidth="1.5"
+            fill="none"
+            stroke="currentColor"
+          >
+            <polyline points="19 12 5 12"></polyline>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </button>
+      </div>
+
       <MatchAnimation 
-  isVisible={showMatch}
-  recipe={matchedRecipe}
-  onClose={handleCloseMatch}
-  onViewRecipe={handleViewMatchedRecipe}
-/>
+        isVisible={showMatch}
+        recipe={matchedRecipe}
+        onClose={handleCloseMatch}
+        onViewRecipe={handleViewMatchedRecipe}
+      />
 
     </div>
   );
