@@ -1,1 +1,2 @@
-/*empty*/
+export default function Manage() {
+}
