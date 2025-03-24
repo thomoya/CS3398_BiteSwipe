@@ -2,7 +2,7 @@
 .likes-page {
   padding: 2rem;
   min-height: 100vh;
-  background-color: lightblue;
+  background-color: #82896E;
 }
 
 .likes-title {
@@ -140,7 +140,7 @@
 .view-details-button {
   width: 100%;
   padding: 1rem; /* Increased from 0.75rem */
-  background-color: #007AFF;
+  background-color: #7B4B36;
   border: none;
   border-radius: 0.5rem;
   color: white;
