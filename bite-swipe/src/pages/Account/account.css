@@ -141,4 +141,78 @@ body {
     background-color: #dc2626; /* Red-600 */
 }
 
-/*adding this silly little thing to the code for it to merge into dev :D*/
+/* Centering the Card Content */
+.card-center {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+  
+  /* Modal Styling */
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .modal-content {
+    background-color: white;
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    width: 400px;
+    text-align: center;
+  }
+  
+  /* Image Options in Modal */
+  .image-options {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  
+  .option-image {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+  
+  .option-image:hover {
+    transform: scale(1.1);
+  }
+  
+  /* Background Images using Classes */
+  .image-burger {
+    background-image: url('/public/images/burger.png');
+  }
+  
+  .image-lemon {
+    background-image: url('/public/images/lemon.jpg');
+  }
+  
+  .image-pasta {
+    background-image: url('/public/images/pasta.jpg');
+  }
+  
+  .image-popcorn {
+    background-image: url('/public/images/popcorn.jpg');
+  }
+  
+  
+  /* Reuse for both profile images and modal images */
+  .image-burger, .image-lemon, .image-pasta, .image-popcorn {
+    background-size: cover;
+    background-position: center;
+  }
