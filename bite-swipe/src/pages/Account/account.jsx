@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { LogOut, User, ArrowDownToLine, Shield, Settings } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import "./account.css";
 
 export default function Account() {
