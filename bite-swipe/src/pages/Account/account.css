@@ -14,7 +14,7 @@ body {
     display: flex;
     flex-direction: column;
     gap: 16px;
-    background-color: white;
+    background-color: #FFF0C7;
     min-height: 100vh;
 }
 .account-container {
@@ -32,7 +32,7 @@ body {
     border-radius: 16px;
     overflow: hidden; 
   }
-  
+
 /* Profile Section */
 .profile-container {
     position: relative;

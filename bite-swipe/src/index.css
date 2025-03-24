@@ -1,3 +1,12 @@
+:root {
+  --primary-color: #7A59FF;
+  --secondary-color: #C09173;
+  --accent-color: #DFB386;
+  --background-color: #FFF0C7;
+  --text-color: #5F7055;
+  --highlight-color: #97946B;
+}
+
 * {
   box-sizing: border-box;
 }
