@@ -1,5 +1,7 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
 import * as api from '../api';
+import { recipeService } from '../services/recipeService';
+import { useAuth } from './AuthContext';
 
 const RecipeContext = createContext();
 
@@ -15,73 +17,132 @@ export const useRecipes = () => {
 export const RecipeProvider = ({ children }) => {
   const [recipes, setRecipes] = useState([]);
   const [likedRecipes, setLikedRecipes] = useState([]);
+  const [dislikedRecipes, setDislikedRecipes] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [categories, setCategories] = useState([]);
   const [areas, setAreas] = useState([]);
   const [ingredients, setIngredients] = useState([]);
+  const initialLoadComplete = useRef(false);
+  
+  const { currentUser } = useAuth();
 
-  // Load liked recipes from localStorage on mount
+  // Load liked and disliked recipes from Firestore when user changes
   useEffect(() => {
-    const savedLikes = localStorage.getItem('likedRecipes');
-    if (savedLikes) {
-      setLikedRecipes(JSON.parse(savedLikes));
-    }
-  }, []);
-
-  // Save liked recipes to localStorage whenever they change
-  useEffect(() => {
-    localStorage.setItem('likedRecipes', JSON.stringify(likedRecipes));
-  }, [likedRecipes]);
-
-  // Fetch initial metadata (categories, areas, ingredients)
-  useEffect(() => {
-    const fetchMetadata = async () => {
-      try {
-        const [categoriesData, areasData, ingredientsData] = await Promise.all([
-          api.getAllCategories(),
-          api.getAllAreas(),
-          api.getAllIngredients()
-        ]);
-        setCategories(categoriesData);
-        setAreas(areasData);
-        setIngredients(ingredientsData);
-      } catch (err) {
-        console.error('Error fetching metadata:', err);
+    const loadUserPreferences = async () => {
+      if (currentUser) {
+        try {
+          const [likes, dislikes] = await Promise.all([
+            recipeService.getLikedRecipes(currentUser.uid),
+            recipeService.getDislikedRecipes(currentUser.uid)
+          ]);
+          setLikedRecipes(likes.map(like => like.recipeData));
+          setDislikedRecipes(dislikes.map(dislike => dislike.recipeData));
+        } catch (err) {
+          console.error('Error loading user preferences:', err);
+        }
+      } else {
+        // Reset preferences when user logs out
+        setLikedRecipes([]);
+        setDislikedRecipes([]);
       }
     };
-    fetchMetadata();
-  }, []);
+    
+    loadUserPreferences();
+  }, [currentUser]);
 
-  const fetchRandomRecipes = async (count = 5) => {
+  // Memoize the fetchInitialData function
+  const fetchInitialData = useCallback(async () => {
+    if (initialLoadComplete.current || loading) return;
+    
+    setLoading(true);
+    setError(null);
+    
+    try {
+      // Fetch metadata first
+      const [categoriesData, areasData, ingredientsData] = await Promise.all([
+        api.getAllCategories(),
+        api.getAllAreas(),
+        api.getAllIngredients()
+      ]);
+      
+      setCategories(categoriesData);
+      setAreas(areasData);
+      setIngredients(ingredientsData);
+
+      // Then fetch initial recipes
+      const initialRecipes = await api.getRandomRecipes(5);
+      if (initialRecipes && initialRecipes.length > 0) {
+        setRecipes(initialRecipes);
+        initialLoadComplete.current = true;
+      } else {
+        throw new Error('No recipes found');
+      }
+    } catch (err) {
+      console.error('Error fetching initial data:', err);
+      setError('Failed to load initial data. Please try again.');
+      initialLoadComplete.current = false;
+    } finally {
+      setLoading(false);
+    }
+  }, []); // Remove loading from dependencies
+
+  // Call fetchInitialData only once on mount
+  useEffect(() => {
+    fetchInitialData();
+  }, []); // Only run on mount
+
+  // Memoize fetchRandomRecipes
+  const fetchRandomRecipes = useCallback(async (count = 5) => {
+    if (loading) return;
+    
     setLoading(true);
     setError(null);
     try {
       const newRecipes = await api.getRandomRecipes(count);
-      setRecipes(prevRecipes => [...prevRecipes, ...newRecipes]);
+      if (newRecipes && newRecipes.length > 0) {
+        setRecipes(prev => {
+          // Only append new recipes if we're running low
+          if (prev.length <= 2) {
+            return [...prev, ...newRecipes];
+          }
+          return prev;
+        });
+      } else {
+        throw new Error('No recipes found');
+      }
     } catch (err) {
-      setError('Failed to fetch recipes. Please try again.');
       console.error('Error fetching recipes:', err);
+      setError('Failed to fetch recipes. Please try again.');
     } finally {
       setLoading(false);
     }
-  };
+  }, []); // Remove loading from dependencies
 
   const searchRecipes = async (name) => {
+    if (loading) return;
+    
     setLoading(true);
     setError(null);
     try {
       const results = await api.searchRecipesByName(name);
-      setRecipes(results || []);
+      if (results && results.length > 0) {
+        setRecipes(results);
+      } else {
+        setRecipes([]);
+        setError('No recipes found for your search.');
+      }
     } catch (err) {
-      setError('Failed to search recipes. Please try again.');
       console.error('Error searching recipes:', err);
+      setError('Failed to search recipes. Please try again.');
     } finally {
       setLoading(false);
     }
   };
 
   const filterRecipes = async (type, value) => {
+    if (loading) return;
+    
     setLoading(true);
     setError(null);
     try {
@@ -99,31 +160,85 @@ export const RecipeProvider = ({ children }) => {
         default:
           throw new Error('Invalid filter type');
       }
-      setRecipes(results || []);
+      
+      if (results && results.length > 0) {
+        setRecipes(results);
+      } else {
+        setRecipes([]);
+        setError(`No recipes found for ${type}: ${value}`);
+      }
     } catch (err) {
-      setError('Failed to filter recipes. Please try again.');
       console.error('Error filtering recipes:', err);
+      setError('Failed to filter recipes. Please try again.');
     } finally {
       setLoading(false);
     }
   };
 
-  const likeRecipe = (recipe) => {
-    setLikedRecipes(prev => {
-      // Avoid duplicates
-      if (!prev.find(r => r.idMeal === recipe.idMeal)) {
-        return [...prev, recipe];
-      }
-      return prev;
-    });
+  const likeRecipe = async (recipe) => {
+    if (!currentUser) return;
+    
+    try {
+      await recipeService.addLikedRecipe(currentUser.uid, recipe);
+      setLikedRecipes(prev => {
+        if (!prev.find(r => r.idMeal === recipe.idMeal)) {
+          return [...prev, recipe];
+        }
+        return prev;
+      });
+    } catch (err) {
+      console.error('Error liking recipe:', err);
+      setError('Failed to like recipe. Please try again.');
+    }
   };
 
-  const unlikeRecipe = (recipeId) => {
-    setLikedRecipes(prev => prev.filter(recipe => recipe.idMeal !== recipeId));
+  const unlikeRecipe = async (recipeId) => {
+    if (!currentUser) return;
+    
+    try {
+      await recipeService.removeLikedRecipe(currentUser.uid, recipeId);
+      setLikedRecipes(prev => prev.filter(recipe => recipe.idMeal !== recipeId));
+    } catch (err) {
+      console.error('Error unliking recipe:', err);
+      setError('Failed to unlike recipe. Please try again.');
+    }
+  };
+
+  const dislikeRecipe = async (recipe) => {
+    if (!currentUser) return;
+    
+    try {
+      await recipeService.addDislikedRecipe(currentUser.uid, recipe);
+      setDislikedRecipes(prev => {
+        if (!prev.find(r => r.idMeal === recipe.idMeal)) {
+          return [...prev, recipe];
+        }
+        return prev;
+      });
+    } catch (err) {
+      console.error('Error disliking recipe:', err);
+      setError('Failed to dislike recipe. Please try again.');
+    }
+  };
+
+  const removeDislike = async (recipeId) => {
+    if (!currentUser) return;
+    
+    try {
+      await recipeService.removeDislikedRecipe(currentUser.uid, recipeId);
+      setDislikedRecipes(prev => prev.filter(recipe => recipe.idMeal !== recipeId));
+    } catch (err) {
+      console.error('Error removing dislike:', err);
+      setError('Failed to remove dislike. Please try again.');
+    }
   };
 
   const isRecipeLiked = (recipeId) => {
     return likedRecipes.some(recipe => recipe.idMeal === recipeId);
+  };
+
+  const isRecipeDisliked = (recipeId) => {
+    return dislikedRecipes.some(recipe => recipe.idMeal === recipeId);
   };
 
   const removeRecipeFromStack = (recipeId) => {
@@ -132,7 +247,9 @@ export const RecipeProvider = ({ children }) => {
 
   const value = {
     recipes,
+    setRecipes,
     likedRecipes,
+    dislikedRecipes,
     loading,
     error,
     categories,
@@ -143,7 +260,10 @@ export const RecipeProvider = ({ children }) => {
     filterRecipes,
     likeRecipe,
     unlikeRecipe,
+    dislikeRecipe,
+    removeDislike,
     isRecipeLiked,
+    isRecipeDisliked,
     removeRecipeFromStack
   };
 
