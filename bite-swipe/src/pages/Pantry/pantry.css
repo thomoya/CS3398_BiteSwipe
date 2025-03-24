@@ -6,18 +6,17 @@
     width: 100%;
     max-width: 100%;
     box-sizing: border-box;
-  }
-  .pantry-content{
+}
+.pantry-content {
     margin: 0 auto;
     width: 100%;
     max-width: 100%;
     padding: 1rem;
- }
- 
- 
-  .pantry-title {
+}
+
+.pantry-title {
     text-align: center;
-    font-size: 72px;
+    font-size: 72px; /* Ensure this font size is applied */
     color: white;
     margin-top: 50px; /* Adjusted margin-top to move the title higher */
     font-family: 'Poppins', sans-serif; /* Apply custom font */
@@ -25,20 +24,20 @@
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2); /* Add shadow effect */
-  }
-   .add-item-section {
+}
+.add-item-section {
     background-color: white;
     padding: 1rem;
     border-radius: 0.5rem;
     margin-bottom: 1.5rem;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  }
-   .add-form {
+}
+.add-form {
     display: flex;
     gap: 1rem;
     flex-direction: column;
-  }
-   .item-input {
+}
+.item-input {
     flex: 1;
     padding: 0.75rem;
     border: 1px solid #e0e0e0;
@@ -46,8 +45,8 @@
     font-size: 1rem;
     max-width: 100%;
     box-sizing: border-box;
-  }
-   .add-button {
+}
+.add-button {
     background-color: #7B4B36;
     color: white;
     padding: 0.75rem 1.5rem;
@@ -57,53 +56,53 @@
     cursor: pointer;
     transition: background-color 0.2s;
     white-space: nowrap;
-  }
-   .add-button:hover {
+}
+.add-button:hover {
     background-color: #0062CC;
-  }
-   /* Pantry Items List */
-  .pantry-list {
+}
+/* Pantry Items List */
+.pantry-list {
     background-color: white;
     border-radius: 1rem;
     overflow: hidden;
-  }
-   .pantry-item {
+}
+.pantry-item {
     border-bottom: 1px solid #e0e0e0;
     transition: background-color 0.2s;
-  }
-   .pantry-item:last-child {
+}
+.pantry-item:last-child {
     border-bottom: none;
-  }
-   .item-header {
+}
+.item-header {
     padding: 1rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
     cursor: pointer;
     background-color: white;
-  }
-   .item-header:hover {
+}
+.item-header:hover {
     background-color: #f5f5f5;
-  }
-   .item-name {
+}
+.item-name {
     font-weight: 500;
     color: #333;
-  }
-   .item-details {
+}
+.item-details {
     max-height: 0;
     overflow: hidden;
     transition: max-height 0.3s ease-out;
     background-color: #f9f9f9;
-  }
-   .item-details.expanded {
+}
+.item-details.expanded {
     max-height: 100px;
     padding: 1rem;
-  }
-   .item-actions {
+}
+.item-actions {
     display: flex;
     gap: 0.5rem;
-  }
-   .delete-btn {
+}
+.delete-btn {
     padding: 0.5rem 1rem;
     border: none;
     border-radius: 0.5rem;
@@ -112,41 +111,74 @@
     background-color: #ff3b30;
     color: white;
     transition: background-color 0.2s;
-  }
-   .delete-btn:hover {
+}
+.delete-btn:hover {
     background-color: #dc2626;
-  }
- 
- 
-  /* Tablet and Desktop styles */
-  @media screen and (min-width: 640px) {
+}
+
+/* Tablet and Desktop styles */
+@media screen and (min-width: 640px) {
     .pantry-page {
-      padding: 2rem;
+        padding: 2rem;
     }
-     .pantry-title {
-      font-size: 2rem;
+    .pantry-title {
+        font-size: 72px; /* Ensure this font size is applied */
     }
-     .add-form {
-      flex-direction: row;
+    .add-form {
+        flex-direction: row;
     }
-     .add-button {
-      width: auto;
-      white-space: nowrap;
-      padding: 0.75rem 2rem;
+    .add-button {
+        width: auto;
+        white-space: nowrap;
+        padding: 0.75rem 2rem;
     }
-  }
-   @media screen and (min-width: 1024px) {
+}
+@media screen and (min-width: 1024px) {
     .pantry-page {
-      padding: 2rem 4rem;
+        padding: 2rem 4rem;
     }
-     .pantry-content {
-      max-width: 800px;
+    .pantry-content {
+        max-width: 800px;
     }
-     .add-item-section {
-      padding: 1.5rem;
+    .add-item-section {
+        padding: 1.5rem;
     }
-     .item-header {
-      padding: 1.25rem;
+    .item-header {
+        padding: 1.25rem;
     }
-  }
- 
+}
+
+/* Mobile styles */
+@media screen and (max-width: 639px) {
+    .pantry-title {
+        font-size: 2rem; /* Adjust font size for mobile */
+    }
+    .add-item-section {
+        padding: 0.75rem;
+    }
+    .add-form {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    .item-input {
+        padding: 0.5rem;
+        font-size: 0.875rem;
+    }
+    .add-button {
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+    }
+    .pantry-list {
+        border-radius: 0.5rem;
+    }
+    .item-header {
+        padding: 0.75rem;
+    }
+    .item-details.expanded {
+        padding: 0.75rem;
+    }
+    .delete-btn {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.75rem;
+    }
+}

@@ -1,5 +1,5 @@
 .nav {
-    background-color: rgba(130, 137, 110, 0.2); /* Change the background color to translucent */
+    background-color: rgba(0, 0, 0, 0.2); /* Change the background color to translucent */
     padding: 10px;
     display: flex;
     justify-content: space-around; /* Distribute items evenly */
@@ -21,12 +21,12 @@
 .nav a {
     color: white; /* Change the text color */
     text-decoration: none;
-    font-size: 18px;
+    font-size: 24px;
     display: flex;
     align-items: center;
     gap: 5px; /* Space between icon and text */
 }
 
 .nav a:hover {
-    color: #ff6347; /* Change color on hover */
+    color: #0062CC; /* Change color on hover */
 }
