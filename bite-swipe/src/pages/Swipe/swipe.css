@@ -142,7 +142,6 @@
 .overlay {
   position: absolute;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
   color: #fff;
   width: 100%;
   padding: 10px;
@@ -157,6 +156,7 @@
   height: 60%;
   overflow-y: auto;
   border-top: 2px solid #e0e0e0; /* Add a top border */
+  border-radius: 1rem; /* Added rounded edges */
 }
 
 .recipe-title {
@@ -180,26 +180,7 @@
 
 /* Tags */
 .recipe-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
-  display: flex;
-  flex-wrap: wrap;
-}
-
-.tag {
-  padding: 0.25rem 0.5rem;
-  background-color: #f0f0f0;
-  color: #333;
-  border-radius: 9999px;
-  font-size: 0.875rem;
-  background: #fff;
-  color: #000;
-  border-radius: 5px;
-  padding: 5px;
-  margin: 2px;
-  font-size: 0.8em;
+  display: none; /* Hide the recipe tags */
 }
 
 /* Recipe Details */
@@ -246,7 +227,7 @@
   display: flex;
   justify-content: center;
   gap: 40px;
-  padding: 20px;
+  padding: 40px;
   z-index: 3;
 }
 
@@ -265,21 +246,20 @@
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Add shadow to buttons */
 }
 
-.like-button,
-.dislike-button {
-  color: #333;
+.like-button {
+  color: #007bff; /* Blue color */
 }
 
-.like-button:hover,
-.dislike-button:hover {
-  background-color: #333;
+.like-button:hover {
+  background-color: #007bff; /* Fill in blue */
   color: white;
   transform: scale(1.1);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2), 0 0 10px 2px rgba(0, 255, 0, 0.5); /* Green glow effect */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2), 0 0 10px 2px rgba(0, 123, 255, 0.5); /* Blue glow effect */
 }
 
+
 .dislike-button:hover {
-  background-color: #333;
+  background-color: #dd1f1f;
   color: white;
   transform: scale(1.1);
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2), 0 0 10px 2px rgba(255, 0, 0, 0.5); /* Red glow effect */
@@ -446,6 +426,7 @@
   height: 50px;
   width: 50px;
   transition: transform 0.2s;
+  margin: 0 20px; /* Added margin for spacing */
 }
 
 .dislike-button:hover,
@@ -457,7 +438,7 @@
 .go-back-button:hover {
   transform: scale(1.1);
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2), 0 0 10px 2px rgba(255, 255, 0, 0.5);
-  background-color: black;
+  background-color: #e4d212;
 }
 
 .dislike-button svg,
@@ -472,5 +453,5 @@
 }
 
 .go-back-button svg {
-  stroke: #4d4dff;
+  stroke: black;
 }
