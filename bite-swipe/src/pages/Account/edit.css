@@ -1,0 +1,88 @@
+/* General Styling */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f9f9f9;
+}
+
+/* Container */
+.account-container {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background-color: #FFF0C7;
+    min-height: 100vh;
+}
+.account-container {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background-image: url('https://images.squarespace-cdn.com/content/v1/51e5a75be4b0d5c26ed1d294/1572554154599-JBIM2K8BL478M3U4YFR1/FOOD.jpg'); /* Adjust the path */
+    background-size: cover; /* Ensures the image covers the entire div */
+    background-position: center; /* Centers the image */
+    background-repeat: no-repeat; /* Prevents image repetition */
+    min-height: 100vh;
+    border-radius: 16px;
+    overflow: hidden; 
+  }
+
+/* Profile Section */
+.profile-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    margin-top: 100px;
+}
+
+
+
+/* Card Styling */
+.card {
+    background-color: white;
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-top: 10px;
+}
+
+
+
+.card-content {
+    margin-left: 16px;
+}
+
+.card-content h2 {
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+.card-content p {
+    font-size: 0.875rem;
+    color: #6b7280; /* Gray-500 */
+}
+
+/* Settings Section */
+.settings-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+
+
+
+
+/* Dark Mode Toggle */
+.toggle {
+    cursor: pointer;
+}
+

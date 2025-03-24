@@ -4,6 +4,7 @@ import "./account.css";
 
 export default function Account() {
   const [darkMode, setDarkMode] = useState(false);
+  const navigate = useNavigate(); // initialized for routing
 
   return (
     <div className="account-container">
@@ -31,21 +32,21 @@ export default function Account() {
             <span>
               <User /> Personal Information
             </span>
-            <button>Edit</button>
+            <button onClick={() => navigate('/edit')}>Edit</button>
           </div>
 
           <div className="setting-item">
             <span>
               <Shield /> Security Settings
             </span>
-            <button>Manage</button>
+            <button onClick={() => navigate('/manage')}>Manage</button>
           </div>
 
           <div className="setting-item">
             <span>
               <ArrowDownToLine /> Saved Meals
             </span>
-            <button>View</button>
+            <button onClick={() => navigate('/unliked')}>View</button>
           </div>
         </div>
       </div>
