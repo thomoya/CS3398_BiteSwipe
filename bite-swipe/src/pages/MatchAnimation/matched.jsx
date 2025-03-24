@@ -1,10 +1,14 @@
 import React, { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import anime from 'animejs/lib/anime.es.js';
+import anime from 'animejs';
 import './matched.css';
 
 const MatchAnimation = ({ recipe, onClose, onViewRecipe }) => {
   const heartsContainerRef = useRef(null);
+  const contentRef = useRef(null);
+  const titleRef = useRef(null);
+  const imageRef = useRef(null);
+  const buttonsRef = useRef(null);
   const navigate = useNavigate();
   
   // Create hearts animation
@@ -46,39 +50,35 @@ const MatchAnimation = ({ recipe, onClose, onViewRecipe }) => {
     // Cleanup function
     return () => {
       hearts.forEach(heart => heart.remove());
+      anime.remove([
+        contentRef.current,
+        titleRef.current,
+        imageRef.current,
+        buttonsRef.current
+      ]);
+      if (heartsContainerRef.current) {
+        heartsContainerRef.current.innerHTML = '';
+      }
     };
   }, []);
-  
-  return () => {
-    anime.remove([
-      contentRef.current,
-      titleRef.current,
-      imageRef.current,
-      buttonsRef.current
-    ]);
-
-    if (heartsContainerRef.current) {
-      heartsContainerRef.current.innerHTML = '';
-    }
-  };
-}, [isVisible]);
   
   if (!recipe) return null;
   
   return (
     <div className="match-overlay visible">
-      <div className="match-content">
+      <div className="match-content" ref={contentRef}>
         <button className="match-close" onClick={onClose}>✕</button>
-        <h1 className="match-title">It's a Match!</h1>
+        <h1 className="match-title" ref={titleRef}>It's a Match!</h1>
         <div className="match-image-container">
           <img 
             src={recipe.strMealThumb} 
             alt={recipe.strMeal}
             className="match-image"
+            ref={imageRef}
           />
           <div className="match-hearts" ref={heartsContainerRef}></div>
         </div>
-        <div className="match-buttons">
+        <div className="match-buttons" ref={buttonsRef}>
           <button 
             className="match-button view-recipe-button"
             onClick={() => {
