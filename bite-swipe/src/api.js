@@ -3,68 +3,100 @@ const BASE_URL = 'https://www.themealdb.com/api/json/v1/1';
 // Utility function to handle API responses
 const handleResponse = async (response) => {
   if (!response.ok) {
-    throw new Error('API request failed');
+    throw new Error(`API request failed with status ${response.status}`);
   }
   const data = await response.json();
+  if (!data.meals) {
+    return []; // Return empty array instead of null
+  }
   return data.meals;
+};
+
+// Utility function to add retry logic
+const fetchWithRetry = async (url, retries = 3, delay = 1000) => {
+  for (let i = 0; i < retries; i++) {
+    try {
+      const response = await fetch(url);
+      return await handleResponse(response);
+    } catch (error) {
+      if (i === retries - 1) throw error;
+      await new Promise(resolve => setTimeout(resolve, delay));
+    }
+  }
 };
 
 // API functions
 export const getRandomRecipe = async () => {
-  const response = await fetch(`${BASE_URL}/random.php`);
-  return handleResponse(response);
+  return fetchWithRetry(`${BASE_URL}/random.php`);
 };
 
 export const getRandomRecipes = async (count) => {
-  const promises = Array(count)
-    .fill()
-    .map(() => getRandomRecipe());
-  const recipes = await Promise.all(promises);
-  return recipes.flat(); // Flatten because each getRandomRecipe returns an array
+  try {
+    const promises = Array(count)
+      .fill()
+      .map(() => getRandomRecipe());
+    const recipes = await Promise.all(promises);
+    return recipes.flat().filter(Boolean); // Remove any null/undefined values
+  } catch (error) {
+    console.error('Error fetching random recipes:', error);
+    throw new Error('Failed to fetch random recipes. Please try again.');
+  }
 };
 
 export const searchRecipesByName = async (name) => {
-  const response = await fetch(`${BASE_URL}/search.php?s=${name}`);
-  return handleResponse(response);
+  return fetchWithRetry(`${BASE_URL}/search.php?s=${encodeURIComponent(name)}`);
 };
 
 export const searchRecipesByFirstLetter = async (letter) => {
-  const response = await fetch(`${BASE_URL}/search.php?f=${letter}`);
-  return handleResponse(response);
+  return fetchWithRetry(`${BASE_URL}/search.php?f=${encodeURIComponent(letter)}`);
 };
 
 export const getRecipeById = async (id) => {
-  const response = await fetch(`${BASE_URL}/lookup.php?i=${id}`);
-  return handleResponse(response);
+  return fetchWithRetry(`${BASE_URL}/lookup.php?i=${encodeURIComponent(id)}`);
 };
 
 export const getAllCategories = async () => {
-  const response = await fetch(`${BASE_URL}/categories.php`);
-  const data = await response.json();
-  return data.categories;
+  try {
+    const response = await fetch(`${BASE_URL}/categories.php`);
+    if (!response.ok) {
+      throw new Error(`API request failed with status ${response.status}`);
+    }
+    const data = await response.json();
+    return data.categories || [];
+  } catch (error) {
+    console.error('Error fetching categories:', error);
+    return [];
+  }
 };
 
 export const getAllAreas = async () => {
-  const response = await fetch(`${BASE_URL}/list.php?a=list`);
-  return handleResponse(response);
+  try {
+    const areas = await fetchWithRetry(`${BASE_URL}/list.php?a=list`);
+    return areas || [];
+  } catch (error) {
+    console.error('Error fetching areas:', error);
+    return [];
+  }
 };
 
 export const getAllIngredients = async () => {
-  const response = await fetch(`${BASE_URL}/list.php?i=list`);
-  return handleResponse(response);
+  try {
+    const ingredients = await fetchWithRetry(`${BASE_URL}/list.php?i=list`);
+    return ingredients || [];
+  } catch (error) {
+    console.error('Error fetching ingredients:', error);
+    return [];
+  }
 };
 
 export const filterByCategory = async (category) => {
-  const response = await fetch(`${BASE_URL}/filter.php?c=${category}`);
-  return handleResponse(response);
+  return fetchWithRetry(`${BASE_URL}/filter.php?c=${encodeURIComponent(category)}`);
 };
 
 export const filterByArea = async (area) => {
-  const response = await fetch(`${BASE_URL}/filter.php?a=${area}`);
-  return handleResponse(response);
+  return fetchWithRetry(`${BASE_URL}/filter.php?a=${encodeURIComponent(area)}`);
 };
 
 export const filterByMainIngredient = async (ingredient) => {
-  const response = await fetch(`${BASE_URL}/filter.php?i=${ingredient}`);
-  return handleResponse(response);
+  return fetchWithRetry(`${BASE_URL}/filter.php?i=${encodeURIComponent(ingredient)}`);
 };

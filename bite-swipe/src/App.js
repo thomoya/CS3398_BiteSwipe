@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Route, Routes, useLocation } from "react-router-dom";
+import { BrowserRouter as Router, Route, Routes, useLocation, Navigate } from "react-router-dom";
 import { useEffect } from "react";
 import Navbar from "./pages/Navbar/Navbar.jsx";
 import Swipe from "./pages/Swipe/swipe.jsx";
@@ -6,10 +6,27 @@ import Scan from "./pages/Scan/scan.jsx";
 import Pantry from "./pages/Pantry/pantry.jsx";
 import Likes from "./pages/Likes/likes.jsx";
 import Account from "./pages/Account/account.jsx";
-import Home from "./pages/Home/home.jsx";
 import Login from "./pages/Login/login.jsx";
 import SignUp from "./pages/SignUp/signup.jsx";
 import { RecipeProvider } from "./context/RecipeContext.jsx";
+import { AuthProvider, useAuth } from "./context/AuthContext";
+
+// Protected Route component
+function ProtectedRoute({ children }) {
+  const { currentUser, loading } = useAuth();
+  const location = useLocation();
+  
+  if (loading) {
+    return <div>Loading...</div>;
+  }
+  
+  if (!currentUser) {
+    // Save the attempted URL
+    return <Navigate to="/login" state={{ from: location }} replace />;
+  }
+  
+  return children;
+}
 
 function Main() {
   const location = useLocation();
@@ -23,12 +40,32 @@ function Main() {
     <>
       {!hideNavbar && <Navbar />}
       <Routes>
-        <Route path="/" element={<Login />} />
-        <Route path="/swipe" element={<Swipe />} />
-        <Route path="/scan" element={<Scan />} />
-        <Route path="/pantry" element={<Pantry />} />
-        <Route path="/likes" element={<Likes />} />
-        <Route path="/account" element={<Account />} />
+        <Route path="/" element={<Navigate to="/login" />} />
+        <Route path="/swipe" element={
+          <ProtectedRoute>
+            <Swipe />
+          </ProtectedRoute>
+        } />
+        <Route path="/scan" element={
+          <ProtectedRoute>
+            <Scan />
+          </ProtectedRoute>
+        } />
+        <Route path="/pantry" element={
+          <ProtectedRoute>
+            <Pantry />
+          </ProtectedRoute>
+        } />
+        <Route path="/likes" element={
+          <ProtectedRoute>
+            <Likes />
+          </ProtectedRoute>
+        } />
+        <Route path="/account" element={
+          <ProtectedRoute>
+            <Account />
+          </ProtectedRoute>
+        } />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<SignUp />} />
       </Routes>
@@ -39,9 +76,11 @@ function Main() {
 function App() {
   return (
     <Router>
-      <RecipeProvider>
-        <Main />
-      </RecipeProvider>
+      <AuthProvider>
+        <RecipeProvider>
+          <Main />
+        </RecipeProvider>
+      </AuthProvider>
     </Router>
   );
 }
