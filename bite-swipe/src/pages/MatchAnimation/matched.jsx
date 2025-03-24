@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import anime from 'animejs/lib/anime.es.js';
 import './matched.css';
 
-const MatchAnimation = ({ isVisible, recipe, onClose, onViewRecipe }) => {
+const MatchAnimation = ({ isVisible, recipe, onClose }) => {
   
   const contentRef = useRef(null);
   const titleRef = useRef(null);
@@ -41,6 +41,7 @@ const MatchAnimation = ({ isVisible, recipe, onClose, onViewRecipe }) => {
       const timeline = anime.timeline({
         easing: 'easeOutElastic(1, .6)'
       });
+    
 
       timeline
         .add({
@@ -57,7 +58,7 @@ const MatchAnimation = ({ isVisible, recipe, onClose, onViewRecipe }) => {
         }, '-=400')
         .add({
           targets: imageRef.current,
-          opacity: 0,
+          opacity: 1,
           scale: 1,
           duration: 800
         }, '-=400')
@@ -85,7 +86,11 @@ const MatchAnimation = ({ isVisible, recipe, onClose, onViewRecipe }) => {
         
         // Clear existing hearts
         container.innerHTML = '';
-        
+
+        const createHearts = () => {
+          // Only create new hearts if the container is still mounted and visible
+          if (!container || !isVisible) return;
+
         // Create new hearts
         for (let i = 0; i < 15; i++) {
           const heart = document.createElement('div');
@@ -122,17 +127,37 @@ const MatchAnimation = ({ isVisible, recipe, onClose, onViewRecipe }) => {
           }
         });
       }
+
+      if (isVisible) {
+        setTimeout(createHearts, 1000);
+      }
+    };
+
+      createHearts();
     }
+  }
+  
+  return () => {
+    anime.remove([
+      contentRef.current,
+      titleRef.current,
+      imageRef.current,
+      buttonsRef.current
+    ]);
+
+    if (heartsContainerRef.current) {
+      heartsContainerRef.current.innerHTML = '';
     }
-  }, [isVisible]);
+  };
+}, [isVisible]);
   
   if (!recipe) return null;
   
   return (
     <div className={`match-overlay ${isVisible ? 'visible' : ''}`}>
-      <div className="match-content">
+      <div className="match-content" ref={contentRef}>
       <button className="match-close" onClick={onClose}>✕</button>
-        <h1 className="match-title">It's a Match!</h1>
+        <h1 className="match-title" ref={titleRef}>It's a Match!</h1>
         <div className="match-image-container">
         {/* for adding in the profile picture
          <img 
