@@ -6,12 +6,15 @@
 }
 
 .likes-title {
-  text-align: center;
-  font-size: 2rem;
-  font-weight: bold;
-  color: #333;
-  margin-bottom: 2rem;
-  font-family: "Papyrus", fantasy;
+    text-align: center;
+    font-size: 72px;
+    color: white;
+    margin-top: 50px; /* Adjusted margin-top to move the title higher */
+    font-family: 'Poppins', sans-serif; /* Apply custom font */
+    background: linear-gradient(90deg, #ffffff, #ffffff); /* Gradient text with existing color scheme */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2); /* Add shadow effect */
 }
 
 /* Empty State */
