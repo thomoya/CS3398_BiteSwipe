@@ -53,12 +53,12 @@ function Main() {
 }
 
 function App() {
-  const [showSplash, setShowSplash] = useState(true); // State to manage splash screen visibility
+  const [showSplash, setShowSplash] = useState(true); 
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      setShowSplash(false); // Hide splash screen after 3 seconds
-    }, 5000); // Change this duration if needed
+      setShowSplash(false);
+    }, 5000); // duration
 
     return () => clearTimeout(timer); // Clean up timer on unmount
   }, []);

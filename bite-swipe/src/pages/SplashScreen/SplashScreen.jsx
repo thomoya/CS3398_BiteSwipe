@@ -15,7 +15,7 @@ export default function SplashScreen() {
 
   useEffect(() => {
     setTimeout(() => {
-      navigate("/home"); // Replace with the path where the main app should load
+      navigate("/login"); // Replace with the path where the main app should load
     }, 5000); // Wait for 5 seconds for the animation (2 seconds fade-in + 2 seconds fade-out)
   }, [navigate]);
 
