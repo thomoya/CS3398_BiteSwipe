@@ -1,32 +1,41 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './login.css';
-import { Link } from 'react-router-dom';
-import { signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup } from "firebase/auth";
-import { auth } from '../../firebase';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
 
 export default function Login() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
+    const [error, setError] = useState('');
+    const { login, loginWithGoogle, currentUser } = useAuth();
+    const navigate = useNavigate();
+    const location = useLocation();
+
+    useEffect(() => {
+        if (currentUser) {
+            const from = location.state?.from?.pathname || '/swipe';
+            navigate(from, { replace: true });
+        }
+    }, [currentUser, navigate, location]);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            await signInWithEmailAndPassword(auth, email, password);
-            alert("User signed in successfully");
+            setError('');
+            await login(email, password);
         } catch (error) {
             console.error("Error signing in: ", error);
-            alert("Error signing in: " + error.message);
+            setError(error.message);
         }
     };
 
     const handleGoogleLogin = async () => {
-        const provider = new GoogleAuthProvider();
         try {
-            await signInWithPopup(auth, provider);
-            alert("User signed in with Google successfully");
+            setError('');
+            await loginWithGoogle();
         } catch (error) {
             console.error("Error signing in with Google: ", error);
-            alert("Error signing in with Google: " + error.message);
+            setError(error.message);
         }
     };
 
@@ -35,6 +44,7 @@ export default function Login() {
             <h1 className="title">bite swipe</h1>
             <div className="login-container">
                 <h1><b>Login</b></h1>
+                {error && <div className="error-message">{error}</div>}
                 <form onSubmit={handleSubmit}>
                     <div className="form-group">
                         <input

@@ -1,37 +1,46 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './signup.css';
-import { createUserWithEmailAndPassword, signInWithPopup, GoogleAuthProvider } from "firebase/auth";
-import { auth } from '../../firebase';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
 
 export default function SignUp() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [confirmPassword, setConfirmPassword] = useState('');
+    const [error, setError] = useState('');
+    const { signup, loginWithGoogle, currentUser } = useAuth();
+    const navigate = useNavigate();
+    const location = useLocation();
+
+    useEffect(() => {
+        if (currentUser) {
+            const from = location.state?.from?.pathname || '/swipe';
+            navigate(from, { replace: true });
+        }
+    }, [currentUser, navigate, location]);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
         if (password !== confirmPassword) {
-            alert("Passwords do not match");
+            setError("Passwords do not match");
             return;
         }
         try {
-            await createUserWithEmailAndPassword(auth, email, password);
-            alert("User created successfully");
+            setError('');
+            await signup(email, password);
         } catch (error) {
             console.error("Error creating user: ", error);
-            alert("Error creating user: " + error.message);
+            setError(error.message);
         }
     };
 
     const handleGoogleLogin = async () => {
-        const provider = new GoogleAuthProvider();
         try {
-            await signInWithPopup(auth, provider);
-            alert("User signed in with Google successfully");
+            setError('');
+            await loginWithGoogle();
         } catch (error) {
             console.error("Error signing in with Google: ", error);
-            alert("Error signing in with Google: " + error.message);
+            setError(error.message);
         }
     };
 
@@ -40,6 +49,7 @@ export default function SignUp() {
             <h1 className="title">bite swipe</h1>
             <div className="signup-container">
                 <h1><b>Sign Up</b></h1>
+                {error && <div className="error-message">{error}</div>}
                 <form onSubmit={handleSubmit}>
                     <div className="form-group">
                         <input
