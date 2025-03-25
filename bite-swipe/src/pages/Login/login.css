@@ -106,13 +106,14 @@ button {
 }
 
 button:hover {
-    background-color: #45a049;
+    background-color: #0062CC;
+    color: white;
+    box-shadow: none; /* Remove any existing shadow that might cause a green glow */
 }
 
 .google-login-button {
     padding: 10px;
     font-size: 16px;
-    background-color: #4285F4;
     color: white;
     border: none;
     cursor: pointer;
@@ -159,7 +160,7 @@ input[type="submit"] {
     font-size: 18px;
     font-weight: 700;
     cursor: pointer;
-    background: #4CAF50;
+    background: #0062CC;
     color: white;
     transition: 0.5s;
 }
