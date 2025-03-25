@@ -1,4 +1,7 @@
 import React, { useState, useEffect } from "react";
+import { db } from "../../firebase";
+import { collection, addDoc } from "firebase/firestore";
+import { useAuth } from "../../context/AuthContext";
 
 export default function Scan() {
   const [imageFile, setImageFile] = useState(null);
@@ -20,6 +23,34 @@ export default function Scan() {
   };
 
   const [openAIResponse, setOpenAIResponse] = useState("");
+
+  const { currentUser } = useAuth();
+
+  const sendToPantry = async () => {
+    if (!currentUser || !openAIResponse) return;
+
+    const ingredients = openAIResponse
+      .split(",")
+      .map((item) => item.trim())
+      .filter(Boolean);
+
+    const itemsRef = collection(db, "pantry", currentUser.uid, "items");
+
+    try {
+      await Promise.all(
+        ingredients.map((name) =>
+          addDoc(itemsRef, {
+            name,
+            createdAt: new Date(),
+          })
+        )
+      );
+      alert("✅ Ingredients sent to your pantry!");
+    } catch (err) {
+      console.error("❌ Error adding to pantry:", err);
+      alert("Failed to send items to pantry.");
+    }
+  };
 
   const handleClick = async () => {
     if (!imageFile) {
@@ -96,6 +127,7 @@ export default function Scan() {
         <div className="response">
           <h2>AI Description:</h2>
           <p>{openAIResponse}</p>
+          <button onClick={sendToPantry}>Send to Pantry</button>
         </div>
       )}
     </div>
