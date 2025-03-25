@@ -47,7 +47,7 @@ export default function Likes() {
 
   return (
     <div className="likes-page">
-      <h1 className="likes-title">Liked Recipes: 👅</h1>
+      <h1 className="likes-title">Liked Recipes</h1>
       
       {error && (
         <div className="error-message">
