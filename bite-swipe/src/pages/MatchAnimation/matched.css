@@ -202,4 +202,6 @@
     .match-buttons {
       flex-direction: column;
     }
+
+    /* mobile friendly  */
   }
