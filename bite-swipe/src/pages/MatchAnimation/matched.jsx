@@ -11,6 +11,12 @@ const MatchAnimation = ({ recipe, onClose, onViewRecipe }) => {
   const buttonsRef = useRef(null);
   const navigate = useNavigate();
   
+  const handleOutsideClick = (e) => {
+    if (e.target.classList.contains('match-overlay')) {
+      onClose();
+    }
+  };
+  
   // Create hearts animation
   useEffect(() => {
     if (!heartsContainerRef.current) return;
@@ -65,7 +71,7 @@ const MatchAnimation = ({ recipe, onClose, onViewRecipe }) => {
   if (!recipe) return null;
   
   return (
-    <div className="match-overlay visible">
+    <div className="match-overlay visible" onClick={handleOutsideClick}>
       <div className="match-content" ref={contentRef}>
         <button className="match-close" onClick={onClose}>✕</button>
         <h1 className="match-title" ref={titleRef}>It's a Match!</h1>
