@@ -1,0 +1,44 @@
+/* src/components/SplashScreen.css */
+.splash-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url('/public/Dough.jpg'); /* Replace with your image URL */
+    background-size: cover; /* Ensure the background image covers the entire container */
+    background-position: center;/* Add a background color if necessary */
+    z-index: 9999;
+  }
+  
+  .splash-text {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #1b2854; /* Customize your font color */
+    font-family: 'Arial', sans-serif;
+    padding: 20px;
+  
+  }
+
+  .splash-screen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    font-size: 10rem;
+    animation: fadeIn 1s ease-in-out;
+  }
+  
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
