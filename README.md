@@ -115,19 +115,96 @@ Why are you doing this, the impact or change you hope to make?
 <br />
 
 
-### Sprint 2 Next Steps ###
+### Sprint 2 Contributions
 
-- Debug & Firebase Authentication fully working
-- Receipt Scanner Implemented and Populating Pantry Page
-- Implement a database to store user likes and dislikes
-- Improve existing UI and add new UI components to pages
-- Create on click links to another screen for each of the options in account page
-- Integrate UI to work with the API key on likes page
+**Alyana** :"Created a match animation for liked recipes that is desktop and mobile."
 
+- `Jira Task: Alyana -  Research & Start Matched Animation` 
+    - [Scrum-80](https://cs3308-cardassians-spring.atlassian.net/jira/software/projects/SCRUM/boards/1?assignee=712020%3Ade3d89c8-790f-4903-b6fa-bc3797ec8e74&selectedIssue=SCRUM-80), 
+    [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/cardassians/src/SCRUM-80-research-start-matched/) 
+- `Jira Task: Alyana - Connect match animation to liked recipes` 
+    - [Scrum-89](https://cs3308-cardassians-spring.atlassian.net/jira/software/projects/SCRUM/boards/1?assignee=712020%3Ade3d89c8-790f-4903-b6fa-bc3797ec8e74&selectedIssue=SCRUM-89), 
+    [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/cardassians/src/SCRUM-89-connect-match-animation/) 
+- `Jira Task: Alyana - Test Animation/Like Page Functionality` 
+    - [Scrum-90](https://cs3308-cardassians-spring.atlassian.net/jira/software/projects/SCRUM/boards/1?assignee=712020%3Ade3d89c8-790f-4903-b6fa-bc3797ec8e74&selectedIssue=SCRUM-90), 
+    [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/cardassians/src/SCRUM-90-test-like-match-animation/)
+- `Jira Task: Alyana - Mobile Friendly Match Animation` 
+    - [Scrum-92](https://cs3308-cardassians-spring.atlassian.net/jira/software/projects/SCRUM/boards/1?assignee=712020%3Ade3d89c8-790f-4903-b6fa-bc3797ec8e74&selectedIssue=SCRUM-92), 
+    [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/cardassians/src/SCRUM-92-mobile-friendly-match-animation/) 
+<br />
+
+**Bruce** : "Improved existing and created UI componentsfor multiple pages in the app."
+
+- `Jira Task: Bruce -  Improve the Login and Signup Pages UI ` 
+    - [Scrum-69](https://cs3308-cardassians-spring.atlassian.net/jira/software/projects/SCRUM/boards/1?assignee=712020%3Aab21e7ed-f730-4272-b258-a9ce47487b58&selectedIssue=SCRUM-69), 
+    [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/cardassians/branch/SCRUM-69-improve-the-login-and-signup-pa) 
+- `Jira Task: Bruce - Fix the Navigation Bar for the App` 
+    - [Scrum-70](https://cs3308-cardassians-spring.atlassian.net/jira/software/projects/SCRUM/boards/1?assignee=712020%3Aab21e7ed-f730-4272-b258-a9ce47487b58&selectedIssue=SCRUM-70), 
+    [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/cardassians/branch/SCRUM-70-fix-the-navigation-bar-for-the-)) 
+- `Jira Task: Bruce -  Enhance the Meal Swipe Main Page UI` 
+    - [Scrum-71](https://cs3308-cardassians-spring.atlassian.net/jira/software/projects/SCRUM/boards/1?assignee=712020%3Aab21e7ed-f730-4272-b258-a9ce47487b58&selectedIssue=SCRUM-71), 
+    [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/cardassians/branch/SCRUM-71-enhance-the-meal-swipe-main-pag) 
+- `Jira Task: Bruce -  Improve Recipe Card Design` 
+    - [Scrum-72](https://cs3308-cardassians-spring.atlassian.net/jira/software/projects/SCRUM/boards/1?assignee=712020%3Aab21e7ed-f730-4272-b258-a9ce47487b58&selectedIssue=SCRUM-72), 
+    [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/cardassians/branch/SCRUM-72-improve-recipe-card-design) 
+- `Jira Task: Bruce -  Ensure UI Consistency and Cohesion` 
+    - [Scrum-73](https://cs3308-cardassians-spring.atlassian.net/jira/software/projects/SCRUM/boards/1?assignee=712020%3Aab21e7ed-f730-4272-b258-a9ce47487b58&selectedIssue=SCRUM-73), 
+    [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/cardassians/branch/SCRUM-73-ensure-ui-consistency-and-cohes) 
+<br />
+
+**Rudy** : "Integrate database for CRUD operations."
+
+- `Jira Task: Rudy -  Create Firestore Database` 
+    - [Scrum-66](https://cs3308-cardassians-spring.atlassian.net/browse/SCRUM-66), 
+    [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/%7B58f61741-515e-4382-bbf3-17af224ae199%7D/branch/SCRUM-66-create-firestore-database) 
+- `Jira Task: Rudy - Add popup window to likes ` 
+    - [Scrum-67](https://cs3308-cardassians-spring.atlassian.net/browse/SCRUM-67), 
+    [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/%7B58f61741-515e-4382-bbf3-17af224ae199%7D/branch/SCRUM-67-add-popup-window-to-likes) 
+- `Jira Task: Rudy - Connect Database to frontend` 
+    - [Scrum-68](https://cs3308-cardassians-spring.atlassian.net/browse/SCRUM-68), 
+    [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/%7B58f61741-515e-4382-bbf3-17af224ae199%7D/branch/SCRUM-68-connect-database-to-frontend)
+- `Jira Task: Rudy - Implement CRUD Operations` 
+    - [Scrum-75](https://cs3308-cardassians-spring.atlassian.net/browse/SCRUM-75), 
+    [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/%7B58f61741-515e-4382-bbf3-17af224ae199%7D/branch/SCRUM-75-implement-crud-operations) 
+<br />
+
+
+**Jennifer** :""
+
+- `Jira Task: Jennifer -  Create Theme CSS` 
+    - [Scrum-63](https://cs3308-cardassians-spring.atlassian.net/browse/SCRUM-63), 
+    [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/%7B58f61741-515e-4382-bbf3-17af224ae199%7D/branch/SCRUM-63-create-themes-css) 
+- `Jira Task: Jennifer - Create mock edit acc pages and etc.` 
+    - [Scrum-89](https://cs3308-cardassians-spring.atlassian.net/browse/SCRUM-83), 
+    [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/%7B58f61741-515e-4382-bbf3-17af224ae199%7D/branch/SCRUM-83-create-mock-edit-acc-pages-mana ) 
+- `Jira Task: Jennifer - Animations` 
+    - [Scrum-84](https://cs3308-cardassians-spring.atlassian.net/browse/SCRUM-84), 
+    [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/%7B58f61741-515e-4382-bbf3-17af224ae199%7D/branch/SCRUM-84-animations) 
+<br />
+
+**Aidan** : "Implemented receipt scanning and connected ingredients to the pantry page."
+
+- `Jira Task: Aidan - Ability to upload/take photo` 
+    - [Scrum-29](https://cs3308-cardassians-spring.atlassian.net/jira/software/projects/SCRUM/boards/1?assignee=712020%3A2bee2c44-93f3-4f4c-a908-08229b6b36e2&selectedIssue=SCRUM-29), 
+    [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/cardassians/src/4183ed694506ce6052b2601ef28a1c19252ce0f9/?at=SCRUM-29-abilitytoupload%2Ftakephoto) 
+- `Jira Task: Aidan - API calls to open AI returning ingredients list` 
+    - [Scrum-76](https://cs3308-cardassians-spring.atlassian.net/jira/software/projects/SCRUM/boards/1?assignee=712020%3A2bee2c44-93f3-4f4c-a908-08229b6b36e2&selectedIssue=SCRUM-76), 
+    [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/cardassians/src/SCRUM-76-api-calls-to-open-ai-returning-/) 
+- `Jira Task: Aidan - Ingredients returned by AI are added to pantry page` 
+    - [Scrum-77](https://cs3308-cardassians-spring.atlassian.net/jira/software/projects/SCRUM/boards/1?assignee=712020%3A2bee2c44-93f3-4f4c-a908-08229b6b36e2&selectedIssue=SCRUM-77), 
+    [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/cardassians/src/SCRUM-77-ingredients-returned-by-ai-are-/) 
+<br />
+
+
+### Sprint 3 Next Steps ###
+- Finalize and Clean up UI
+- Test and Debug
+- Deploy from Firebase
 
 
 ### Reports
-![Burnup Chart](images/Burnup_Chart.png)
+![Burnup Chart for Sprint 1](images/Burnup_Chart.png)
+![Burnup Chart for Sprint 2]()
 
 ## Visuals
 > will change later on

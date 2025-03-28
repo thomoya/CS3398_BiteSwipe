@@ -26,7 +26,7 @@ const MatchAnimation = ({ recipe, onClose, onViewRecipe }) => {
     const centerX = containerRect.width / 2;
     const centerY = containerRect.height / 2;
     
-    // Clear existing hearts
+    // Clear existing hearts, hurray!
     container.innerHTML = '';
     
     // Create new hearts
