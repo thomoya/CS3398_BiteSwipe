@@ -6,13 +6,9 @@
 * [General Info](#general-information)
 * [Technologies Used](#technologies-used)
 * [Features](#features)
-* [Visuals](#visuals)
-* [Setup](#setup)
-* [Usage](#usage)
-* [Project Status](#project-status)
-* [Room for Improvement](#room-for-improvement)
-* [Acknowledgements](#acknowledgements)
-* [Contact](#contact)
+* To Be Updated
+
+
 <!-- * [License](#license) -->
 
 
@@ -169,7 +165,7 @@ Why are you doing this, the impact or change you hope to make?
 <br />
 
 
-**Jennifer** :""
+**Jennifer** :"Added transition animations."
 
 - `Jira Task: Jennifer -  Create Theme CSS` 
     - [Scrum-63](https://cs3308-cardassians-spring.atlassian.net/browse/SCRUM-63), 
@@ -199,28 +195,31 @@ Why are you doing this, the impact or change you hope to make?
 ### Sprint 3 Next Steps ###
 - Finalize and Clean up UI
 - Test and Debug
-- Deploy from Firebase
+- Deploy our Application
 
 
 ### Reports
 ![Burnup Chart for Sprint 1](images/Burnup_Chart.png)
-![Burnup Chart for Sprint 2]()
+![Burnup Chart for Sprint 2](images/sprint2chart.png)
 
 ## Visuals
 > will change later on
 <!-- If you have screenshots you'd like to share, include them here. -->
-![Food Tinder Logo](images/idea1.jpg)
-![Search Screen](images/idea2.jpg)
-![Match Screen](images/idea3.jpg)
-![Potential Logo](images/IMG_5527.PNG)
 
+Sprint 2 Visuals
+![Food Tinder Loading](images/Sprint2/loading.png)
+![Swipe Page](images/Sprint2/swipe.png)
+![Matched Screen](images/Sprint2/matched.png)
+![Liked Page](images/Sprint2/liked.png)
+![Receipt Page](images/Sprint2/receipt.png)
+![Pantry Page](images/Sprint2/pantry.png)
 
 
 
 ## Usage
 How does one go about using it?
 
-- It will be usable both on web and on mobile. 
+- It will be usable both on web and on mobile.
 
 
 
@@ -231,17 +230,11 @@ Project is: _in progress_ .
 ## Room for Improvement
 Include areas you believe need improvement / could be improved. Also add TODOs for future development. To do:
 
+Profile: users have more settings to their profile
+- User Story: As a user, I want to be able to check my profile and mess with personalized settings. 
 
-Matched Meals: Storing favorable meals when swiped right
-
-- User Story: As a user, I want to be able to access the meals that I like in the future
-
-Profile: users are able to log in/sign up to create a profile
-- User Story: As a user, I want to be able to log in and create  a personalized profile. 
-
-Tinder Card: Be able to swipe left for an unliked recipe, and swipe right for liked recipes
-- User Story: As a user, I want to be able to log in and create  a personalized profile. 
-
+UI/UX: make user experience better with the user interface.
+- User Story: As a user, I want a seamless interface that is consistent and has a creative design.
 
 ## Acknowledgements
 Give credit here.
