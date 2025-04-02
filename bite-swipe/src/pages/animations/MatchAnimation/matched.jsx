@@ -94,6 +94,13 @@ const MatchAnimation = ({ recipe, onClose, onViewRecipe }) => {
           >
             View Recipe
           </button>
+          <button
+            className="match-button super-like-button"
+            // placeholder until full implementation
+            onClick={onClose}
+            >
+              Super Bite ⭐
+            </button>
           <button 
             className="match-button continue-button"
             onClick={onClose}
