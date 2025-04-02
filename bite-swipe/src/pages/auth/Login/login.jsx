@@ -1,14 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import './signup.css';
+import './login.css';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { useAuth } from '../../context/AuthContext';
+import { useAuth } from "../../../context/AuthContext";
 
-export default function SignUp() {
+export default function Login() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
-    const [confirmPassword, setConfirmPassword] = useState('');
     const [error, setError] = useState('');
-    const { signup, loginWithGoogle, currentUser } = useAuth();
+    const { login, loginWithGoogle, currentUser } = useAuth();
     const navigate = useNavigate();
     const location = useLocation();
 
@@ -21,15 +20,11 @@ export default function SignUp() {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        if (password !== confirmPassword) {
-            setError("Passwords do not match");
-            return;
-        }
         try {
             setError('');
-            await signup(email, password);
+            await login(email, password);
         } catch (error) {
-            console.error("Error creating user: ", error);
+            console.error("Error signing in: ", error);
             setError(error.message);
         }
     };
@@ -45,10 +40,10 @@ export default function SignUp() {
     };
 
     return (
-        <body className="signup-page">
+        <body className="login-page">
             <h1 className="title">bite swipe</h1>
-            <div className="signup-container">
-                <h1><b>Sign Up</b></h1>
+            <div className="login-container">
+                <h1><b>Login</b></h1>
                 {error && <div className="error-message">{error}</div>}
                 <form onSubmit={handleSubmit}>
                     <div className="form-group">
@@ -73,18 +68,7 @@ export default function SignUp() {
                         />
                         <label htmlFor="password">Password:</label>
                     </div>
-                    <div className="form-group">
-                        <input
-                            type="password"
-                            id="confirm-password"
-                            name="confirm-password"
-                            value={confirmPassword}
-                            onChange={(e) => setConfirmPassword(e.target.value)}
-                            required
-                        />
-                        <label htmlFor="confirm-password">Confirm Password:</label>
-                    </div>
-                    <button type="submit">Sign up</button>
+                    <button type="submit">Login</button>
                 </form>
                 <button onClick={handleGoogleLogin} className="gsi-material-button">
                     <div className="gsi-material-button-state"></div>
@@ -98,11 +82,11 @@ export default function SignUp() {
                                 <path fill="none" d="M0 0h48v48H0z"></path>
                             </svg>
                         </div>
-                        <span className="gsi-material-button-contents">Sign up with Google</span>
-                        <span style={{ display: 'none' }}>Sign up with Google</span>
+                        <span className="gsi-material-button-contents">Log in with Google</span>
+                        <span style={{ display: 'none' }}>Sign in with Google</span>
                     </div>
                 </button>
-                <p>Already have an account? <Link to="/login">Log In!</Link></p>
+                <p>Don't have an account yet? <Link to="/signup">Sign Up!</Link></p>
             </div>
         </body>
     );

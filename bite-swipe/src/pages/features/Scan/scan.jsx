@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { db } from "../../utils/firebase";
+import { auth, db } from "../../../utils/firebase";
 import { collection, addDoc } from "firebase/firestore";
 import { useAuth } from "../../context/AuthContext";
 import "./scan.css"; // Import the CSS fileis present
