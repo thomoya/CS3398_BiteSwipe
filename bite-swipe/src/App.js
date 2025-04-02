@@ -1,14 +1,14 @@
 import { BrowserRouter as Router, Route, Routes, useLocation, Navigate } from "react-router-dom";
 import { useEffect, useState } from "react";
-import SplashScreen from "./pages/SplashScreen/SplashScreen.jsx"; 
-import Navbar from "./pages/Navbar/Navbar.jsx";
-import Swipe from "./pages/Swipe/swipe.jsx";
-import Scan from "./pages/Scan/scan.jsx";
-import Pantry from "./pages/Pantry/pantry.jsx";
-import Likes from "./pages/Likes/likes.jsx";
-import Account from "./pages/Account/account.jsx";
-import Login from "./pages/Login/login.jsx";
-import SignUp from "./pages/SignUp/signup.jsx";
+import SplashScreen from "./pages/animations/SplashScreen/SplashScreen.jsx"; 
+import Navbar from "./pages/layout/Navbar/Navbar.jsx";
+import Swipe from "./pages/features/Swipe/swipe.jsx";
+import Scan from "./pages/features/Scan/scan.jsx";
+import Pantry from "./pages/features/Pantry/pantry.jsx";
+import Likes from "./pages/features/Likes/likes.jsx";
+import Account from "./pages/auth/Account/account.jsx";
+import Login from "./pages/auth/Login/login.jsx";
+import SignUp from "./pages/auth/SignUp/signup.jsx";
 import { RecipeProvider } from "./context/RecipeContext.jsx";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 
