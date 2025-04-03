@@ -1,0 +1,79 @@
+.scan-page {
+  font-family: Roboto, sans-serif;
+  background-color: #82896E;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.scan-page-title {
+  text-align: center;
+  font-size: 72px; /* Ensure this font size is applied */
+  color: white;
+  margin-top: 50px; /* Adjusted margin-top to move the title higher */
+  font-family: 'Poppins', sans-serif; /* Apply custom font */
+  background: linear-gradient(90deg, #ffffff, #ffffff); /* Gradient text with existing color scheme */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2); /* Add shadow effect */
+}
+
+.content {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 500px;
+  text-align: center;
+}
+
+.file-label {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.file-input {
+  margin: 10px 0;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  width: 100%;
+}
+
+.upload-button,
+.send-button {
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-size: 1rem;
+  cursor: pointer;
+  border-radius: 5px;
+  margin-top: 10px;
+}
+
+.upload-button:hover,
+.send-button:hover {
+  background-color: #45a049;
+}
+
+.response {
+  margin-top: 20px;
+  text-align: left;
+}
+
+.response h2 {
+  font-size: 1.5rem;
+  color: #333;
+}
+
+.response p {
+  font-size: 1rem;
+  color: #555;
+}

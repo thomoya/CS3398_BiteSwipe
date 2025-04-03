@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { db } from "../../firebase";
 import { collection, addDoc } from "firebase/firestore";
 import { useAuth } from "../../context/AuthContext";
+import "./scan.css"; // Import the CSS fileis present
 
 export default function Scan() {
   const [imageFile, setImageFile] = useState(null);
@@ -118,18 +119,28 @@ export default function Scan() {
   };
 
   return (
-    <div className="App">
-      <h1>Image Upload Tutorial</h1>
-      <label for="myfile">Select a file:</label>
-      <input type="file" accept="image/*" onChange={handleFileChange} />
-      <button onClick={handleClick}>Upload!</button>
-      {openAIResponse && (
-        <div className="response">
-          <h2>AI Description:</h2>
-          <p>{openAIResponse}</p>
-          <button onClick={sendToPantry}>Send to Pantry</button>
-        </div>
-      )}
+    <div className="scan-page">
+      <div className="header">
+        <h1 className="scan-page-title">Scan Your Receipt</h1>
+      </div>
+      <div className="content">
+        <label htmlFor="myfile" className="file-label">
+          Upload Receipt:
+        </label>
+        <input type="file" accept="image/*" onChange={handleFileChange} className="file-input" />
+        <button onClick={handleClick} className="upload-button">
+          Process Receipt
+        </button>
+        {openAIResponse && (
+          <div className="response">
+            <h2>Extracted Ingredients</h2>
+            <p>{openAIResponse}</p>
+            <button onClick={sendToPantry} className="send-button">
+              Send to Pantry
+            </button>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
