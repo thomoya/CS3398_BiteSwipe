@@ -57,6 +57,27 @@ export default function Likes() {
     setShowSuggestions(false);
   };
 
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter') {
+      setShowSuggestions(false);
+    }
+  };
+
+  // Handle clicks outside the search container
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      const searchContainer = document.querySelector('.search-container');
+      if (searchContainer && !searchContainer.contains(event.target)) {
+        setShowSuggestions(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
+
   const getIngredients = (recipe) => {
     const ingredients = [];
     for (let i = 1; i <= 20; i++) {
@@ -121,6 +142,7 @@ export default function Likes() {
                 value={searchTerm}
                 onChange={handleSearchChange}
                 onFocus={() => setShowSuggestions(suggestions.length > 0)}
+                onKeyDown={handleKeyDown}
               />
               {searchTerm && (
                 <button className="search-clear-button" onClick={clearSearch}>
