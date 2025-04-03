@@ -17,6 +17,114 @@
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2); /* Add shadow effect */
 }
 
+/* Search Feature */
+.search-container {
+  max-width: 800px;
+  margin: 0 auto 2rem;
+  position: relative;
+}
+
+.search-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-input {
+  width: 100%;
+  padding: 1rem 1.5rem;
+  border-radius: 2rem;
+  border: none;
+  background-color: white;
+  font-size: 1rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+  color: #333;
+}
+
+.search-input:focus {
+  outline: none;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.search-clear-button {
+  position: absolute;
+  right: 1rem;
+  background: none;
+  border: none;
+  color: #7B4B36;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  border-radius: 50%;
+  transition: background-color 0.2s ease;
+}
+
+.search-clear-button:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.search-suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: white;
+  border-radius: 1rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  margin-top: 0.5rem;
+  padding: 0.5rem 0;
+  z-index: 10;
+  max-height: 300px;
+  overflow-y: auto;
+  list-style-type: none;
+}
+
+.search-suggestion-item {
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  color: #333;
+}
+
+.search-suggestion-item:hover {
+  background-color: rgba(123, 75, 54, 0.1);
+}
+
+.no-results-message {
+  text-align: center;
+  padding: 2rem;
+  background-color: white;
+  border-radius: 1rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin: 2rem auto;
+  max-width: 500px;
+}
+
+.no-results-message p {
+  color: #666;
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+.reset-search-button {
+  padding: 0.75rem 2rem;
+  background-color: #7B4B36;
+  border: none;
+  border-radius: 2rem;
+  color: white;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.reset-search-button:hover {
+  background-color: #653c2c;
+}
+
 /* Empty State */
 .no-likes-message {
   text-align: center;
@@ -379,6 +487,21 @@
   .modal-recipe-title {
     font-size: 1.75rem;
   }
+
+  .search-container {
+    max-width: 100%;
+    margin-bottom: 1.5rem;
+  }
+  
+  .search-input {
+    padding: 0.75rem 1.25rem;
+    font-size: 0.95rem;
+  }
+  
+  .reset-search-button {
+    padding: 0.6rem 1.5rem;
+    font-size: 0.95rem;
+  }
 }
 
 @media (max-width: 480px) {
@@ -437,6 +560,32 @@
   
   .no-likes-message {
     padding: 2rem 1rem;
+  }
+
+  .search-container {
+    margin-bottom: 1rem;
+  }
+  
+  .search-input {
+    padding: 0.7rem 1rem;
+    font-size: 0.9rem;
+  }
+  
+  .search-clear-button {
+    right: 0.75rem;
+  }
+  
+  .search-suggestion-item {
+    padding: 0.6rem 1rem;
+  }
+  
+  .no-results-message {
+    padding: 1.5rem 1rem;
+  }
+  
+  .reset-search-button {
+    padding: 0.6rem 1.25rem;
+    font-size: 0.9rem;
   }
 }
 
