@@ -11,6 +11,8 @@ export default function Pantry() {
   const [editingItem, setEditingItem] = useState(null);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
+  const [nutrition, setNutrition] = useState(null); //Declared Nutrition Facts Constants
+  const [modalOpen, setModalOpen] = useState(false); // Controls modal visibility
   const { currentUser } = useAuth();
 
   useEffect(() => {
@@ -31,6 +33,20 @@ export default function Pantry() {
     } catch (err) {
       console.error('Error loading items:', err);
       setError('Failed to load items');
+    }
+  };
+
+  //Add API for Nutrition Data
+  const fetchNutritionData = async (foodName) => {
+    try {
+      const response = await fetch(`https://api.api-ninjas.com/v1/nutrition?query=${foodName}`, {
+        headers: { 'X-Api-Key': 'NUTRITION_API_KEY' }
+      });
+      const data = await response.json();
+      setNutrition(data);
+      setModalOpen(true); // Open modal when data is fetched
+    } catch (err) {
+      console.error('Error fetching nutrition data:', err);
     }
   };
 
@@ -97,8 +113,18 @@ export default function Pantry() {
     setEditingItem(item);
   };
 
+  /*
   const toggleExpand = (id) => {
     setExpandedItemId(expandedItemId === id ? null : id);
+  };*/
+  //Replaced
+  const toggleExpand = async (id, name) => {
+    if (expandedItemId === id) {
+      setExpandedItemId(null);
+    } else {
+      setExpandedItemId(id);
+      await fetchNutritionData(name);
+    }
   };
 
   return (
