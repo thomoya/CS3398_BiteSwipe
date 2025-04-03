@@ -121,12 +121,9 @@ export default function Scan() {
   return (
     <div className="scan-page">
       <div className="header">
-        <h1 className="scan-page-title">Scan Your Receipt</h1>
+        <h1 className="scan-page-title">Receipt Scan</h1>
       </div>
       <div className="content">
-        <label htmlFor="myfile" className="file-label">
-          Upload Receipt:
-        </label>
         <input type="file" accept="image/*" onChange={handleFileChange} className="file-input" />
         <button onClick={handleClick} className="upload-button">
           Process Receipt

@@ -9,16 +9,25 @@
   padding: 20px;
 }
 
-.scan-page-title {
+.header {
+  width: 100%;
   text-align: center;
-  font-size: 72px; /* Ensure this font size is applied */
+  position: absolute; /* Position the header at the top */
+  top: 0; /* Align it to the top of the page */
+  padding: 100px 0; /* Add some padding for spacing */
+  background-color: #82896E; /* Optional: Match the background color */
+  z-index: 10; /* Ensure it stays above other elements */
+}
+
+.scan-page-title {
+  font-size: 72px;
   color: white;
-  margin-top: 50px; /* Adjusted margin-top to move the title higher */
-  font-family: 'Poppins', sans-serif; /* Apply custom font */
-  background: linear-gradient(90deg, #ffffff, #ffffff); /* Gradient text with existing color scheme */
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(90deg, #ffffff, #ffffff);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2); /* Add shadow effect */
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+  margin: 0; /* Remove default margin */
 }
 
 .content {
@@ -29,13 +38,29 @@
   width: 100%;
   max-width: 500px;
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start; /* Align items to the top of the container */
+}
+
+.upload-text {
+  font-size: 1.2rem;
+  color: #333;
+  margin-bottom: 10px;
+  font-weight: bold;
+  text-align: center; /* Center the text */
+  width: 100%; /* Ensure it spans the container */
 }
 
 .file-label {
-  font-size: 1rem;
-  color: #555;
+  font-size: 1.2rem; /* Slightly larger font for better visibility */
+  color: #333;
   margin-bottom: 10px;
-  display: block;
+  font-weight: bold;
+  text-align: center; /* Center the label text */
+  width: 100%; /* Ensure it spans the container */
+  margin-top: 0; /* Remove any unnecessary top margin */
 }
 
 .file-input {
@@ -48,7 +73,7 @@
 
 .upload-button,
 .send-button {
-  background-color: #4caf50;
+  background-color: #7B4B36;
   color: white;
   border: none;
   padding: 10px 20px;
@@ -60,7 +85,7 @@
 
 .upload-button:hover,
 .send-button:hover {
-  background-color: #45a049;
+  background-color: #0062CC;
 }
 
 .response {
