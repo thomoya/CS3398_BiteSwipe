@@ -5,7 +5,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start; /* Align content closer to the top */
   padding: 20px;
 }
 
@@ -14,7 +14,7 @@
   text-align: center;
   position: absolute; /* Position the header at the top */
   top: 0; /* Align it to the top of the page */
-  padding: 100px 0; /* Add some padding for spacing */
+  padding: 50px 0; /* Reduce padding if necessary to create more space */
   background-color: #82896E; /* Optional: Match the background color */
   z-index: 10; /* Ensure it stays above other elements */
 }
@@ -40,8 +40,9 @@
   text-align: center;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: center; /* Center all child elements horizontally */
   justify-content: flex-start; /* Align items to the top of the container */
+  margin-top: 200px; /* Slightly reduce the margin to bring it closer to the title */
 }
 
 .upload-text {
@@ -63,17 +64,33 @@
   margin-top: 0; /* Remove any unnecessary top margin */
 }
 
+.file-input-container {
+  display: flex; /* Use flexbox for alignment */
+  align-items: center; /* Center vertically */
+  justify-content: center; /* Center horizontally */
+  height: 150px; /* Set a fixed height for the container */
+  width: 100%; /* Ensure it spans the container width */
+  background-color: #f9f9f9; /* Optional: Add a background for better visibility */
+  border: 2px solid #7B4B36; /* Optional: Add a border for styling */
+  border-radius: 10px; /* Optional: Add rounded corners */
+}
+
 .file-input {
-  margin: 10px 0;
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  width: 100%;
+  margin: 0; /* Remove any default margin */
+  padding: 12px; /* Increase padding for better appearance */
+  border: 2px solid #7B4B36; /* Add a more prominent border */
+  background-color: #f9f9f9; /* Light background for contrast */
+  font-size: 1rem; /* Adjust font size for readability */
+  transition: border-color 0.3s ease; /* Smooth transition for hover effect */
+}
+
+.file-input:hover {
+  border-color: #0062CC; /* Change border color on hover */
 }
 
 .upload-button,
 .send-button {
-  background-color: #7B4B36;
+  background-color: #5A3A2E; /* Slightly darker shade for better contrast */
   color: white;
   border: none;
   padding: 10px 20px;
@@ -81,11 +98,14 @@
   cursor: pointer;
   border-radius: 5px;
   margin-top: 10px;
+  font-weight: bold; /* Make the text bold */
+  transition: background-color 0.3s ease, transform 0.2s ease; /* Add smooth transitions */
 }
 
 .upload-button:hover,
 .send-button:hover {
-  background-color: #0062CC;
+  background-color: #004BB5; /* Change background color on hover */
+  transform: scale(1.05); /* Slightly enlarge the button on hover */
 }
 
 .response {
@@ -101,4 +121,12 @@
 .response p {
   font-size: 1rem;
   color: #555;
+}
+
+.extracted-ingredients,
+.ingredient-output,
+.send-button {
+  text-align: center; /* Center text inside these elements */
+  margin: 10px 0; /* Add spacing between elements */
+  width: 100%; /* Ensure they span the container width */
 }
