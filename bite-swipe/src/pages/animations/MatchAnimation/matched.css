@@ -129,6 +129,18 @@
   .view-recipe-button:hover {
     background-color: #e0352b;
   }
+  .super-like-button {
+    background-color: #FFD700; /* Gold color */
+    color: #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .super-like-button:hover {
+    background-color: #F4C430; /* Darker gold */
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+  }
   
   .continue-button {
     background-color: white;
