@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import anime from 'animejs';
 import './matched.css';
 
-const MatchAnimation = ({ recipe, onClose, onViewRecipe }) => {
+const MatchAnimation = ({ recipe, onClose, onViewRecipe, onSuperBite }) => {
   const heartsContainerRef = useRef(null);
   const contentRef = useRef(null);
   const titleRef = useRef(null);
@@ -18,10 +18,10 @@ const MatchAnimation = ({ recipe, onClose, onViewRecipe }) => {
   };
   
   const handleSuperBite = () => {
-    
-    onSuperLike(recipe);
+    if (onSuperBite && recipe) {
+      onSuperBite(recipe);
+    }
     onClose();
-    navigate('/likes');
   };
 
 
@@ -103,7 +103,7 @@ const MatchAnimation = ({ recipe, onClose, onViewRecipe }) => {
             View Recipe
           </button>
           <button
-            className="match-button super-like-button"
+            className="match-button super-bite-button"
             // placeholder until full implementation
             onClick={handleSuperBite}
             >
