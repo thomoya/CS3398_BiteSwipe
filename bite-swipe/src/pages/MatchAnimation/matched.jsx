@@ -17,6 +17,14 @@ const MatchAnimation = ({ recipe, onClose, onViewRecipe }) => {
     }
   };
   
+  const handleSuperBite = () => {
+    
+    onSuperLike(recipe);
+    onClose();
+    navigate('/likes');
+  };
+
+
   // Create hearts animation
   useEffect(() => {
     if (!heartsContainerRef.current) return;
@@ -97,7 +105,7 @@ const MatchAnimation = ({ recipe, onClose, onViewRecipe }) => {
           <button
             className="match-button super-like-button"
             // placeholder until full implementation
-            onClick={onClose}
+            onClick={handleSuperBite}
             >
               Super Bite ⭐
             </button>
