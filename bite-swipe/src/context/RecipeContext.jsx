@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
-import * as api from '../api';
-import { recipeService } from '../services/recipeService';
-import { useAuth } from './AuthContext';
+import * as api from '../utils/api.js';
+import { recipeService } from '../services/recipeService.js';
+import { useAuth } from './AuthContext.jsx';
 
 const RecipeContext = createContext();
 

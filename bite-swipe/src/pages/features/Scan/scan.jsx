@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
-import { db } from "../../firebase";
+import { auth, db } from "../../../utils/firebase";
 import { collection, addDoc } from "firebase/firestore";
-import { useAuth } from "../../context/AuthContext";
+import { useAuth } from "../../../context/AuthContext";
 
 export default function Scan() {
   const [imageFile, setImageFile] = useState(null);

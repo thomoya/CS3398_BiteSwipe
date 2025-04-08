@@ -3,7 +3,7 @@ import {
   auth,
   googleProvider,
   db
-} from '../firebase';
+} from '../utils/firebase';
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,

@@ -1,10 +1,10 @@
 import { useState, useEffect } from "react";
 import { LogOut, ArrowDownToLine, Settings, Save, X } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "../../context/AuthContext";
-import { useRecipes } from "../../context/RecipeContext";
-import { userService } from "../../services/userService";
-import { auth } from "../../firebase";
+import { useAuth } from "../../../context/AuthContext";
+import { useRecipes } from "../../../context/RecipeContext";
+import { userService } from "../../../services/userService";
+import { auth } from "../../../utils/firebase";
 import "./account.css";
 
 export default function Account() {

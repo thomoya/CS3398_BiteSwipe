@@ -1,7 +1,7 @@
-import MatchAnimation from '../MatchAnimation/matched';
+import MatchAnimation from '../../animations/MatchAnimation/matched';
 import React, { useState, useEffect, useCallback } from "react";
 import { useSwipeable } from "react-swipeable";
-import { useRecipes } from "../../context/RecipeContext";
+import { useRecipes } from "../../../context/RecipeContext";
 import "./swipe.css";
 
 export default function Swipe() {
