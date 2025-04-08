@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { auth, db } from "../../../utils/firebase";
+import { useAuth } from "../../../context/AuthContext";
+import { useNavigate } from "react-router-dom";
 import { collection, addDoc } from "firebase/firestore";
-import { useAuth } from "../../context/AuthContext";
 import "./scan.css"; // Import the CSS fileis present
 
 export default function Scan() {
