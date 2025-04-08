@@ -236,6 +236,10 @@ Profile: users have more settings to their profile
 UI/UX: make user experience better with the user interface.
 - User Story: As a user, I want a seamless interface that is consistent and has a creative design.
 
+## Project Maintenance and Updates
+### Git Tree Maintenance
+- Fixed git tree alignment between main and dev branches to ensure proper version control and development workflow
+
 ## Acknowledgements
 Give credit here.
 - This project was inspired by... 
