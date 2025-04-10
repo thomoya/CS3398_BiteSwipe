@@ -18,7 +18,9 @@ export default function Swipe() {
     dislikeRecipe,
     removeRecipeFromStack,
     isRecipeLiked,
-    isRecipeDisliked
+    isRecipeDisliked,
+    superBiteRecipe,
+    IsRecipeSuperBited
   } = useRecipes();
 
   const [showDetails, setShowDetails] = useState(false);
@@ -134,6 +136,27 @@ export default function Swipe() {
       }
     }, 500);
   }, [recipes.length, dislikeRecipe, removeRecipeFromStack, handleFilter]);
+
+  // New handler for super likes
+  const handleSuperBite = useCallback(async (recipe) => {
+    if (!recipe || !superBiteRecipe) return;
+    
+    try {
+      // First like the recipe if it's not already liked
+      if (!isRecipeLiked(recipe.idMeal)) {
+        await likeRecipe(recipe);
+      }
+      
+      // Then super like it
+      await superBiteRecipe(recipe);
+      
+      // Show feedback to the user (optional)
+      console.log('Recipe super bited!', recipe.strMeal);
+    } catch (error) {
+      console.error('Error super-biting recipe:', error);
+    }
+  }, [likeRecipe, superBiteRecipe, isRecipeLiked]);
+
 
   const handleCloseMatch = useCallback(() => {
     setShowMatch(false);
@@ -356,6 +379,7 @@ export default function Swipe() {
           recipe={matchedRecipe}
           onClose={handleCloseMatch}
           onViewRecipe={handleViewMatchedRecipe}
+          onSuperBite={handleSuperBite} // Pass the super like handler
         />
       )}
     </div>

@@ -1,10 +1,12 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import anime from 'animejs';
 import './matched.css';
 
-const MatchAnimation = ({ recipe, onClose, onViewRecipe }) => {
+const MatchAnimation = ({ recipe, onClose, onViewRecipe, onSuperBite }) => {
+  const [showSuperBiteEffect, setShowSuperBiteEffect] = useState(false);
   const heartsContainerRef = useRef(null);
+  const starsContainerRef = useRef(null);
   const contentRef = useRef(null);
   const titleRef = useRef(null);
   const imageRef = useRef(null);
@@ -17,6 +19,62 @@ const MatchAnimation = ({ recipe, onClose, onViewRecipe }) => {
     }
   };
   
+    // Handle Super Bite button click
+    const handleSuperBite = () => {
+      if (onSuperBite && recipe) {
+        onSuperBite(recipe);
+        setShowSuperBiteEffect(true);
+        
+        // Create gold star burst animation
+        createStarBurst();
+        
+        // Change title text
+        if (titleRef.current) {
+          titleRef.current.textContent = "Super Bite!";
+          titleRef.current.classList.add('super-bite-title');
+        }
+        
+        // Add golden glow to the image
+        if (imageRef.current) {
+          imageRef.current.classList.add('super-bite-image');
+        }
+      }
+    };
+    
+    // Create star burst animation
+    const createStarBurst = () => {
+      if (!starsContainerRef.current) return;
+      
+      const container = starsContainerRef.current;
+      const containerRect = container.getBoundingClientRect();
+      const centerX = containerRect.width / 2;
+      const centerY = containerRect.height / 2;
+      
+      // Clear container
+      container.innerHTML = '';
+      
+      // Create stars
+      for (let i = 0; i < 20; i++) {
+        const star = document.createElement('div');
+        star.classList.add('star');
+        
+        // Random position and animation
+        const angle = Math.random() * 2 * Math.PI;
+        const distance = 30 + Math.random() * 100;
+        const x = Math.cos(angle) * distance;
+        const y = Math.sin(angle) * distance;
+        
+        star.style.setProperty('--x', `${x}px`);
+        star.style.setProperty('--y', `${y}px`);
+        star.style.left = `${centerX}px`;
+        star.style.top = `${centerY}px`;
+        star.style.animationDelay = `${Math.random() * 0.5}s`;
+        
+        container.appendChild(star);
+      }
+    };
+
+
   // Create hearts animation
   useEffect(() => {
     if (!heartsContainerRef.current) return;
@@ -26,6 +84,12 @@ const MatchAnimation = ({ recipe, onClose, onViewRecipe }) => {
     const centerX = containerRect.width / 2;
     const centerY = containerRect.height / 2;
     
+    // Store refs in local variables to use in cleanup
+    const contentRefValue = contentRef.current;
+    const titleRefValue = titleRef.current;
+    const imageRefValue = imageRef.current;
+    const buttonsRefValue = buttonsRef.current;
+
     // Clear existing hearts, hurray!
     container.innerHTML = '';
     
@@ -57,13 +121,13 @@ const MatchAnimation = ({ recipe, onClose, onViewRecipe }) => {
     return () => {
       hearts.forEach(heart => heart.remove());
       anime.remove([
-        contentRef.current,
-        titleRef.current,
-        imageRef.current,
-        buttonsRef.current
+        contentRefValue,
+        titleRefValue,
+        imageRefValue,
+        buttonsRefValue
       ]);
-      if (heartsContainerRef.current) {
-        heartsContainerRef.current.innerHTML = '';
+      if (container) {
+        container.innerHTML = '';
       }
     };
   }, []);
@@ -83,6 +147,7 @@ const MatchAnimation = ({ recipe, onClose, onViewRecipe }) => {
             ref={imageRef}
           />
           <div className="match-hearts" ref={heartsContainerRef}></div>
+          <div className="match-stars" ref={starsContainerRef}></div>
         </div>
         <div className="match-buttons" ref={buttonsRef}>
           <button 
@@ -94,6 +159,14 @@ const MatchAnimation = ({ recipe, onClose, onViewRecipe }) => {
           >
             View Recipe
           </button>
+          <button
+            className="match-button super-bite-button"
+            // placeholder until full implementation
+            onClick={handleSuperBite}
+            disabled={showSuperBiteEffect}
+            >
+              Super Bite ⭐
+            </button>
           <button 
             className="match-button continue-button"
             onClick={onClose}
