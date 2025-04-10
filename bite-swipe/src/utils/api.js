@@ -100,3 +100,82 @@ export const filterByArea = async (area) => {
 export const filterByMainIngredient = async (ingredient) => {
   return fetchWithRetry(`${BASE_URL}/filter.php?i=${encodeURIComponent(ingredient)}`);
 };
+
+// Enhanced filtering function that can handle both area and category
+export const getFilteredRecipes = async (area, category) => {
+  try {
+    // Case 1: Both area and category selected
+    if (area && category) {
+      // First get all recipes by area since area (cuisine) typically has fewer results
+      const areaRecipes = await filterByArea(area);
+      if (!areaRecipes || areaRecipes.length === 0) {
+        return [];
+      }
+      
+      // For each recipe in the area, we need to get full details to check category
+      const detailedRecipes = await Promise.all(
+        areaRecipes.map(async (recipe) => {
+          try {
+            const fullRecipe = await getRecipeById(recipe.idMeal);
+            return fullRecipe && fullRecipe.length > 0 ? fullRecipe[0] : null;
+          } catch (error) {
+            console.error(`Error fetching details for recipe ${recipe.idMeal}:`, error);
+            return null;
+          }
+        })
+      );
+      
+      // Filter by category and remove any null values
+      return detailedRecipes
+        .filter(recipe => recipe && recipe.strCategory === category);
+    }
+    
+    // Case 2: Only area selected
+    else if (area) {
+      const areaRecipes = await filterByArea(area);
+      
+      // Get full details for each recipe to ensure we have complete data
+      const detailedRecipes = await Promise.all(
+        areaRecipes.map(async (recipe) => {
+          try {
+            const fullRecipe = await getRecipeById(recipe.idMeal);
+            return fullRecipe && fullRecipe.length > 0 ? fullRecipe[0] : null;
+          } catch (error) {
+            console.error(`Error fetching details for recipe ${recipe.idMeal}:`, error);
+            return null;
+          }
+        })
+      );
+      
+      return detailedRecipes.filter(recipe => recipe !== null);
+    }
+    
+    // Case 3: Only category selected
+    else if (category) {
+      const categoryRecipes = await filterByCategory(category);
+      
+      // Get full details for each recipe
+      const detailedRecipes = await Promise.all(
+        categoryRecipes.map(async (recipe) => {
+          try {
+            const fullRecipe = await getRecipeById(recipe.idMeal);
+            return fullRecipe && fullRecipe.length > 0 ? fullRecipe[0] : null;
+          } catch (error) {
+            console.error(`Error fetching details for recipe ${recipe.idMeal}:`, error);
+            return null;
+          }
+        })
+      );
+      
+      return detailedRecipes.filter(recipe => recipe !== null);
+    }
+    
+    // Case 4: No filters selected
+    else {
+      return getRandomRecipes(5);
+    }
+  } catch (error) {
+    console.error('Error in getFilteredRecipes:', error);
+    throw error;
+  }
+};
