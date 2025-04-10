@@ -29,22 +29,37 @@ export default function Swipe() {
   const [showMatch, setShowMatch] = useState(false);
   const [matchedRecipe, setMatchedRecipe] = useState(null);
   const [dislikedRecipes, setDislikedRecipes] = useState([]);
+  const [localDislikedRecipes, setLocalDislikedRecipes] = useState([]); // For back button functionality
 
   // Memoize the filter function to prevent unnecessary re-renders
-  const handleFilter = useCallback(() => {
-    if (selectedArea || selectedCategory) {
-      const filterType = selectedArea ? 'area' : 'category';
-      const filterValue = selectedArea || selectedCategory;
-      filterRecipes(filterType, filterValue);
+  const handleFilter = useCallback(async () => {
+    if (selectedArea && selectedCategory) {
+      // First filter by area, then filter locally by category
+      const areaRecipes = await filterRecipes('area', selectedArea);
+      if (areaRecipes && areaRecipes.length > 0) {
+        const filteredByCategory = areaRecipes.filter(recipe => 
+          recipe.strCategory === selectedCategory
+        );
+        if (filteredByCategory.length > 0) {
+          setRecipes(filteredByCategory);
+        } else {
+          // If no matches, fetch new random recipes
+          fetchRandomRecipes(5);
+        }
+      }
+    } else if (selectedArea) {
+      filterRecipes('area', selectedArea);
+    } else if (selectedCategory) {
+      filterRecipes('category', selectedCategory);
     } else {
       fetchRandomRecipes(5);
     }
-  }, [selectedArea, selectedCategory, filterRecipes, fetchRandomRecipes]);
+  }, [selectedArea, selectedCategory, filterRecipes, fetchRandomRecipes, setRecipes]);
 
   // Only fetch recipes when filters change
   useEffect(() => {
     handleFilter();
-  }, [selectedArea, selectedCategory]);
+  }, [selectedArea, selectedCategory, handleFilter]);
 
   const handlers = useSwipeable({
     onSwipeStart: () => {},
@@ -128,7 +143,9 @@ export default function Swipe() {
     setTimeout(async () => {
       await dislikeRecipe(recipe);
       removeRecipeFromStack(recipe.idMeal);
-      setDislikedRecipes(prev => [...prev, recipe]);
+      
+      // Store in local disliked state for back button functionality
+      setLocalDislikedRecipes(prev => [recipe, ...prev]);
 
       // Only fetch more recipes if we're running low
       if (recipes.length <= 2) {
@@ -169,12 +186,12 @@ export default function Swipe() {
   };
 
   const handleGoBack = useCallback(() => {
-    if (dislikedRecipes.length === 0) return;
+    if (localDislikedRecipes.length === 0) return;
     
-    const lastDisliked = dislikedRecipes[dislikedRecipes.length - 1];
-    setDislikedRecipes(prev => prev.slice(0, -1));
-    setRecipes(prev => [lastDisliked, ...prev]);
-  }, [dislikedRecipes, setRecipes]);
+    const lastDisliked = localDislikedRecipes[0];
+    setLocalDislikedRecipes(prev => prev.slice(1));
+    setRecipes(prev => [...prev, lastDisliked]);
+  }, [localDislikedRecipes, setRecipes]);
 
   const getIngredients = (recipe) => {
     const ingredients = [];
@@ -190,12 +207,10 @@ export default function Swipe() {
 
   const handleAreaChange = (e) => {
     setSelectedArea(e.target.value);
-    setSelectedCategory(""); // Reset category when area changes
   };
 
   const handleCategoryChange = (e) => {
     setSelectedCategory(e.target.value);
-    setSelectedArea(""); // Reset area when category changes
   };
 
   const getValidTags = (tagString) => {
@@ -246,71 +261,86 @@ export default function Swipe() {
       </div>
 
       <div className="card-container">
-        {recipes.map((recipe, index) => (
-          <div
-            key={recipe.idMeal}
-            className={`recipe-card ${
-              index === recipes.length - 1 ? "top-card" : ""
-            }`}
-          >
-            {index === recipes.length - 1 && (
-              <div {...handlers} className="swipeable-wrapper">
-                <div className="card-inner">
-                  <div className="card-front">
-                    <img
-                      src={recipe.strMealThumb}
-                      alt={recipe.strMeal}
-                      className="recipe-image"
-                      onClick={() => setShowDetails(!showDetails)}
-                    />
-                    <div className="overlay">
-                      <div className="recipe-content">
-                        <h2 className="recipe-title">{recipe.strMeal}</h2>
-                        <p className="recipe-category">
-                          {recipe.strCategory} • {recipe.strArea}
-                        </p>
-                        {getValidTags(recipe.strTags).length > 0 && (
-                          <div className="recipe-tags">
-                            {getValidTags(recipe.strTags).map((tag, index) => (
-                              <span key={index} className="tag">
-                                {tag}
-                              </span>
+        {recipes.length > 0 ? (
+          recipes.map((recipe, index) => (
+            index === recipes.length - 1 && (
+              <div
+                key={recipe.idMeal}
+                className="recipe-card top-card"
+              >
+                <div {...handlers} className="swipeable-wrapper">
+                  <div className="card-inner">
+                    <div className="card-front">
+                      <img
+                        src={recipe.strMealThumb}
+                        alt={recipe.strMeal}
+                        className="recipe-image"
+                        onClick={() => setShowDetails(!showDetails)}
+                      />
+                      <div className="overlay">
+                        <div className="recipe-content">
+                          <h2 className="recipe-title">{recipe.strMeal}</h2>
+                          <p className="recipe-category">
+                            {recipe.strCategory} • {recipe.strArea}
+                          </p>
+                          {getValidTags(recipe.strTags).length > 0 && (
+                            <div className="recipe-tags">
+                              {getValidTags(recipe.strTags).map((tag, index) => (
+                                <span key={index} className="tag">
+                                  {tag}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                    {showDetails && (
+                      <div className="card-back">
+                        <div className="recipe-details">
+                          <h2>{recipe.strMeal}</h2>
+                          <h3>Ingredients:</h3>
+                          <ul className="ingredients-list">
+                            {getIngredients(recipe).map((ingredient, index) => (
+                              <li key={index}>{ingredient}</li>
                             ))}
-                          </div>
-                        )}
+                          </ul>
+                          <h3>Instructions:</h3>
+                          <p className="instructions">{recipe.strInstructions}</p>
+                          {recipe.strYoutube && (
+                            <a
+                              href={recipe.strYoutube}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="youtube-link"
+                            >
+                              Watch on YouTube
+                            </a>
+                          )}
+                        </div>
                       </div>
-                    </div>
+                    )}
                   </div>
-                  {showDetails && (
-                    <div className="card-back">
-                      <div className="recipe-details">
-                        <h2>{recipe.strMeal}</h2>
-                        <h3>Ingredients:</h3>
-                        <ul>
-                          {getIngredients(recipe).map((ingredient, index) => (
-                            <li key={index}>{ingredient}</li>
-                          ))}
-                        </ul>
-                        <h3>Instructions:</h3>
-                        <p>{recipe.strInstructions}</p>
-                        {recipe.strYoutube && (
-                          <a
-                            href={recipe.strYoutube}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="youtube-link"
-                          >
-                            Watch on YouTube
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  )}
                 </div>
               </div>
-            )}
+            )
+          ))
+        ) : (
+          <div className="empty-state">
+            <p>No recipes found. Try adjusting your filters or swipe to see more.</p>
           </div>
-        ))}
+        )}
+        
+        {/* Show a preview of the next card if available */}
+        {recipes.length > 1 && (
+          <div className="preview-card" style={{ zIndex: 1 }}>
+            <img 
+              src={recipes[recipes.length - 2].strMealThumb} 
+              alt={recipes[recipes.length - 2].strMeal}
+              className="preview-image"
+            />
+          </div>
+        )}
       </div>
 
       {/* Action buttons */}
@@ -356,7 +386,7 @@ export default function Swipe() {
               onClick={handleGoBack}
               className="go-back-button"
               aria-label="Go back to previous recipe"
-              disabled={dislikedRecipes.length === 0}
+              disabled={localDislikedRecipes.length === 0}
             >
               <svg
                 viewBox="0 0 24 24"
