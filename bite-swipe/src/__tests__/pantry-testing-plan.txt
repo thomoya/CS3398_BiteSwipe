@@ -1,0 +1,65 @@
+Unit Testing Plan – Pantry Feature
+
+Team Member: Aidan Vickers
+
+Component to Be Tested: Pantry.jsx
+
+Testing Framework: Jest and React Testing Library
+
+
+Purpose
+The goal of this testing plan is to define the scope and strategy for writing unit tests for the Pantry component of our project. The Pantry page is responsible for managing a list of user-defined pantry items. It performs multiple asynchronous operations using Firebase Firestore, and includes React state management and dynamic UI rendering.
+
+Scope of Testing
+I will create three unit tests that cover the primary CRUD operations performed within the Pantry.jsx file. Each test will target a specific method that involves modifying component state and triggering DOM updates. These tests will mock Firestore calls and verify both the behavior of the functions and the resulting UI changes.
+
+Features and Code Under Test
+Adding a Pantry Item
+The test will verify the behavior of the handleSubmit method, which is triggered when the user submits the add-item form. The function uses the addDoc Firestore method to create a new item in the database. The test will ensure that:
+
+addDoc is called with the correct arguments
+
+The UI reflects the new item
+
+The method properly clears the input field and displays success feedback
+
+Removing a Pantry Item
+This test will target the handleDelete method, which is called when a user clicks the delete button for an existing item. It uses the Firestore deleteDoc method. The test will ensure that:
+
+deleteDoc is called with the correct item reference
+
+The deleted item is removed from the UI
+
+The component state updates correctly
+
+Editing a Pantry Item
+The test will focus on the handleUpdate method, used to rename an existing item. This function uses updateDoc to update the item in Firestore. The test will confirm that:
+
+The updateDoc call includes the correct data (e.g., updated name)
+
+The UI displays the new item name
+
+The original item name is no longer present in the DOM
+
+Code Structures and Methods Being Tested
+handleSubmit(e)
+
+handleDelete(id)
+
+handleUpdate(id)
+
+These methods interact with Firebase Firestore and involve state updates to items, editingItem, and UI rendering via .map() on the items array. The tests will verify that the mocked Firestore methods (addDoc, deleteDoc, updateDoc) are called with correct arguments and that component re-rendering occurs based on expected React state transitions.
+
+Expected Artifacts
+Test files will be located in src/__tests__/:
+
+pantry.add.test.jsx
+
+pantry.remove.test.jsx
+
+pantry.edit.test.jsx
+
+Each file will include at least one test case that verifies both the external API call and the internal state or DOM behavior of the component.
+
+Mocks will be used for Firebase Firestore methods to isolate the unit logic.
+
