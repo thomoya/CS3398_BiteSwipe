@@ -33,7 +33,7 @@ export const RecipeProvider = ({ children }) => {
     const loadUserPreferences = async () => {
       if (currentUser) {
         try {
-          const [likes, dislikes] = await Promise.all([
+          const [likes, dislikes, superBites] = await Promise.all([
             recipeService.getLikedRecipes(currentUser.uid),
             recipeService.getDislikedRecipes(currentUser.uid),
             recipeService.getSuperBiteRecipes(currentUser.uid) // Add super bites
