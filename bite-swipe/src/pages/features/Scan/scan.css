@@ -46,46 +46,49 @@
 }
 
 .upload-text {
-  font-size: 1.2rem;
-  color: #333;
-  margin-bottom: 10px;
-  font-weight: bold;
-  text-align: center; /* Center the text */
-  width: 100%; /* Ensure it spans the container */
+  font-size: 0.9rem; /* Smaller text for instructions */
+  color: #555; /* Subtle text color */
+  margin-top: 10px; /* Add spacing above the text */
 }
 
 .file-label {
-  font-size: 1.2rem; /* Slightly larger font for better visibility */
-  color: #333;
-  margin-bottom: 10px;
-  font-weight: bold;
-  text-align: center; /* Center the label text */
-  width: 100%; /* Ensure it spans the container */
-  margin-top: 0; /* Remove any unnecessary top margin */
+  font-size: 1rem; /* Adjust font size */
+  color: white; /* White text for contrast */
+  font-weight: bold; /* Bold text for emphasis */
+  cursor: pointer; /* Pointer cursor for interactivity */
+  background-color: #004BB5; /* Button-like background */
+  padding: 10px 20px; /* Add padding for a button look */
+  border-radius: 5px; /* Rounded corners for the button */
+  transition: background-color 0.3s ease, transform 0.2s ease; /* Smooth transitions */
+  display: inline-block; /* Ensure it behaves like a button */
+  text-align: center; /* Center text inside the label */
+  margin: auto; /* Center the label horizontally and vertically */
+}
+
+.file-label:hover {
+  background-color: #003A8C; /* Darker shade on hover */
+  transform: scale(1.05); /* Slightly enlarge on hover */
 }
 
 .file-input-container {
   display: flex; /* Use flexbox for alignment */
   align-items: center; /* Center vertically */
   justify-content: center; /* Center horizontally */
-  height: 150px; /* Set a fixed height for the container */
+  flex-direction: column; /* Stack elements vertically */
+  height: 200px; /* Increase height for better spacing */
   width: 100%; /* Ensure it spans the container width */
-  background-color: #f9f9f9; /* Optional: Add a background for better visibility */
-  border: 2px solid #7B4B36; /* Optional: Add a border for styling */
-  border-radius: 10px; /* Optional: Add rounded corners */
+  max-width: 400px; /* Limit the width for a cleaner look */
+  background-color: #f9f9f9; /* Light background for contrast */
+  border: 2px dashed #7B4B36; /* Dashed border for a drag-and-drop look */
+  border-radius: 15px; /* Rounded corners for a modern design */
+  text-align: center; /* Center text inside the container */
+  padding: 20px; /* Add padding for spacing */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+  position: relative; /* Ensure proper positioning of elements */
 }
 
 .file-input {
-  margin: 0; /* Remove any default margin */
-  padding: 12px; /* Increase padding for better appearance */
-  border: 2px solid #7B4B36; /* Add a more prominent border */
-  background-color: #f9f9f9; /* Light background for contrast */
-  font-size: 1rem; /* Adjust font size for readability */
-  transition: border-color 0.3s ease; /* Smooth transition for hover effect */
-}
-
-.file-input:hover {
-  border-color: #0062CC; /* Change border color on hover */
+  display: none; /* Hide the default file input */
 }
 
 .upload-button,
@@ -129,6 +132,14 @@
   text-align: center; /* Center text inside these elements */
   margin: 10px 0; /* Add spacing between elements */
   width: 100%; /* Ensure they span the container width */
+}
+
+.file-name {
+  font-size: 0.9rem; /* Slightly smaller font size */
+  color: #333; /* Neutral text color */
+  margin-top: 10px; /* Add spacing above the file name */
+  text-align: center; /* Center the text */
+  font-weight: bold; /* Make the text bold */
 }
 
 /* Test commit */
