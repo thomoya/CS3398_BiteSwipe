@@ -40,7 +40,7 @@ export default function Pantry() {
   const fetchNutritionData = async (foodName) => {
     try {
       const response = await fetch(`https://api.api-ninjas.com/v1/nutrition?query=${foodName}`, {
-        headers: { 'X-Api-Key': 'NUTRITION_API_KEY' }
+        headers: { 'X-Api-Key': process.env.REACT_APP_NUTRITION_API_KEY }
       });
       const data = await response.json();
       setNutrition(data);
@@ -131,10 +131,10 @@ export default function Pantry() {
     <div className="pantry-page">
       <div className="pantry-content">
         <h1 className="pantry-title">My Pantry</h1>
-        
+  
         {error && <div className="error-message">{error}</div>}
         {success && <div className="success-message">{success}</div>}
-        
+  
         <div className="add-item-section">
           <form className="add-form" onSubmit={handleSubmit}>
             <input
@@ -149,20 +149,22 @@ export default function Pantry() {
             </button>
           </form>
         </div>
-
+  
         <div className="pantry-list">
           {items.map((item) => (
             <div key={item.id} className="pantry-item">
               <div
                 className="item-header"
-                onClick={() => toggleExpand(item.id)}
+                onClick={() => toggleExpand(item.id, item.name)}
               >
                 <span className="item-name">
                   {editingItem?.id === item.id ? (
                     <input
                       type="text"
                       value={editingItem.name}
-                      onChange={(e) => setEditingItem({...editingItem, name: e.target.value})}
+                      onChange={(e) =>
+                        setEditingItem({ ...editingItem, name: e.target.value })
+                      }
                       className="edit-input"
                       onClick={(e) => e.stopPropagation()}
                     />
@@ -171,7 +173,7 @@ export default function Pantry() {
                   )}
                 </span>
               </div>
-              
+  
               <div className={`item-details ${expandedItemId === item.id ? 'expanded' : ''}`}>
                 <div className="item-actions">
                   {editingItem?.id === item.id ? (
@@ -215,6 +217,15 @@ export default function Pantry() {
                       >
                         Delete
                       </button>
+                      <button
+                        className="nutrition-btn"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          fetchNutritionData(item.name);
+                        }}
+                      >
+                        Nutrition Facts
+                      </button>
                     </>
                   )}
                 </div>
@@ -222,6 +233,32 @@ export default function Pantry() {
             </div>
           ))}
         </div>
+  
+        {modalOpen && nutrition && nutrition.length > 0 && (
+          <div
+            className="modal-overlay"
+            onClick={() => setModalOpen(false)}
+          >
+            <div
+              className="modal-content"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <h2>Nutrition Facts</h2>
+              <ul>
+              {Object.entries(nutrition[0])
+              .filter(([key]) => !['calories', 'serving_size_g', 'protein_g'].includes(key))
+              .map(([key, value]) => (
+           <li key={key}>
+           <strong>{key}:</strong> {value}
+        </li>
+        ))}
+              </ul>
+              <button onClick={() => setModalOpen(false)}>
+                Close
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
