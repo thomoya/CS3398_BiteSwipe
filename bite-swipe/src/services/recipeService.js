@@ -104,5 +104,62 @@ export const recipeService = {
       console.error('Error checking if recipe is liked:', error);
       throw error;
     }
+  },
+
+  async addSuperBiteRecipe(userId, recipe) {
+    try {
+      const superBiteRef = doc(db, 'userPreferences', userId, 'superBites',  recipe.idMeal);
+        await setDoc (superBiteRef, {
+          recipeId: recipe.idMeal,
+          recipeName: recipe.strMeal,
+          recipeImage: recipe.strMealThumb,
+          category: recipe.strCategory,
+          area: recipe.strArea,
+          timestamp: serverTimestamp(),
+          recipeData: recipe, //stores the full recipe data
+          isSuperBite: true // flag to easily identify super bit recipes
+        });
+      } catch (error) {
+        console.error('Error adding super bite recipe', error);
+        throw error;
+      }
+    },
+
+    async removeSuperBiteRecipe(userId, recipeId) {
+      try {
+        const superBiteRef = doc(db, 'userPreferences', userId, 'superBites', recipeId);
+        await deleteDoc(superBiteRef);
+      } catch (error) {
+        console.error('Error removing super bite recipe:', error);
+        throw error;
+      }
+    },
+    
+    async getSuperBiteRecipes(userId) {
+      try {
+        const superBitesRef = collection(db, 'userPreferences', userId, 'superBites');
+        const snapshot = await getDocs(superBitesRef);
+        return snapshot.docs.map(doc => ({
+          id: doc.id,
+          ...doc.data()
+        }));
+      } catch (error) {
+        console.error('Error getting super bite recipes:', error);
+        throw error;
+      }
+    },
+    
+    async isRecipeSuperBite(userId, recipeId) {
+      try {
+        const superBiteRef = doc(db, 'userPreferences', userId, 'superBites', recipeId);
+        const snapshot = await getDocs(query(
+          collection(db, 'userPreferences', userId, 'superBites'),
+          where('recipeId', '==', recipeId)
+        ));
+        return !snapshot.empty;
+      } catch (error) {
+        console.error('Error checking if recipe is super bite:', error);
+        throw error;
+      }
   }
 }; 
