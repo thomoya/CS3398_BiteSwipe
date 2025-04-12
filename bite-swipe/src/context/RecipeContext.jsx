@@ -18,6 +18,7 @@ export const RecipeProvider = ({ children }) => {
   const [recipes, setRecipes] = useState([]);
   const [likedRecipes, setLikedRecipes] = useState([]);
   const [dislikedRecipes, setDislikedRecipes] = useState([]);
+  const [superBiteRecipes, setSuperBiteRecipes] = useState([]); // New state for Super Bite recipes
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [categories, setCategories] = useState([]);
@@ -34,10 +35,12 @@ export const RecipeProvider = ({ children }) => {
         try {
           const [likes, dislikes] = await Promise.all([
             recipeService.getLikedRecipes(currentUser.uid),
-            recipeService.getDislikedRecipes(currentUser.uid)
+            recipeService.getDislikedRecipes(currentUser.uid),
+            recipeService.getSuperBiteRecipes(currentUser.uid) // Add super bites
           ]);
           setLikedRecipes(likes.map(like => like.recipeData));
           setDislikedRecipes(dislikes.map(dislike => dislike.recipeData));
+          setSuperBiteRecipes(superBites.map(superBite => superBite.recipeData)); // Set super bites
         } catch (err) {
           console.error('Error loading user preferences:', err);
         }
@@ -45,6 +48,7 @@ export const RecipeProvider = ({ children }) => {
         // Reset preferences when user logs out
         setLikedRecipes([]);
         setDislikedRecipes([]);
+        setSuperBiteRecipes([]);
       }
     };
     
@@ -221,6 +225,48 @@ export const RecipeProvider = ({ children }) => {
     }
   };
 
+  //added Super Bite features
+  const superBiteRecipe = async (recipe) => {
+    if (!currentUser) {
+      setError('You must be logged in to super bite a recipe!');
+      return;
+    }
+
+    try {
+
+      if (!isRecipeLiked(recipe.idMeal)) {
+        await likeRecipe(recipe);
+      }
+
+      await recipeService.addSuperBiteRecipe(currentUser.uid, recipe);
+
+      setSuperBiteRecipes(prev => {
+        if (!prev.find(r => r.idMeal === recipe.idMeal)) {
+          return [...prev, recipe];
+        }
+        return prev;
+      });
+    } catch (err) {
+      console.error('Error adding super bite recipe:', err);
+      setError('Failed to super bite recipe. Please try again.');
+    }
+  };
+
+  const removeSuperBiteRecipe = async (recipeId) => {
+    if (!currentUser) {
+      setError('You must be logged in to remove super bite recipes');
+      return;
+    }
+
+    try{
+      await recipeService.removeSuperBiteRecipe(currentUser.uid, recipeId);
+      setSuperBiteRecipes(prev => prev.filter(recipe => recipe.idMeal !== recipeId));
+    } catch (err) {
+      console.error('Error removing super bite recipe:', err);
+      setError('Failed to remove super bite recipe. Please try again.');
+    }
+  };
+
   const removeDislike = async (recipeId) => {
     if (!currentUser) return;
     
@@ -241,6 +287,11 @@ export const RecipeProvider = ({ children }) => {
     return dislikedRecipes.some(recipe => recipe.idMeal === recipeId);
   };
 
+  //adding Super Bite portion
+  const isRecipeSuperBite = (recipeId) => {
+    return superBiteRecipes.some(recipe => recipe.idMeal === recipeId);
+  }
+
   const removeRecipeFromStack = (recipeId) => {
     setRecipes(prev => prev.filter(recipe => recipe.idMeal !== recipeId));
   };
@@ -250,6 +301,7 @@ export const RecipeProvider = ({ children }) => {
     setRecipes,
     likedRecipes,
     dislikedRecipes,
+    superBiteRecipes, //added SuperBite recipe to context
     loading,
     error,
     categories,
@@ -264,7 +316,10 @@ export const RecipeProvider = ({ children }) => {
     removeDislike,
     isRecipeLiked,
     isRecipeDisliked,
-    removeRecipeFromStack
+    removeRecipeFromStack,
+    superBiteRecipe,
+    removeSuperBiteRecipe,
+    isRecipeSuperBite
   };
 
   return (
