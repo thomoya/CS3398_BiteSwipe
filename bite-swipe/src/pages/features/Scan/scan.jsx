@@ -7,11 +7,13 @@ import "./scan.css"; // Import the CSS fileis present
 
 export default function Scan() {
   const [imageFile, setImageFile] = useState(null);
+  const [fileName, setFileName] = useState(""); // State to store the file name
 
   const handleFileChange = (e) => {
     const file = e.target.files[0];
     if (file) {
       setImageFile(file);
+      setFileName(file.name); // Set the file name
     }
   };
 
@@ -125,7 +127,26 @@ export default function Scan() {
         <h1 className="scan-page-title">Receipt Scan</h1>
       </div>
       <div className="content">
-        <input type="file" accept="image/*" onChange={handleFileChange} className="file-input" />
+        <div
+          className="file-input-container"
+          onClick={(e) => {
+            if (e.target.tagName !== "INPUT") {
+              document.getElementById("file-upload").click();
+            }
+          }}
+        >
+          <input
+            type="file"
+            id="file-upload"
+            className="file-input"
+            onChange={handleFileChange}
+          />
+          <label htmlFor="file-upload" className="file-label">
+            Upload File
+          </label>
+          <p className="upload-text">Drag and drop a file or click to upload</p>
+        </div>
+        {fileName && <p className="file-name">Uploaded: {fileName}</p>} {/* Display file name */}
         <button onClick={handleClick} className="upload-button">
           Process Receipt
         </button>
