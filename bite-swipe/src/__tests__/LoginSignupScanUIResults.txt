@@ -1,0 +1,38 @@
+🧪 Jest Test Summary - April 13, 2025
+=====================================
+
+✅ Passed Test Suites: 3
+Total Tests: 5
+✅ Passed Tests: 5
+⏱️ Execution Time: 2.046 seconds
+
+-------------------------------------
+✅ Passed Test Suites
+-------------------------------------
+
+1. src/pages/auth/SignUp/signup.test.jsx
+   - ✅ Passed test: Renders and triggers signup handler
+   - ⚠️ Warning: Improper DOM nesting - <body> used inside <div>
+
+2. src/pages/auth/Login/login.test.jsx
+   - ✅ Passed test: Renders and triggers login handler
+   - ⚠️ Warning: Improper DOM nesting - <body> used inside <div>
+
+3. src/pages/features/Scan/scan.test.jsx
+   - ✅ Passed tests: Image upload and scan functionality
+   - ⚠️ Firebase Analytics Warning:
+     IndexedDB not available. Use `analytics.isSupported()` before initializing analytics.
+   - ℹ️ Console Log: "No image selected."
+
+-------------------------------------
+⚠️ Console Warnings
+-------------------------------------
+
+- DOM Nesting Warning:
+  "<body>" should not be a child of "<div>". Fix structure in SignUp and Login components.
+
+- Firebase Analytics Warning:
+  IndexedDB is not supported in this test environment. Consider using `analytics.isSupported()` to avoid issues.
+
+- Console Log from Scan:
+  "No image selected."

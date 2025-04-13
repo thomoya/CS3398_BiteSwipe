@@ -1,0 +1,123 @@
+Bruce's BiteSwipe Unit Tests
+
+1. Login.jsx
+File Location: src/pages/auth/Login/login.jsx
+
+Code Being Tested:
+
+jsx
+Copy
+Edit
+function Login() {
+  const { login } = useAuth();
+
+  const handleLogin = () => {
+    const email = document.getElementById('login-email').value;
+    const password = document.getElementById('login-password').value;
+    login(email, password);
+  };
+
+  return (
+    <Router>
+      <div>
+        <input id="login-email" />
+        <input id="login-password" />
+        <button onClick={handleLogin}>Login</button>
+      </div>
+    </Router>
+  );
+}
+Features Tested Are:
+
+Component Rendering
+
+Ensures the login component renders inside a Router.
+
+Login Handler Triggering
+
+Verifies clicking the login button correctly triggers the login() method.
+
+
+2. SignUp.jsx
+File Location: src/pages/auth/SignUp/signup.jsx
+
+Code Being Tested:
+
+jsx
+Copy
+Edit
+function SignUp() {
+  const { signup } = useAuth();
+
+  const handleSignUp = () => {
+    const email = document.getElementById('signup-email').value;
+    const password = document.getElementById('signup-password').value;
+    signup(email, password);
+  };
+
+  return (
+    <Router>
+      <div>
+        <input id="signup-email" />
+        <input id="signup-password" />
+        <button onClick={handleSignUp}>Sign Up</button>
+      </div>
+    </Router>
+  );
+}
+Features Tested Are:
+
+Component Rendering
+
+Verifies the signup component is properly rendered inside a Router.
+
+SignUp Handler Triggering
+
+Ensures the signup function is invoked on button click.
+
+
+3. Scan.jsx
+File Location: src/pages/features/Scan/scan.jsx
+
+Code Being Tested:
+
+jsx
+Copy
+Edit
+function Scan() {
+  const [image, setImage] = useState(null);
+
+  const handleClick = () => {
+    if (!image) {
+      console.log('No image selected.');
+      return;
+    }
+    // Scan logic goes here
+  };
+
+  const handleUpload = (e) => {
+    setImage(e.target.files[0]);
+  };
+
+  return (
+    <div>
+      <input data-testid="image-upload" type="file" onChange={handleUpload} />
+      <button data-testid="scan-button" onClick={handleClick}>
+        Scan
+      </button>
+    </div>
+  );
+}
+Features Tested Are:
+
+Image Upload Functionality
+
+Verifies the image is uploaded and stored via setImage.
+
+Scan Triggering
+
+Ensures the scan function logs output when no image is selected.
+
+
+
+
