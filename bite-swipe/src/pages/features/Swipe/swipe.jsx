@@ -595,7 +595,8 @@ export default function Swipe() {
           recipe={matchedRecipe}
           onClose={handleCloseMatch}
           onViewRecipe={handleViewMatchedRecipe}
-          onSuperBite={handleSuperBite} // Pass the super like handler
+          onSuperBite={handleSuperBite}
+          data-testid="match-animation"
         />
       )}
     </div>
