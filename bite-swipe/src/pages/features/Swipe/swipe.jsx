@@ -216,12 +216,13 @@ export default function Swipe() {
   }
 
   return (
-    <div className="swipe-container">
+    <div className="swipe-container" data-testid="swipe-container">
       <div className="filter-container">
         <select 
           value={selectedArea} 
           onChange={handleAreaChange}
           className="filter-select"
+          data-testid="area-select"
         >
           <option value="">All Cuisines</option>
           {areas?.map((area) => (
@@ -235,6 +236,7 @@ export default function Swipe() {
           value={selectedCategory} 
           onChange={handleCategoryChange}
           className="filter-select"
+          data-testid="category-select"
         >
           <option value="">All Categories</option>
           {categories?.map((category) => (
@@ -252,6 +254,7 @@ export default function Swipe() {
             className={`recipe-card ${
               index === recipes.length - 1 ? "top-card" : ""
             }`}
+            data-testid="recipe-card"
           >
             {index === recipes.length - 1 && (
               <div {...handlers} className="swipeable-wrapper">
@@ -261,11 +264,12 @@ export default function Swipe() {
                       src={recipe.strMealThumb}
                       alt={recipe.strMeal}
                       className="recipe-image"
+                      data-testid="recipe-image"
                       onClick={() => setShowDetails(!showDetails)}
                     />
                     <div className="overlay">
                       <div className="recipe-content">
-                        <h2 className="recipe-title">{recipe.strMeal}</h2>
+                        <h2 className="recipe-title" data-testid="recipe-title">{recipe.strMeal}</h2>
                         <p className="recipe-category">
                           {recipe.strCategory} • {recipe.strArea}
                         </p>
@@ -283,12 +287,14 @@ export default function Swipe() {
                   </div>
                   {showDetails && (
                     <div className="card-back">
-                      <div className="recipe-details">
+                      <div className="recipe-details" data-testid="recipe-details">
                         <h2>{recipe.strMeal}</h2>
                         <h3>Ingredients:</h3>
                         <ul>
                           {getIngredients(recipe).map((ingredient, index) => (
-                            <li key={index}>{ingredient}</li>
+                            <li key={index} data-testid="recipe-ingredient">
+                              {ingredient}
+                            </li>
                           ))}
                         </ul>
                         <h3>Instructions:</h3>
@@ -379,7 +385,8 @@ export default function Swipe() {
           recipe={matchedRecipe}
           onClose={handleCloseMatch}
           onViewRecipe={handleViewMatchedRecipe}
-          onSuperBite={handleSuperBite} // Pass the super like handler
+          onSuperBite={handleSuperBite}
+          data-testid="match-animation"
         />
       )}
     </div>
