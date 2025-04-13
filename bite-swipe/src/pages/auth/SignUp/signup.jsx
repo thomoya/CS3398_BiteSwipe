@@ -52,36 +52,42 @@ export default function SignUp() {
                 {error && <div className="error-message">{error}</div>}
                 <form onSubmit={handleSubmit}>
                     <div className="form-group">
-                        <input
-                            type="email"
-                            id="email"
-                            name="email"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                            required
-                        />
+                    <input
+  type="email"
+  id="email"
+  name="email"
+  value={email}
+  onChange={(e) => setEmail(e.target.value)}
+  placeholder="Email"
+  required
+/>
+
                         <label htmlFor="email">Email:</label>
                     </div>
                     <div className="form-group">
-                        <input
-                            type="password"
-                            id="password"
-                            name="password"
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            required
-                        />
+                    <input
+  type="password"
+  id="password"
+  name="password"
+  value={password}
+  onChange={(e) => setPassword(e.target.value)}
+  placeholder="Password"
+  required
+/>
+
                         <label htmlFor="password">Password:</label>
                     </div>
                     <div className="form-group">
-                        <input
-                            type="password"
-                            id="confirm-password"
-                            name="confirm-password"
-                            value={confirmPassword}
-                            onChange={(e) => setConfirmPassword(e.target.value)}
-                            required
-                        />
+                    <input
+  type="password"
+  id="confirm-password"
+  name="confirm-password"
+  value={confirmPassword}
+  onChange={(e) => setConfirmPassword(e.target.value)}
+  placeholder="Confirm Password"
+  required
+/>
+
                         <label htmlFor="confirm-password">Confirm Password:</label>
                     </div>
                     <button type="submit">Sign up</button>
