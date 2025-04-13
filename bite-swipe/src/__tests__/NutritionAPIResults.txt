@@ -1,0 +1,89 @@
+console.warn
+    [2025-04-13T00:50:55.216Z]  @firebase/analytics: Analytics: IndexedDB unavailable or restricted in this environment. Wrap initialization of analytics in analytics.isSupported() to prevent initialization in unsupported environments. Details: IndexedDB is not available in this environment. (analytics/indexeddb-unavailable).
+
+      22 | // Initialize Firebase
+      23 | const app = initializeApp(firebaseConfig);
+    > 24 | const analytics = getAnalytics(app);
+         |                               ^
+      25 | const auth = getAuth(app);
+      26 | const db = getFirestore(app);
+      27 | const storage = getStorage(app);
+
+    > 24 | const analytics = getAnalytics(app);
+         |                               ^
+      25 | const auth = getAuth(app);
+      26 | const db = getFirestore(app);
+      27 | const storage = getStorage(app);
+
+         |                               ^
+      25 | const auth = getAuth(app);
+      26 | const db = getFirestore(app);
+      27 | const storage = getStorage(app);
+
+      25 | const auth = getAuth(app);
+      26 | const db = getFirestore(app);
+      27 | const storage = getStorage(app);
+
+      27 | const storage = getStorage(app);
+
+
+      at Logger.defaultLogHandler [as _logHandler] (node_modules/@firebase/logger/src/logger.ts:115      at Logger.defaultLogHandler [as _logHandler] (node_modules/@firebase/logger/src/logger.ts:115:57)
+:57)
+      at Logger.warn (node_modules/@firebase/logger/src/logger.ts:206:10)
+      at validateIndexedDB (node_modules/@firebase/analytics/src/initialize-analytics.ts:40:12)    
+      at Logger.warn (node_modules/@firebase/logger/src/logger.ts:206:10)
+      at validateIndexedDB (node_modules/@firebase/analytics/src/initialize-analytics.ts:40:12)    
+      at _initializeAnalytics (node_modules/@firebase/analytics/src/initialize-analytics.ts:107:51)
+      at factory (node_modules/@firebase/analytics/src/factory.ts:224:38)
+      at Component.instanceFactory (node_modules/@firebase/analytics/src/index.ts:58:16)
+      at validateIndexedDB (node_modules/@firebase/analytics/src/initialize-analytics.ts:40:12)    
+      at _initializeAnalytics (node_modules/@firebase/analytics/src/initialize-analytics.ts:107:51)
+      at factory (node_modules/@firebase/analytics/src/factory.ts:224:38)
+      at Component.instanceFactory (node_modules/@firebase/analytics/src/index.ts:58:16)
+      at Provider.getOrInitializeService (node_modules/@firebase/component/src/provider.ts:318:33) 
+      at _initializeAnalytics (node_modules/@firebase/analytics/src/initialize-analytics.ts:107:51)
+      at factory (node_modules/@firebase/analytics/src/factory.ts:224:38)
+      at Component.instanceFactory (node_modules/@firebase/analytics/src/index.ts:58:16)
+      at Provider.getOrInitializeService (node_modules/@firebase/component/src/provider.ts:318:33) 
+      at factory (node_modules/@firebase/analytics/src/factory.ts:224:38)
+      at Component.instanceFactory (node_modules/@firebase/analytics/src/index.ts:58:16)
+      at Provider.getOrInitializeService (node_modules/@firebase/component/src/provider.ts:318:33) 
+      at Provider.getOrInitializeService (node_modules/@firebase/component/src/provider.ts:318:33) 
+      at Provider.initialize (node_modules/@firebase/component/src/provider.ts:242:27)
+      at Provider.initialize (node_modules/@firebase/component/src/provider.ts:242:27)
+      at initializeAnalytics (node_modules/@firebase/analytics/src/api.ts:112:47)
+      at getAnalytics (node_modules/@firebase/analytics/src/api.ts:85:10)
+      at Object.<anonymous> (src/utils/firebase.js:24:31)
+      at initializeAnalytics (node_modules/@firebase/analytics/src/api.ts:112:47)
+      at getAnalytics (node_modules/@firebase/analytics/src/api.ts:85:10)
+      at Object.<anonymous> (src/utils/firebase.js:24:31)
+      at Object.<anonymous> (src/context/AuthContext.jsx:2:1)
+      at getAnalytics (node_modules/@firebase/analytics/src/api.ts:85:10)
+      at Object.<anonymous> (src/utils/firebase.js:24:31)
+      at Object.<anonymous> (src/context/AuthContext.jsx:2:1)
+      at Object.<anonymous> (src/pages/features/Pantry/pantry.jsx:2:1)
+      at Object.<anonymous> (src/context/AuthContext.jsx:2:1)
+      at Object.<anonymous> (src/pages/features/Pantry/pantry.jsx:2:1)
+      at Object.<anonymous> (src/pages/features/Pantry/nutrition.test.js:1:1)
+      at Object.<anonymous> (src/pages/features/Pantry/pantry.jsx:2:1)
+      at Object.<anonymous> (src/pages/features/Pantry/nutrition.test.js:1:1)
+
+ PASS  src/pages/features/Pantry/nutrition.test.js
+      at Object.<anonymous> (src/pages/features/Pantry/nutrition.test.js:1:1)
+
+ PASS  src/pages/features/Pantry/nutrition.test.js
+
+ PASS  src/pages/features/Pantry/nutrition.test.js
+ PASS  src/pages/features/Pantry/nutrition.test.js
+  fetchNutritionData
+    √ calls the correct API endpoint (3 ms)
+    √ calls the correct API endpoint (3 ms)
+    √ returns correct data from the API
+    √ throws an error when fetch fails (6 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       3 passed, 3 total
+Tests:       3 passed, 3 total
+Snapshots:   0 total
+Time:        1.992 s, estimated 2 s
+Ran all test suites related to changed files.
