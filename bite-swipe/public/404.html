@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Page Not Found - Bite Swipe</title>
+    <style>
+      body {
+        font-family: 'Arial', sans-serif;
+        background-color: #f9f9f9;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        margin: 0;
+        padding: 20px;
+        color: #333;
+        text-align: center;
+      }
+      .container {
+        max-width: 600px;
+        padding: 40px;
+        background-color: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+      h1 {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+        color: #ff6347;
+      }
+      p {
+        font-size: 1.2rem;
+        margin-bottom: 25px;
+        line-height: 1.6;
+      }
+      .btn {
+        display: inline-block;
+        background-color: #ff6347;
+        color: white;
+        padding: 12px 24px;
+        border-radius: 5px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: background-color 0.3s;
+      }
+      .btn:hover {
+        background-color: #ff4c2b;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>404</h1>
+      <p>The page you are looking for doesn't exist or has been moved.</p>
+      <a class="btn" href="/">Go back to home</a>
+    </div>
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        // You might want to track 404s in analytics
+        if (typeof gtag === 'function') {
+          gtag('event', '404_error', {
+            'event_category': 'error',
+            'event_label': document.location.pathname
+          });
+        }
+      });
+    </script>
+  </body>
+</html> 
