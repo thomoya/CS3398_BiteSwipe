@@ -35,7 +35,8 @@
 .add-form {
     display: flex;
     gap: 1rem;
-    flex-direction: column;
+    flex-direction: row; /* Ensure row layout */
+    align-items: center; /* Align items vertically */
 }
 .item-input {
     flex: 1;
@@ -45,6 +46,8 @@
     font-size: 1rem;
     max-width: 100%;
     box-sizing: border-box;
+    height: 3rem; /* Match height with button */
+    margin: 0; /* Remove any default margins */
 }
 .add-button {
     background-color: #5A3A2E;
@@ -56,6 +59,12 @@
     cursor: pointer;
     transition: background-color 0.2s;
     white-space: nowrap;
+    height: 3rem; /* Match height with input */
+    margin: 0; /* Remove any default margins */
+    display: flex;
+    align-items: center; /* Center text vertically */
+    justify-content: center; /* Center text horizontally */
+    box-sizing: border-box; /* Ensure consistent box model */
 }
 .add-button:hover {
     background-color: #0062CC;
