@@ -1,4 +1,4 @@
-import { fetchNutritionData } from './pantry';
+import { fetchNutritionData } from '../../pages/features/Pantry/pantry';
 
 global.fetch = jest.fn();
 
