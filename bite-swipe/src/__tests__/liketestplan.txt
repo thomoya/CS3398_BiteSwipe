@@ -1,0 +1,11 @@
+Potential Test Cases :
+
+Matched component - super bite button
+
+Likes page/component - rendering with liked/not liked recipes, recipe removing in likes
+Modal testing in likes page - opening/closing recipe modal, handling outside clicks
+
+Test Environments - 
+
+React Testing Library OR Jest
+(further leaning towards React’s testing)
