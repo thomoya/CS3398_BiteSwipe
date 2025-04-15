@@ -2,8 +2,8 @@ const BASE_URL = 'https://www.themealdb.com/api/json/v1/1';
 
 // Utility function to handle API responses
 const handleResponse = async (response) => {
-  if (!response.ok) {
-    throw new Error(`API request failed with status ${response.status}`);
+  if (!response || !response.ok) {
+    throw new Error(`API request failed with status ${response?.status || 'unknown'}`);
   }
   const data = await response.json();
   if (!data.meals) {
@@ -27,7 +27,12 @@ const fetchWithRetry = async (url, retries = 3, delay = 1000) => {
 
 // API functions
 export const getRandomRecipe = async () => {
-  return fetchWithRetry(`${BASE_URL}/random.php`);
+  try {
+    return await fetchWithRetry(`${BASE_URL}/random.php`);
+  } catch (error) {
+    console.error('Error fetching random recipe:', error);
+    throw error;
+  }
 };
 
 export const getRandomRecipes = async (count) => {
