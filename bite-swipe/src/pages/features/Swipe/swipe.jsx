@@ -20,7 +20,7 @@ export default function Swipe() {
     isRecipeLiked,
     isRecipeDisliked,
     superBiteRecipe,
-    IsRecipeSuperBited
+    IsRecipeSuperBite
   } = useRecipes();
 
   const [showDetails, setShowDetails] = useState(false);

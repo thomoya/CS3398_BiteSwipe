@@ -2,6 +2,7 @@ import { db } from '../utils/firebase';
 import {
   doc,
   setDoc,
+  getDoc,
   deleteDoc,
   collection,
   query,
@@ -108,8 +109,10 @@ export const recipeService = {
 
   async addSuperBiteRecipe(userId, recipe) {
     try {
-      const superBiteRef = doc(db, 'userPreferences', userId, 'superBites',  recipe.idMeal);
-        await setDoc (superBiteRef, {
+      await this.addLikedRecipe(userId, recipe);
+
+      const likeRef = doc(db, 'userPreferences', userId, 'likes',  recipe.idMeal);
+        await setDoc (likeRef, {
           recipeId: recipe.idMeal,
           recipeName: recipe.strMeal,
           recipeImage: recipe.strMealThumb,
@@ -118,7 +121,7 @@ export const recipeService = {
           timestamp: serverTimestamp(),
           recipeData: recipe, //stores the full recipe data
           isSuperBite: true // flag to easily identify super bit recipes
-        });
+        }, {merge: true});
       } catch (error) {
         console.error('Error adding super bite recipe', error);
         throw error;
@@ -127,8 +130,10 @@ export const recipeService = {
 
     async removeSuperBiteRecipe(userId, recipeId) {
       try {
-        const superBiteRef = doc(db, 'userPreferences', userId, 'superBites', recipeId);
-        await deleteDoc(superBiteRef);
+        const likeRef = doc(db, 'userPreferences', userId, 'likes', recipeId);
+        await setDoc(likeRef, {
+          isSuperBite: false
+        }, { merge: true });
       } catch (error) {
         console.error('Error removing super bite recipe:', error);
         throw error;
@@ -137,8 +142,9 @@ export const recipeService = {
     
     async getSuperBiteRecipes(userId) {
       try {
-        const superBitesRef = collection(db, 'userPreferences', userId, 'superBites');
-        const snapshot = await getDocs(superBitesRef);
+        const likesRef = collection(db, 'userPreferences', userId, 'likes');
+        const q = query(likesRef, where('isSuperBite', '==', true));
+        const snapshot = await getDocs(q);
         return snapshot.docs.map(doc => ({
           id: doc.id,
           ...doc.data()
@@ -151,15 +157,12 @@ export const recipeService = {
     
     async isRecipeSuperBite(userId, recipeId) {
       try {
-        const superBiteRef = doc(db, 'userPreferences', userId, 'superBites', recipeId);
-        const snapshot = await getDocs(query(
-          collection(db, 'userPreferences', userId, 'superBites'),
-          where('recipeId', '==', recipeId)
-        ));
-        return !snapshot.empty;
+        const likeRef = doc(db, 'userPreferences', userId, 'likes', recipeId);
+        const docSnap = await getDoc(likeRef);
+        return docSnap.exists() && docSnap.data().isSuperBite === true;
       } catch (error) {
         console.error('Error checking if recipe is super bite:', error);
         throw error;
       }
-  }
+    }
 }; 
