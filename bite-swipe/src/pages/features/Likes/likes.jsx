@@ -3,7 +3,8 @@ import { useRecipes } from "../../../context/RecipeContext";
 import "./likes.css";
 
 export default function Likes() {
-  const { likedRecipes, unlikeRecipe, error } = useRecipes();
+  const { likedRecipes, superBiteRecipes, unlikeRecipe, removeSuperBiteRecipe, error } = useRecipes();
+  const [activeTab, setActiveTab] = useState("likes");
   const [selectedRecipe, setSelectedRecipe] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
@@ -12,16 +13,26 @@ export default function Likes() {
   const [showSuggestions, setShowSuggestions] = useState(false);
 
   useEffect(() => {
+    if(activeTab == "likes") {
     setFilteredRecipes(likedRecipes);
-  }, [likedRecipes]);
+    } else {
+      setFilteredRecipes(superBiteRecipes);
+    }
+  }, [activeTab, likedRecipes, superBiteRecipes]);
 
   useEffect(() => {
+    //changed this to reset appropriate collection based on active tab
     if (searchTerm.trim() === "") {
-      setFilteredRecipes(likedRecipes);
+      if (activeTab === "likes") {
+        setSelectedRecipe(likedRecipes);
+      } else {
+        setFilteredRecipes(superBiteRecipes);
+      }
       setSuggestions([]);
       return;
     }
-
+      
+    const currentCollection = activeTab === "likes" ? likedRecipes : superBiteRecipes;
     const lowercasedSearch = searchTerm.toLowerCase();
     const filtered = likedRecipes.filter(recipe => 
       recipe.strMeal.toLowerCase().includes(lowercasedSearch) ||
@@ -40,7 +51,7 @@ export default function Likes() {
     
     setSuggestions(suggestionList);
     setShowSuggestions(suggestionList.length > 0);
-  }, [searchTerm, likedRecipes]);
+  }, [searchTerm, activeTab, likedRecipes, superBiteRecipes]);
 
   const handleSearchChange = (e) => {
     setSearchTerm(e.target.value);
@@ -106,7 +117,12 @@ export default function Likes() {
   // Remove recipe from liked recipes
   const handleRemove = (recipeId, event) => {
     event.stopPropagation(); // Prevent opening modal when removing
-    unlikeRecipe(recipeId);
+    
+    if (activeTab === "likes") {
+      unlikeRecipe(recipeId);
+    } else {
+      removeSuperBiteRecipe(recipeId);
+    }
   };
 
   // Close modal when clicking outside of content
@@ -116,9 +132,36 @@ export default function Likes() {
     }
   };
 
+  //handling tab changes
+  const handleTabChange = (tab) => {
+    setActiveTab(tab);
+    setSearchTerm("");
+    setShowSuggestions(false);
+  };
+
+  const currentCollection = activeTab === "likes" ? likedRecipes : superBiteRecipes;
+
   return (
     <div className="likes-page">
-      <h1 className="likes-title">Liked Recipes</h1>
+      <h1 className={`likes-title ${activeTab === "superBites" ? "super-bite-title" : ""}`}>
+        {activeTab === "likes" ? "Liked Recipes" : "Super Bite Recipes"}
+      </h1>
+      
+      {/* Tabs Navigation */}
+      <div className="tabs-container">
+        <button 
+          className={`tab-button ${activeTab === "likes" ? "active" : ""}`}
+          onClick={() => handleTabChange("likes")}
+        >
+          Likes
+        </button>
+        <button 
+          className={`tab-button ${activeTab === "superBites" ? "active" : ""}`}
+          onClick={() => handleTabChange("superBites")}
+        >
+          Super Bites ⭐
+        </button>
+      </div>
       
       {error && (
         <div className="error-message">
@@ -126,10 +169,18 @@ export default function Likes() {
         </div>
       )}
 
-      {likedRecipes.length === 0 ? (
-        <div className="no-likes-message">
-          <p>You haven't liked any recipes yet!</p>
-          <p>Start swiping to discover and save your favorite recipes.</p>
+      {currentCollection.length === 0 ? (
+        <div className={`no-recipes-message ${activeTab === "superBites" ? "no-super-bites-message" : "no-likes-message"}`}>
+          <p>
+            {activeTab === "likes" 
+              ? "You haven't liked any recipes yet!" 
+              : "You haven't added any Super Bite recipes yet!"}
+          </p>
+          <p>
+            {activeTab === "likes"
+              ? "Start swiping to discover and save your favorite recipes."
+              : "Use the ⭐ Super Bite button when matching with a recipe to add it to this collection."}
+          </p>
         </div>
       ) : (
         <>
@@ -137,8 +188,8 @@ export default function Likes() {
             <div className="search-input-wrapper">
               <input
                 type="text"
-                className="search-input"
-                placeholder="Search for a swipe!"
+                className={`search-input ${activeTab === "superBites" ? "super-bite-search" : ""}`}
+                placeholder={`Search your ${activeTab === "likes" ? "likes" : "super bites"}...`}
                 value={searchTerm}
                 onChange={handleSearchChange}
                 onFocus={() => setShowSuggestions(suggestions.length > 0)}
@@ -179,14 +230,17 @@ export default function Likes() {
           {filteredRecipes.length === 0 ? (
             <div className="no-results-message">
               <p>No recipes match your search.</p>
-              <button className="reset-search-button" onClick={clearSearch}>
+              <button className={`reset-search-button ${activeTab === "superBites" ? "super-bite-button" : ""}`} onClick={clearSearch}>
                 Clear Search
               </button>
             </div>
           ) : (
-            <div className="likes-grid">
+            <div className={`likes-grid ${activeTab === "superBites" ? "super-bites-grid" : ""}`}>
               {filteredRecipes.map((recipe) => (
-                <div key={recipe.idMeal} className="liked-recipe-card">
+                <div 
+                  key={recipe.idMeal} 
+                  className={`liked-recipe-card ${activeTab === "superBites" ? "super-bite-recipe-card" : ""}`}
+                >
                   <div className="liked-recipe-image-container">
                     <img
                       src={recipe.strMealThumb}
@@ -196,7 +250,7 @@ export default function Likes() {
                     <button
                       onClick={(e) => handleRemove(recipe.idMeal, e)}
                       className="remove-button"
-                      aria-label="Remove from likes"
+                      aria-label={`Remove from ${activeTab === "likes" ? "likes" : "super bites"}`}
                     >
                       <svg
                         viewBox="0 0 24 24"
@@ -210,6 +264,13 @@ export default function Likes() {
                         <line x1="6" y1="6" x2="18" y2="18"></line>
                       </svg>
                     </button>
+                    
+                    {/* Super Bite Badge - only shown for super bite recipes */}
+                    {activeTab === "superBites" && (
+                      <div className="super-bite-badge">
+                        <span>⭐ Super Bite</span>
+                      </div>
+                    )}
                   </div>
 
                   <div className="liked-recipe-content">
@@ -221,14 +282,14 @@ export default function Likes() {
                     <div className="liked-recipe-tags">
                       {recipe.strTags &&
                         recipe.strTags.split(",").map((tag, i) => (
-                          <span key={i} className="liked-tag">
+                          <span key={i} className={`liked-tag ${activeTab === "superBites" ? "super-bite-tag" : ""}`}>
                             {tag.trim()}
                           </span>
                         ))}
                     </div>
 
                     <button
-                      className="view-details-button"
+                      className={`view-details-button ${activeTab === "superBites" ? "super-bite-view-button" : ""}`}
                       onClick={() => openRecipeModal(recipe)}
                     >
                       View Details
@@ -266,6 +327,14 @@ export default function Likes() {
                   alt={selectedRecipe.strMeal} 
                   className="modal-recipe-image" 
                 />
+                
+                {/* Show Super Bite badge in modal if applicable */}
+                {(activeTab === "superBites" || superBiteRecipes.some(r => r.idMeal === selectedRecipe.idMeal)) && (
+                  <div className="super-bite-badge modal-badge">
+                    <span>⭐ Super Bite</span>
+                  </div>
+                )}
+                
                 <div className="modal-recipe-info">
                   <h2 className="modal-recipe-title">{selectedRecipe.strMeal}</h2>
                   <p className="modal-recipe-category">
