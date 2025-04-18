@@ -1,0 +1,47 @@
+image: node:18
+
+pipelines:
+  pull-requests:
+    '**':
+      - step:
+          name: Build and Test
+          caches:
+            - node
+          script:
+            - cd bite-swipe
+            - pwd  # Debug: Print working directory
+            - ls   # Debug: List files
+            - CI=false npm ci  # Use ci instead of install for more reliable builds
+            - CI=false npm run build
+            - npm test # If you have tests configured
+          artifacts:
+            - bite-swipe/build/**
+  branches:
+    dev:
+      - step:
+          name: Test Dev Branch
+          caches:
+            - node
+          script:
+            - cd bite-swipe
+            - pwd  # Debug: Print working directory
+            - ls   # Debug: List files
+            - CI=false npm ci  # Use ci instead of install for more reliable builds
+            - CI=false npm run build
+            - npm test # If you have tests configured
+          artifacts:
+            - bite-swipe/build/**
+    main:
+      - step:
+          name: Build and Deploy
+          caches:
+            - node
+          script:
+            - cd bite-swipe
+            - pwd  # Debug: Print working directory
+            - ls   # Debug: List files
+            - CI=false npm ci  # Use ci instead of install for more reliable builds
+            - CI=false npm run build
+            - npm install -g firebase-tools
+            - firebase deploy --token "$FIREBASE_TOKEN" --non-interactive
+          deployment: production 
