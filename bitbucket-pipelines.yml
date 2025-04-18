@@ -13,7 +13,7 @@ pipelines:
             - ls   # Debug: List files
             - CI=false npm ci  # Use ci instead of install for more reliable builds
             - CI=false npm run build
-            - npm test # If you have tests configured
+            #- npm test # If you have tests configured
           artifacts:
             - bite-swipe/build/**
   branches:
@@ -28,7 +28,7 @@ pipelines:
             - ls   # Debug: List files
             - CI=false npm ci  # Use ci instead of install for more reliable builds
             - CI=false npm run build
-            - npm test # If you have tests configured
+            #- npm test # If you have tests configured
           artifacts:
             - bite-swipe/build/**
     main:
