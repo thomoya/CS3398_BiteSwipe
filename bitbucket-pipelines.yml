@@ -1,0 +1,38 @@
+image: node:18
+
+pipelines:
+  pull-requests:
+    '**':
+      - step:
+          name: Build and Test
+          caches:
+            - node
+          script:
+            - npm install
+            - npm run build
+            - npm test # If you have tests configured
+          artifacts:
+            - build/**
+  branches:
+    dev:
+      - step:
+          name: Test Dev Branch
+          caches:
+            - node
+          script:
+            - npm install
+            - npm run build
+            - npm test # If you have tests configured
+          artifacts:
+            - build/**
+    main:
+      - step:
+          name: Build and Deploy
+          caches:
+            - node
+          script:
+            - npm install
+            - npm run build
+            - npm install -g firebase-tools
+            - firebase deploy --token "$FIREBASE_TOKEN" --non-interactive
+          deployment: production 
