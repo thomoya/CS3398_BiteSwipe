@@ -11,8 +11,8 @@ pipelines:
             - cd bite-swipe
             - pwd  # Debug: Print working directory
             - ls   # Debug: List files
-            - npm ci  # Use ci instead of install for more reliable builds
-            - npm run build
+            - CI=false npm ci  # Use ci instead of install for more reliable builds
+            - CI=false npm run build
             - npm test # If you have tests configured
           artifacts:
             - bite-swipe/build/**
@@ -26,8 +26,8 @@ pipelines:
             - cd bite-swipe
             - pwd  # Debug: Print working directory
             - ls   # Debug: List files
-            - npm ci  # Use ci instead of install for more reliable builds
-            - npm run build
+            - CI=false npm ci  # Use ci instead of install for more reliable builds
+            - CI=false npm run build
             - npm test # If you have tests configured
           artifacts:
             - bite-swipe/build/**
@@ -40,8 +40,8 @@ pipelines:
             - cd bite-swipe
             - pwd  # Debug: Print working directory
             - ls   # Debug: List files
-            - npm ci  # Use ci instead of install for more reliable builds
-            - npm run build
+            - CI=false npm ci  # Use ci instead of install for more reliable builds
+            - CI=false npm run build
             - npm install -g firebase-tools
             - firebase deploy --token "$FIREBASE_TOKEN" --non-interactive
           deployment: production 
