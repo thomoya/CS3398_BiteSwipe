@@ -4,6 +4,14 @@ import { auth, db } from "../../../utils/firebase";
 import { collection, addDoc, deleteDoc, doc, updateDoc, getDocs, query, where } from 'firebase/firestore';
 import './pantry.css';
 
+export const fetchNutritionData = async (foodName) => {
+  const response = await fetch(`https://api.api-ninjas.com/v1/nutrition?query=${foodName}`, {
+    headers: { 'X-Api-Key': process.env.REACT_APP_NUTRITION_API_KEY }
+  });
+  const data = await response.json();
+  return data;
+};
+
 export default function Pantry() {
   const [items, setItems] = useState([]);
   const [newItem, setNewItem] = useState('');
@@ -37,14 +45,11 @@ export default function Pantry() {
   };
 
   //Add API for Nutrition Data
-  const fetchNutritionData = async (foodName) => {
+  const getNutrition = async (foodName) => {
     try {
-      const response = await fetch(`https://api.api-ninjas.com/v1/nutrition?query=${foodName}`, {
-        headers: { 'X-Api-Key': process.env.REACT_APP_NUTRITION_API_KEY }
-      });
-      const data = await response.json();
+      const data = await fetchNutritionData(foodName);
       setNutrition(data);
-      setModalOpen(true); // Open modal when data is fetched
+      setModalOpen(true);
     } catch (err) {
       console.error('Error fetching nutrition data:', err);
     }
@@ -113,11 +118,6 @@ export default function Pantry() {
     setEditingItem(item);
   };
 
-  /*
-  const toggleExpand = (id) => {
-    setExpandedItemId(expandedItemId === id ? null : id);
-  };*/
-  //Replaced
   const toggleExpand = async (id, name) => {
     if (expandedItemId === id) {
       setExpandedItemId(null);
@@ -221,7 +221,7 @@ export default function Pantry() {
                         className="nutrition-btn"
                         onClick={(e) => {
                           e.stopPropagation();
-                          fetchNutritionData(item.name);
+                          getNutrition(item.name);
                         }}
                       >
                         Nutrition Facts
