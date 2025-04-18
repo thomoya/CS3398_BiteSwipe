@@ -8,6 +8,7 @@ pipelines:
           caches:
             - node
           script:
+            - cd bite-swipe
             - npm install
             - npm run build
             - npm test # If you have tests configured
