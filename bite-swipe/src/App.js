@@ -1,6 +1,7 @@
 import { BrowserRouter as Router, Route, Routes, useLocation, Navigate } from "react-router-dom";
 import { useEffect, useState } from "react";
-import SplashScreen from "./pages/animations/SplashScreen/SplashScreen.jsx"; 
+import SplashScreen from "./pages/animations/SplashScreen/SplashScreen.jsx";
+import LoadingScreen from "./pages/animations/LoadingAnimations/LoadingScreen.jsx";
 import Navbar from "./pages/layout/Navbar/Navbar.jsx";
 import Swipe from "./pages/features/Swipe/swipe.jsx";
 import Scan from "./pages/features/Scan/scan.jsx";
@@ -17,7 +18,7 @@ function ProtectedRoute({ children }) {
   const location = useLocation();
 
   if (loading) {
-    return <div>Loading...</div>;
+    return <LoadingScreen />;
   }
 
   if (!currentUser) {
@@ -32,7 +33,7 @@ function Main() {
   const hideNavbar = location.pathname === "/login" || location.pathname === "/signup";
 
   useEffect(() => {
-    // This will trigger a re-render when the location changes
+    
   }, [location]);
 
   return (
@@ -53,14 +54,14 @@ function Main() {
 }
 
 function App() {
-  const [showSplash, setShowSplash] = useState(true); // State to manage splash screen visibility
+  const [showSplash, setShowSplash] = useState(true);
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      setShowSplash(false); // Hide splash screen after 3 seconds
-    }, 5000); // Change this duration if needed
+      setShowSplash(false); 
+    }, 5000); 
 
-    return () => clearTimeout(timer); // Clean up timer on unmount
+    return () => clearTimeout(timer); 
   }, []);
 
   return (
@@ -78,4 +79,17 @@ function App() {
   );
 }
 
+function AppWithLoading() {
+  const { loading } = useAuth();
+
+  if (loading) {
+    return <LoadingScreen />;
+  }
+
+  return (
+    <RecipeProvider>
+      <Main />
+    </RecipeProvider>
+  );
+}
 export default App;
