@@ -1,19 +1,24 @@
-import React, { useState, useEffect } from "react";
-import { auth, db } from "../../../utils/firebase";
+// Updated scan.jsx with normalization and validation
+import React, { useState } from "react";
+import { db } from "../../../utils/firebase";
 import { useAuth } from "../../../context/AuthContext";
-import { useNavigate } from "react-router-dom";
 import { collection, addDoc } from "firebase/firestore";
-import "./scan.css"; // Import the CSS fileis present
+import { mealDbIngredients } from "../../../utils/mealDBIngredients";
+import "./scan.css";
 
 export default function Scan() {
   const [imageFile, setImageFile] = useState(null);
-  const [fileName, setFileName] = useState(""); // State to store the file name
+  const [fileName, setFileName] = useState("");
+  const [openAIResponse, setOpenAIResponse] = useState("");
+  const [validIngredients, setValidIngredients] = useState([]);
+
+  const { currentUser } = useAuth();
 
   const handleFileChange = (e) => {
     const file = e.target.files[0];
     if (file) {
       setImageFile(file);
-      setFileName(file.name); // Set the file name
+      setFileName(file.name);
     }
   };
 
@@ -26,23 +31,18 @@ export default function Scan() {
     });
   };
 
-  const [openAIResponse, setOpenAIResponse] = useState("");
-
-  const { currentUser } = useAuth();
+  const filterToValidIngredients = (items, known) => {
+    return items.filter((item) => known.includes(item.toLowerCase()));
+  };
 
   const sendToPantry = async () => {
-    if (!currentUser || !openAIResponse) return;
-
-    const ingredients = openAIResponse
-      .split(",")
-      .map((item) => item.trim())
-      .filter(Boolean);
+    if (!currentUser || validIngredients.length === 0) return;
 
     const itemsRef = collection(db, "pantry", currentUser.uid, "items");
 
     try {
       await Promise.all(
-        ingredients.map((name) =>
+        validIngredients.map((name) =>
           addDoc(itemsRef, {
             name,
             createdAt: new Date(),
@@ -81,20 +81,11 @@ export default function Scan() {
                 content: [
                   {
                     type: "text",
-                    text: `Extract only the food ingredients or grocery items from this receipt.
-  
-  Exclude prices, quantities, and non-food items. Do not include any introductions or explanations.
-  
-  Output a single line of ingredient names, separated by commas only.
-  
-  Example output:
-  Eggs, Whole Milk, Chicken Breast, Spinach, Garlic`,
+                    text: `Extract only the food ingredients or grocery items from this receipt.\nExclude prices, quantities, and non-food items. Do not include any introductions or explanations.\nOutput a single line of ingredient names, separated by commas only.`,
                   },
                   {
                     type: "image_url",
-                    image_url: {
-                      url: base64Image,
-                    },
+                    image_url: { url: base64Image },
                   },
                 ],
               },
@@ -113,8 +104,15 @@ export default function Scan() {
       }
 
       const reply = data.choices?.[0]?.message?.content;
-      console.log("Reply from OpenAI:", reply);
-      setOpenAIResponse(reply);
+      const normalized = reply
+        .split(",")
+        .map((item) => item.trim().toLowerCase())
+        .filter(Boolean);
+
+      const valid = filterToValidIngredients(normalized, mealDbIngredients);
+
+      setValidIngredients(valid);
+      setOpenAIResponse(valid.join(", "));
     } catch (error) {
       console.error("Error sending image to OpenAI:", error);
       setOpenAIResponse("An unexpected error occurred.");
@@ -146,7 +144,7 @@ export default function Scan() {
           </label>
           <p className="upload-text">Drag and drop a file or click to upload</p>
         </div>
-        {fileName && <p className="file-name">Uploaded: {fileName}</p>} {/* Display file name */}
+        {fileName && <p className="file-name">Uploaded: {fileName}</p>}
         <button onClick={handleClick} className="upload-button">
           Process Receipt
         </button>
