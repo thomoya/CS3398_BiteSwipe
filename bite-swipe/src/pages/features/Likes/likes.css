@@ -459,6 +459,55 @@
   background-color: #cc0000;
 }
 
+/* Tabs Navigation */
+.tabs-container {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.tab-button {
+  padding: 0.75rem 2rem;
+  background-color: #5A3A2E;
+  border: none;
+  border-radius: 2rem;
+  color: white;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none; /* Remove underline */
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.tab-button:hover {
+  background-color: #653c2c;
+  transform: translateY(-2px);
+}
+
+.tab-button:active {
+  transform: translateY(0);
+}
+
+.tab-button.active {
+  background-color: #0062CC;
+  color: white;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .tabs-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .tab-button {
+    width: 100%;
+    max-width: 300px;
+  }
+}
+
 /* Responsive Design - Enhanced */
 @media (max-width: 768px) {
   .likes-page {
