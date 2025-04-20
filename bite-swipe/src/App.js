@@ -1,7 +1,7 @@
 import { BrowserRouter as Router, Route, Routes, useLocation, Navigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import SplashScreen from "./pages/animations/SplashScreen/SplashScreen.jsx";
-import Loading from "./pages/animations/LoadingAnimations/LoadingScreen.jsx";
+import LoadingScreen from "./pages/animations/LoadingAnimations/LoadingScreen.jsx";
 import Navbar from "./pages/layout/Navbar/Navbar.jsx";
 import Swipe from "./pages/features/Swipe/swipe.jsx";
 import Scan from "./pages/features/Scan/scan.jsx";
@@ -18,7 +18,7 @@ function ProtectedRoute({ children }) {
   const location = useLocation();
 
   if (loading) {
-    return <Loading />;
+    return <LoadingScreen />;
   }
 
   if (!currentUser) {
@@ -83,7 +83,7 @@ function AppWithLoading() {
   const { loading } = useAuth();
 
   if (loading) {
-    return <Loading />;
+    return <LoadingScreen />;
   }
 
   return (
