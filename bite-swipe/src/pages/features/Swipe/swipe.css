@@ -454,14 +454,13 @@
 /* Action Buttons */
 .action-buttons {
   position: absolute;
-  bottom: 100px;
+  bottom: 75px; /* Lowered the buttons */
   left: 0;
   right: 0;
   display: flex;
   justify-content: center;
-  gap: 40px;
-  padding: 40px;
-  z-index: 3;
+  gap: 10px;
+  margin-top: 20px;
 }
 
 .like-button,
