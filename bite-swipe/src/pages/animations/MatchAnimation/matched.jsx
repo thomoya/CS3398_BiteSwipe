@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../../../context/AuthContext';
 import anime from 'animejs';
 import './matched.css';
 
@@ -11,7 +12,9 @@ const MatchAnimation = ({ recipe, onClose, onViewRecipe, onSuperBite }) => {
   const titleRef = useRef(null);
   const imageRef = useRef(null);
   const buttonsRef = useRef(null);
+  const userBubbleRef = useRef(null);
   const navigate = useNavigate();
+  const { currentUser } = useAuth();
   
   const handleOutsideClick = (e) => {
     if (e.target.classList.contains('match-overlay')) {
@@ -88,7 +91,22 @@ const MatchAnimation = ({ recipe, onClose, onViewRecipe, onSuperBite }) => {
     const contentRefValue = contentRef.current;
     const titleRefValue = titleRef.current;
     const imageRefValue = imageRef.current;
+    const userBubbleRefValue = userBubbleRef.current; 
     const buttonsRefValue = buttonsRef.current;
+
+
+    // Animate the user bubble !
+    if (userBubbleRefValue) {
+      anime({
+        targets: userBubbleRefValue,
+        scale: [0, 1],
+        opacity: [0, 1],
+        translateX: [50, 0],
+        easing: 'spring(1, 80, 10, 0)',
+        duration: 600,
+        delay: 300
+      });
+    }
 
     // Clear existing hearts, hurray!
     container.innerHTML = '';
@@ -124,6 +142,7 @@ const MatchAnimation = ({ recipe, onClose, onViewRecipe, onSuperBite }) => {
         contentRefValue,
         titleRefValue,
         imageRefValue,
+        userBubbleRefValue,
         buttonsRefValue
       ]);
       if (container) {
@@ -133,6 +152,9 @@ const MatchAnimation = ({ recipe, onClose, onViewRecipe, onSuperBite }) => {
   }, []);
   
   if (!recipe) return null;
+
+  //get user's profile picture or placeholder
+  const hasUserPhoto = currentUser?.photoURL ? true : false;
   
   return (
     <div className="match-overlay visible" onClick={handleOutsideClick}>
