@@ -626,8 +626,8 @@
   }
   
   .search-input {
-    padding: 0.7rem 1rem;
-    font-size: 0.9rem;
+    padding: 0.6rem 1rem; /* Compact padding */
+    font-size: 0.9rem; /* Smaller font size */
   }
   
   .search-clear-button {
@@ -643,8 +643,13 @@
   }
   
   .reset-search-button {
-    padding: 0.6rem 1.25rem;
+    padding: 0.6rem 1.25rem; /* Adjust button size */
     font-size: 0.9rem;
+  }
+
+  .likes-title {
+    font-size: 1.5rem; /* Reduce title size for smaller screens */
+    margin-bottom: 1rem; /* Adjust spacing */
   }
 }
 
