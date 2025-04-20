@@ -142,4 +142,10 @@
   font-weight: bold; /* Make the text bold */
 }
 
+@media (max-width: 768px) {
+  .scan-page-title {
+    font-size: 36px; /* Match the title size to the likes and pantry pages */
+  }
+}
+
 /* Test commit */
