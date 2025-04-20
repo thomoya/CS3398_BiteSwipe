@@ -1,9 +1,1 @@
-export function lockScroll() {
-  document.body.style.overflow = 'hidden';
-  document.body.style.touchAction = 'none';
-}
-
-export function unlockScroll() {
-  document.body.style.overflow = '';
-  document.body.style.touchAction = '';
-}
+// Remove the entire file as scroll locking is no longer required.

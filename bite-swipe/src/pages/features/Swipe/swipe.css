@@ -697,7 +697,7 @@
 }
 
 html, body {
-  overflow: hidden; /* Disable scrolling */
-  height: 100%; /* Ensure the content fits the viewport */
-  touch-action: none; /* Prevent touch gestures like panning */
+  overflow: auto; /* Enable scrolling */
+  height: auto; /* Allow content to define height */
+  touch-action: auto; /* Enable touch gestures like panning */
 }
