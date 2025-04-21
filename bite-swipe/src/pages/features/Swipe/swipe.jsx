@@ -28,6 +28,7 @@ export default function Swipe() {
   const [showDetails, setShowDetails] = useState(false);
   const [selectedArea, setSelectedArea] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("");
+  const [myIngredientsActive, setMyIngredientsActive] = useState(false);
   const [showMatch, setShowMatch] = useState(false);
   const [matchedRecipe, setMatchedRecipe] = useState(null);
   const [localDislikedRecipes, setLocalDislikedRecipes] = useState([]);
@@ -39,12 +40,21 @@ export default function Swipe() {
 
   const handleMyIngredientsClick = async () => {
     if (!currentUser) return;
+
+    // Toggle the active state
+    const newActiveState = !myIngredientsActive;
+    setMyIngredientsActive(newActiveState);
+
     setIsLoading(true);
     try {
-      const rankedRecipes = await getRecipesRankedByPantry(currentUser.uid);
-      setRecipes(rankedRecipes);
-      setSelectedArea("");
-      setSelectedCategory("");
+      if (newActiveState) {
+        // Activate My Ingredients filter
+        const rankedRecipes = await getRecipesRankedByPantry(currentUser.uid);
+        setRecipes(rankedRecipes);
+      } else {
+        // Deactivate My Ingredients filter - fetch regular recipes
+        await fetchFilteredRecipes();
+      }
     } catch (err) {
       console.error("Failed to fetch recipes by pantry:", err);
     } finally {
@@ -95,8 +105,16 @@ export default function Swipe() {
 
   // Fetch recipes when filters change
   useEffect(() => {
-    fetchFilteredRecipes();
-  }, [selectedArea, selectedCategory, fetchFilteredRecipes]);
+    // Only fetch with area/category filters if My Ingredients is not active
+    if (!myIngredientsActive) {
+      fetchFilteredRecipes();
+    }
+  }, [
+    selectedArea,
+    selectedCategory,
+    fetchFilteredRecipes,
+    myIngredientsActive,
+  ]);
 
   const handlers = useSwipeable({
     onSwipeStart: () => {},
@@ -162,7 +180,11 @@ export default function Swipe() {
 
       // Only fetch more recipes if we're running low
       if (recipes.length <= 2) {
-        fetchFilteredRecipes();
+        if (myIngredientsActive) {
+          handleMyIngredientsClick();
+        } else {
+          fetchFilteredRecipes();
+        }
       }
     }, 500);
   };
@@ -186,7 +208,11 @@ export default function Swipe() {
 
       // Only fetch more recipes if we're running low
       if (recipes.length <= 2) {
-        fetchFilteredRecipes();
+        if (myIngredientsActive) {
+          handleMyIngredientsClick();
+        } else {
+          fetchFilteredRecipes();
+        }
       }
     }, 500);
   };
@@ -248,6 +274,11 @@ export default function Swipe() {
     // Turn off the filter message when actively selecting filters
     setShowFilterMessage(false);
 
+    // If My Ingredients is active, turn it off when selecting area filter
+    if (myIngredientsActive) {
+      setMyIngredientsActive(false);
+    }
+
     if (selectedArea === area) {
       // If clicking the same area, deselect it
       setSelectedArea("");
@@ -262,6 +293,11 @@ export default function Swipe() {
     // Turn off the filter message when actively selecting filters
     setShowFilterMessage(false);
 
+    // If My Ingredients is active, turn it off when selecting category filter
+    if (myIngredientsActive) {
+      setMyIngredientsActive(false);
+    }
+
     if (selectedCategory === category) {
       // If clicking the same category, deselect it
       setSelectedCategory("");
@@ -275,8 +311,11 @@ export default function Swipe() {
   const handleResetFilters = () => {
     setSelectedArea("");
     setSelectedCategory("");
+    setMyIngredientsActive(false);
     // Hide the message when resetting filters
     setShowFilterMessage(false);
+    // Fetch random recipes when resetting filters
+    fetchFilteredRecipes();
   };
 
   const handleToggleAreaFilters = () => {
@@ -286,7 +325,12 @@ export default function Swipe() {
     }
 
     // Only show the message when opening filters and no filters are selected
-    if (!showAreaFilters && !selectedArea && !selectedCategory) {
+    if (
+      !showAreaFilters &&
+      !selectedArea &&
+      !selectedCategory &&
+      !myIngredientsActive
+    ) {
       setShowFilterMessage(true);
     } else {
       setShowFilterMessage(false);
@@ -300,7 +344,12 @@ export default function Swipe() {
     }
 
     // Only show the message when opening filters and no filters are selected
-    if (!showCategoryFilters && !selectedArea && !selectedCategory) {
+    if (
+      !showCategoryFilters &&
+      !selectedArea &&
+      !selectedCategory &&
+      !myIngredientsActive
+    ) {
       setShowFilterMessage(true);
     } else {
       setShowFilterMessage(false);
@@ -347,7 +396,7 @@ export default function Swipe() {
   return (
     <div className="swipe-container">
       <div className="filter-summary">
-        {selectedArea || selectedCategory ? (
+        {selectedArea || selectedCategory || myIngredientsActive ? (
           <div className="active-filters">
             {selectedArea && (
               <div className="filter-chip">
@@ -381,6 +430,23 @@ export default function Swipe() {
               </div>
             )}
 
+            {myIngredientsActive && (
+              <div className="filter-chip">
+                <span>My Ingredients</span>
+                <button
+                  className="remove-filter"
+                  onClick={() => {
+                    setMyIngredientsActive(false);
+                    fetchFilteredRecipes();
+                    setShowFilterMessage(false);
+                  }}
+                  aria-label="Remove My Ingredients filter"
+                >
+                  ×
+                </button>
+              </div>
+            )}
+
             <button
               className="reset-filters"
               onClick={handleResetFilters}
@@ -392,7 +458,10 @@ export default function Swipe() {
         ) : (
           showFilterMessage && (
             <div className="no-filters">
-              <p>No filters applied. Select cuisine or food category below.</p>
+              <p>
+                No filters applied. Select cuisine, food category, or use My
+                Ingredients.
+              </p>
             </div>
           )
         )}
@@ -419,7 +488,7 @@ export default function Swipe() {
           <span className="toggle-icon">{showCategoryFilters ? "▲" : "▼"}</span>
         </button>
         <button
-          className="filter-toggle"
+          className={`filter-toggle ${myIngredientsActive ? "active" : ""}`}
           onClick={handleMyIngredientsClick}
           disabled={isLoadingState}
         >
