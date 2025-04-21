@@ -13,14 +13,14 @@ export default function Swipe() {
     error,
     areas,
     categories,
-    fetchRandomRecipes,
     likeRecipe,
     dislikeRecipe,
     removeRecipeFromStack,
     isRecipeLiked,
-    isRecipeDisliked,
     superBiteRecipe,
-    IsRecipeSuperBite
+    //isRecipeDisliked,
+    //fetchRandomRecipes,
+    //IsRecipeSuperBite  - all unused variables
   } = useRecipes();
 
   const [showDetails, setShowDetails] = useState(false);

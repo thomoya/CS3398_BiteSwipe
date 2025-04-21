@@ -32,7 +32,7 @@ export default function Likes() {
       return;
     }
       
-    const currentCollection = activeTab === "likes" ? likedRecipes : superBiteRecipes;
+   // const currentCollection = activeTab === "likes" ? likedRecipes : superBiteRecipes;
     const lowercasedSearch = searchTerm.toLowerCase();
     const filtered = likedRecipes.filter(recipe => 
       recipe.strMeal.toLowerCase().includes(lowercasedSearch) ||
