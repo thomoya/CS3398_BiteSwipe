@@ -1,17 +1,14 @@
-// Updated scan.jsx with normalization and validation
 import React, { useState } from "react";
 import { db } from "../../../utils/firebase";
 import { useAuth } from "../../../context/AuthContext";
 import { collection, addDoc } from "firebase/firestore";
-import { mealDbIngredients } from "../../../utils/mealDBIngredients";
+import { normalizeIngredients } from "./normalizeIngredients";
 import "./scan.css";
 
 export default function Scan() {
   const [imageFile, setImageFile] = useState(null);
   const [fileName, setFileName] = useState("");
   const [openAIResponse, setOpenAIResponse] = useState("");
-  const [validIngredients, setValidIngredients] = useState([]);
-
   const { currentUser } = useAuth();
 
   const handleFileChange = (e) => {
@@ -31,18 +28,19 @@ export default function Scan() {
     });
   };
 
-  const filterToValidIngredients = (items, known) => {
-    return items.filter((item) => known.includes(item.toLowerCase()));
-  };
-
   const sendToPantry = async () => {
-    if (!currentUser || validIngredients.length === 0) return;
+    if (!currentUser || !openAIResponse) return;
+
+    const ingredients = openAIResponse
+      .split(",")
+      .map((item) => item.trim())
+      .filter(Boolean);
 
     const itemsRef = collection(db, "pantry", currentUser.uid, "items");
 
     try {
       await Promise.all(
-        validIngredients.map((name) =>
+        ingredients.map((name) =>
           addDoc(itemsRef, {
             name,
             createdAt: new Date(),
@@ -81,11 +79,20 @@ export default function Scan() {
                 content: [
                   {
                     type: "text",
-                    text: `Extract only the food ingredients or grocery items from this receipt.\nExclude prices, quantities, and non-food items. Do not include any introductions or explanations.\nOutput a single line of ingredient names, separated by commas only.`,
+                    text: `Extract only the food ingredients or grocery items from this receipt.
+
+Exclude prices, quantities, and non-food items. Do not include any introductions or explanations.
+
+Output a single line of ingredient names, separated by commas only.
+
+Example output:
+Eggs, Whole Milk, Chicken Breast, Spinach, Garlic`,
                   },
                   {
                     type: "image_url",
-                    image_url: { url: base64Image },
+                    image_url: {
+                      url: base64Image,
+                    },
                   },
                 ],
               },
@@ -104,15 +111,8 @@ export default function Scan() {
       }
 
       const reply = data.choices?.[0]?.message?.content;
-      const normalized = reply
-        .split(",")
-        .map((item) => item.trim().toLowerCase())
-        .filter(Boolean);
-
-      const valid = filterToValidIngredients(normalized, mealDbIngredients);
-
-      setValidIngredients(valid);
-      setOpenAIResponse(valid.join(", "));
+      const cleaned = await normalizeIngredients(reply);
+      setOpenAIResponse(cleaned.join(", "));
     } catch (error) {
       console.error("Error sending image to OpenAI:", error);
       setOpenAIResponse("An unexpected error occurred.");
