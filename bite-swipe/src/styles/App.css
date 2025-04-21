@@ -36,3 +36,15 @@
     transform: rotate(360deg);
   }
 }
+
+.theme-wrapper {
+  background-color: #82896E;
+  color: #000000;
+  min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.theme-wrapper.dark {
+  background-color: #303328;
+  color: #ffffff;
+}
