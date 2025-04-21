@@ -192,7 +192,6 @@ const MatchAnimation = ({ recipe, onClose, onViewRecipe, onSuperBite }) => {
           
           {/* User Bubble */}
           <div className="user-bubble" ref={userBubbleRef}>
-            <div className="speech-bubble">Yum!</div>
             <img 
               src={userPhotoURL} 
               alt="You"

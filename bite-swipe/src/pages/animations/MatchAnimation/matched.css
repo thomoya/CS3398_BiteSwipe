@@ -99,36 +99,6 @@
   box-shadow: 0 0 20px rgba(48, 128, 255, 0.5); /* Blue tint for user */
 }
 
-/* Speech bubble */
-.speech-bubble {
-  position: absolute;
-  top: -40px;
-  left: 50%;
-  transform: translateX(-50%) scale(0);
-  background-color: white;
-  color: #333;
-  padding: 8px 12px;
-  border-radius: 12px;
-  font-size: 0.9rem;
-  font-weight: bold;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-  opacity: 0;
-  animation: popIn 0.5s forwards;
-  animation-delay: 0.8s;
-  z-index: 3;
-}
-
-.speech-bubble:after {
-  content: '';
-  position: absolute;
-  bottom: -8px;
-  left: 50%;
-  transform: translateX(-50%);
-  border-width: 10px 8px 0;
-  border-style: solid;
-  border-color: white transparent;
-}
-
 /* Hearts containers for both images */
 .match-hearts, 
 .user-hearts {
