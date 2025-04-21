@@ -1,19 +1,21 @@
-import React, { useState, useEffect } from "react";
-import { auth, db } from "../../../utils/firebase";
+import React, { useState } from "react";
+import { db } from "../../../utils/firebase";
 import { useAuth } from "../../../context/AuthContext";
-import { useNavigate } from "react-router-dom";
 import { collection, addDoc } from "firebase/firestore";
-import "./scan.css"; // Import the CSS fileis present
+import { normalizeIngredients } from "./normalizeIngredients";
+import "./scan.css";
 
 export default function Scan() {
   const [imageFile, setImageFile] = useState(null);
-  const [fileName, setFileName] = useState(""); // State to store the file name
+  const [fileName, setFileName] = useState("");
+  const [openAIResponse, setOpenAIResponse] = useState("");
+  const { currentUser } = useAuth();
 
   const handleFileChange = (e) => {
     const file = e.target.files[0];
     if (file) {
       setImageFile(file);
-      setFileName(file.name); // Set the file name
+      setFileName(file.name);
     }
   };
 
@@ -25,10 +27,6 @@ export default function Scan() {
       reader.onerror = (error) => reject(error);
     });
   };
-
-  const [openAIResponse, setOpenAIResponse] = useState("");
-
-  const { currentUser } = useAuth();
 
   const sendToPantry = async () => {
     if (!currentUser || !openAIResponse) return;
@@ -82,13 +80,13 @@ export default function Scan() {
                   {
                     type: "text",
                     text: `Extract only the food ingredients or grocery items from this receipt.
-  
-  Exclude prices, quantities, and non-food items. Do not include any introductions or explanations.
-  
-  Output a single line of ingredient names, separated by commas only.
-  
-  Example output:
-  Eggs, Whole Milk, Chicken Breast, Spinach, Garlic`,
+
+Exclude prices, quantities, and non-food items. Do not include any introductions or explanations.
+
+Output a single line of ingredient names, separated by commas only.
+
+Example output:
+Eggs, Whole Milk, Chicken Breast, Spinach, Garlic`,
                   },
                   {
                     type: "image_url",
@@ -113,8 +111,8 @@ export default function Scan() {
       }
 
       const reply = data.choices?.[0]?.message?.content;
-      console.log("Reply from OpenAI:", reply);
-      setOpenAIResponse(reply);
+      const cleaned = await normalizeIngredients(reply);
+      setOpenAIResponse(cleaned.join(", "));
     } catch (error) {
       console.error("Error sending image to OpenAI:", error);
       setOpenAIResponse("An unexpected error occurred.");
@@ -146,7 +144,7 @@ export default function Scan() {
           </label>
           <p className="upload-text">Drag and drop a file or click to upload</p>
         </div>
-        {fileName && <p className="file-name">Uploaded: {fileName}</p>} {/* Display file name */}
+        {fileName && <p className="file-name">Uploaded: {fileName}</p>}
         <button onClick={handleClick} className="upload-button">
           Process Receipt
         </button>
