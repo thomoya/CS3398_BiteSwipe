@@ -3,14 +3,26 @@ import { db } from "../firebase";
 
 const API_BASE = "https://www.themealdb.com/api/json/v1/1";
 
+// Helper to normalize ingredient names
+function normalizeIngredient(ingredient) {
+  const lower = ingredient.toLowerCase();
+
+  if (lower.includes("chicken")) return "chicken";
+  if (lower.includes("beef")) return "beef";
+  if (lower.includes("tofu")) return "tofu";
+  if (lower.includes("pork")) return "pork";
+
+  return lower;
+}
+
 export async function getRecipesRankedByPantry(userId) {
   if (!userId) throw new Error("User ID is required");
 
-  // Step 1: Fetch pantry items from Firestore
+  // Step 1: Fetch pantry items from Firestore and normalize
   const pantryRef = collection(db, "pantry", userId, "items");
   const snapshot = await getDocs(pantryRef);
   const pantryIngredients = snapshot.docs.map((doc) =>
-    doc.data().name.toLowerCase()
+    normalizeIngredient(doc.data().name)
   );
 
   const recipeMap = new Map();
@@ -53,7 +65,7 @@ export async function getRecipesRankedByPantry(userId) {
   );
 
   // Step 4: Fetch full recipe details for top N
-  const topRecipes = rankedRecipes.slice(0, 15); // or 10, up to you
+  const topRecipes = rankedRecipes.slice(0, 15);
   const fullDetails = await Promise.all(
     topRecipes.map(async (r) => {
       try {
@@ -66,5 +78,5 @@ export async function getRecipesRankedByPantry(userId) {
     })
   );
 
-  return fullDetails.filter(Boolean); // filter out nulls
+  return fullDetails.filter(Boolean);
 }
