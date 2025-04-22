@@ -131,7 +131,7 @@
     border-radius: 0.5rem;
     cursor: pointer;
     font-size: 0.875rem;
-    background-color: #7B4B36;
+    background-color: #5A3A2E;
     color: white;
     transition: background-color 0.2s;
 }
@@ -142,7 +142,7 @@
 /* Tablet and Desktop styles */
 @media screen and (min-width: 640px) {
     .pantry-page {
-        padding: 2rem;
+        padding: 1cm;
     }
     .pantry-title {
         font-size: 72px; /* Ensure this font size is applied */
@@ -174,7 +174,7 @@
 /* Mobile styles */
 @media screen and (max-width: 639px) {
     .pantry-title {
-        font-size: 2rem; /* Adjust font size for mobile */
+        font-size: 2rem;
     }
     .add-item-section {
         padding: 0.75rem;
@@ -224,34 +224,35 @@
   .modal-content {
     background-color: white;
     padding: 2rem;
-    border: 10px solid #7B4B36; 
+    border: 2px solid #7B4B36; 
     border-radius: 8px;
     width: 90%;                
-    max-width: 400px;          
+    max-width:300px;          
     max-height: 80%;
     overflow-y: auto;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
     animation: fadeIn 0.3s ease-in-out;
+    text-align: center;
   }
   
   .modal-content h2 {
+    text-align: center;
     margin-top: 0;
     font-size: 1.5rem;
     color: #7B4B36;
-    text-align: center;
-    display: inline-block;
-    border-bottom: 5px solid #7B4B36; 
-    padding-bottom: 4px;
+    padding-bottom: 7px;
+    margin-bottom: 20px;
   }
   
   .modal-content ul {
-    padding: 2;
+    padding: 0;
     list-style: none;
   }
   
   .modal-content li {
     margin-bottom: 0.75rem;
     font-size: 0.95rem;
+    color: black;
     line-height: 1.5;
   }
   
