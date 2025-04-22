@@ -1,5 +1,8 @@
 import { BrowserRouter as Router, Route, Routes, useLocation, Navigate } from "react-router-dom";
 import { useEffect, useState } from "react";
+import LoadingScreen from "./pages/animations/LoadingAnimations/LoadingScreen.jsx";
+import './styles/App.css';
+import ThemeToggle from "./pages/DarkMode/ThemeToggle.jsx";
 import SplashScreen from "./pages/animations/SplashScreen/SplashScreen.jsx"; 
 import Navbar from "./pages/layout/Navbar/Navbar.jsx";
 import Swipe from "./pages/features/Swipe/swipe.jsx";
@@ -12,12 +15,13 @@ import SignUp from "./pages/auth/SignUp/signup.jsx";
 import { RecipeProvider } from "./context/RecipeContext.jsx";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 
+
 function ProtectedRoute({ children }) {
   const { currentUser, loading } = useAuth();
   const location = useLocation();
 
   if (loading) {
-    return <div>Loading...</div>;
+    return <LoadingScreen />;
   }
 
   if (!currentUser) {
@@ -27,17 +31,17 @@ function ProtectedRoute({ children }) {
   return children;
 }
 
-function Main() {
+function Main({ darkMode, toggleDarkMode }) {
   const location = useLocation();
   const hideNavbar = location.pathname === "/login" || location.pathname === "/signup";
 
   useEffect(() => {
-    // This will trigger a re-render when the location changes
   }, [location]);
 
   return (
     <>
       {!hideNavbar && <Navbar />}
+      {!hideNavbar && <ThemeToggle toggle={toggleDarkMode} isDark={darkMode} />}
       <Routes>
         <Route path="/" element={<Navigate to="/login" />} />
         <Route path="/swipe" element={<ProtectedRoute><Swipe /></ProtectedRoute>} />
@@ -53,29 +57,48 @@ function Main() {
 }
 
 function App() {
-  const [showSplash, setShowSplash] = useState(true); // State to manage splash screen visibility
+  const [showSplash, setShowSplash] = useState(true);
+  const [darkMode, setDarkMode] = useState(() => {
+    return localStorage.getItem('theme') === 'dark';
+  });
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setShowSplash(false); // Hide splash screen after 3 seconds
-    }, 5000); // Change this duration if needed
-
-    return () => clearTimeout(timer); // Clean up timer on unmount
+    const timer = setTimeout(() => setShowSplash(false), 5000);
+    return () => clearTimeout(timer);
   }, []);
 
+  useEffect(() => {
+    localStorage.setItem('theme', darkMode ? 'dark' : 'light');
+  }, [darkMode]);
+
   return (
-    <Router>
-      {showSplash ? (
-        <SplashScreen />
-      ) : (
-        <AuthProvider>
-         <RecipeProvider>
-            <Main />
-          </RecipeProvider>
-        </AuthProvider>
-      )}
-    </Router>
+    <div className={`theme-wrapper ${darkMode ? 'dark' : ''}`}>
+      <Router>
+        {showSplash ? (
+          <SplashScreen />
+        ) : (
+          <AuthProvider>
+            <RecipeProvider>
+              <Main darkMode={darkMode} toggleDarkMode={() => setDarkMode(prev => !prev)} />
+            </RecipeProvider>
+          </AuthProvider>
+        )}
+      </Router>
+    </div>
   );
 }
 
+function AppWithLoading() {
+  const { loading } = useAuth();
+
+  if (loading) {
+    return <LoadingScreen />;
+  }
+
+  return (
+    <RecipeProvider>
+      <Main />
+    </RecipeProvider>
+  );
+}
 export default App;

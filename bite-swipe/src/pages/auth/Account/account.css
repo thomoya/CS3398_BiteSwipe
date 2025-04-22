@@ -3,7 +3,7 @@ body {
     margin: 0;
     padding: 0;
     font-family: Arial, sans-serif;
-    background-color: #82896e;
+    
 }
 
 /* Container */
@@ -11,16 +11,9 @@ body {
     max-width: 600px;
     margin: 40px auto;
     padding: 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
     background-image: url('https://images.squarespace-cdn.com/content/v1/51e5a75be4b0d5c26ed1d294/1572554154599-JBIM2K8BL478M3U4YFR1/FOOD.jpg');
     background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    min-height: 100vh;
-    border-radius: 16px;
-    overflow: hidden;
+    background-position: center;    
 }
 
 /* Profile Section */
@@ -432,7 +425,6 @@ body {
 .danger-zone {
     margin-top: 20px;
     padding-top: 20px;
-    border-top: 1px solid #ddd;
     text-align: center;
 }
 
