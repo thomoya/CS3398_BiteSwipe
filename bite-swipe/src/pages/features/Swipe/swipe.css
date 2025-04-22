@@ -33,24 +33,30 @@
 
 .active-filters {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  justify-content: center;
-  align-items: center;
-  padding: 0.5rem;
+  flex-wrap: wrap; /* Allow filters to wrap to the next line */
+  gap: 0.5rem; /* Reduce spacing between filter chips */
+  padding: 0.5rem 1rem; /* Reduce padding */
+  font-size: 0.9rem; /* Decrease font size */
+  background-color: #f9f9f9; /* Optional: Add a subtle background for clarity */
+  border-radius: 0.5rem; /* Optional: Add rounded corners */
 }
 
 .filter-chip {
   display: flex;
   align-items: center;
-  background-color: white;
+  padding: 0.25rem 0.5rem; /* Reduce padding inside each chip */
+  background-color: #e0e0e0; /* Optional: Add a background to chips */
   border-radius: 1rem;
-  padding: 0.5rem 0.9rem;
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: #333;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
-  border: 1px solid rgba(0, 0, 0, 0.1);
+  font-size: 0.85rem; /* Decrease font size for chips */
+}
+
+.filter-chip button {
+  margin-left: 0.5rem; /* Add spacing between text and the remove button */
+  font-size: 0.8rem; /* Reduce button size */
+  background: none;
+  border: none;
+  color: #ff3b30; 
+  cursor: pointer;
 }
 
 .remove-filter {
@@ -69,11 +75,13 @@
 }
 
 .reset-filters {
+  margin-top: 0.5rem; /* Add spacing above the reset button */
+  padding: 0.5rem 1rem; /* Reduce padding */
+  font-size: 0.9rem; /* Decrease font size */
   background-color: #ff3b30;
   color: white;
   border: none;
   border-radius: 1rem;
-  padding: 0.5rem 0.9rem;
   font-size: 0.95rem;
   font-weight: 500;
   cursor: pointer;
@@ -96,15 +104,19 @@
 }
 
 .filter-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* Ensure text and icon are spaced apart */
+  padding: 0.75rem 1.5rem; /* Add padding for better spacing */
+  width: 100%; /* Ensure the button spans the full width */
+  text-align: left; /* Align text to the left */
   flex: 1;
   background-color: white;
   border: none;
   border-radius: 1rem;
-  padding: 0.75rem 1rem;
   font-size: 1rem;
   font-weight: 500;
   cursor: pointer;
-  text-align: left;
   position: relative;
   transition: all 0.2s ease;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
@@ -122,11 +134,12 @@
 }
 
 .toggle-icon {
+  margin-left: auto; /* Push the icon to the far right */
+  font-size: 1rem; /* Adjust icon size if necessary */
   position: absolute;
   right: 1rem;
   top: 50%;
   transform: translateY(-50%);
-  font-size: 0.8rem;
 }
 
 .filter-dropdown {
@@ -452,29 +465,32 @@
 
 /* Action Buttons */
 .action-buttons {
-  position: absolute;
-  bottom: 75px; /* Lowered the buttons */
+  position: absolute; /* Ensure the buttons are positioned relative to the container */
+  bottom: 75px; /* Adjust the position as needed */
   left: 0;
   right: 0;
   display: flex;
   justify-content: center;
   gap: 10px;
-  margin-top: 20px;
+  z-index: 1000; /* Set a high z-index to place the buttons above the swipe cards */
 }
 
 .like-button,
-.dislike-button {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  border: 1.5px solid currentColor;
+.dislike-button,
+.go-back-button {
+  z-index: 1001; /* Ensure the buttons are above the swipe cards */
   background-color: white;
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s ease;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Add shadow to buttons */
+  height: 50px;
+  width: 50px;
+  transition: transform 0.2s;
+  margin: 0 20px; /* Add spacing between buttons */
 }
 
 .like-button {
