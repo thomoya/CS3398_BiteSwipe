@@ -339,7 +339,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #333;
+  color: #ff3b30;
   cursor: pointer;
   transition: all 0.2s ease;
   z-index: 10;
@@ -347,7 +347,7 @@
 }
 
 .modal-close-button:hover {
-  background-color: #f0f0f0;
+  background-color: #ff3b30;
   transform: scale(1.1);
 }
 
