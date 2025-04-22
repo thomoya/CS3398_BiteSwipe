@@ -1,5 +1,5 @@
-import { mealDbIngredients } from "../../../utils/mealDBIngredients";
-import { normalizeWithLLM } from "../../../utils/normalizeWithLLM";
+import { mealDbIngredients } from "../../../utils/Scan/mealDBIngredients";
+import { normalizeWithLLM } from "../../../utils/Scan/normalizeWithLLM";
 
 // This function is called from scan.jsx
 export async function normalizeIngredients(rawString) {
