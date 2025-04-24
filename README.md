@@ -215,6 +215,121 @@ Sprint 2 Visuals
 ![Pantry Page](images/Sprint2/pantry.png)
 
 
+### Sprint 3 Contributions
+
+**Alyana** :"Added additional like feature called 'SuperBite' with collection tabs for specific recipes, as well as modified the matched animation to include a user's bubble"
+
+- `Jira Task: Alyana -  'Super Like" for Most Desired Recipe` 
+    - [Scrum-95](https://cs3308-cardassians-spring.atlassian.net/browse/SCRUM-95), 
+    [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/cardassians/src/SCRUM-95-super-like-for-most-desired-rec/) 
+- `Jira Task: Alyana - Connect Super "Bite" Feature to the Firebase Database` 
+    - [Scrum-121](https://cs3308-cardassians-spring.atlassian.net/browse/SCRUM-121), 
+    [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/cardassians/src/SCRUM-121-connect-super-bite-feature/) 
+- `Jira Task: Alyana - Profile picture with matched recipe` 
+    - [Scrum-102](https://cs3308-cardassians-spring.atlassian.net/browse/SCRUM-102), 
+    [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/cardassians/src/SCRUM-102-profile-picture-with-matched/)
+- `Jira Task: Alyana -  Unit Testing Like Component` 
+    - [Scrum-124](https://cs3308-cardassians-spring.atlassian.net/jira/software/projects/SCRUM/list?selectedIssue=SCRUM-124), 
+    [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/cardassians/src/SCRUM-124-unit-testing-likes-component/)
+<br />
+
+**Bruce** : "Improved existing and created UI componentsfor multiple pages in the app."
+
+- `Jira Task: Bruce -  "Designed and implemented Scan Page UI components, created and improved CSS template files for both desktop and mobile viewing, and improved consistency and cohesion of the UI across the entire web app. ”` 
+    - [Scrum-96](https://cs3308-cardassians-spring.atlassian.net/jira/software/projects/SCRUM/boards/1/timeline?selectedIssue=SCRUM-96), 
+    [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/cardassians/branch/SCRUM-96-design-implement-receipt-scan-p) 
+- `Jira Task: Bruce - Style the File Upload Section for Better UX` 
+    - [Scrum-98](https://cs3308-cardassians-spring.atlassian.net/jira/software/projects/SCRUM/boards/1/timeline?selectedIssue=SCRUM-98), 
+    [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/cardassians/branch/SCRUM-98-style-the-file-upload-section-f) 
+- `Jira Task: Bruce -  Enhance UI Consistency Across the App` 
+    - [Scrum-103](https://cs3308-cardassians-spring.atlassian.net/jira/software/projects/SCRUM/boards/1/timeline?selectedIssue=SCRUM-103), 
+    [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/cardassians/branch/SCRUM-103-enhance-ui-consistency-across-) 
+- `Jira Task: Bruce -  Refactor & Clean Up UI Components` 
+    - [Scrum-104](https://cs3308-cardassians-spring.atlassian.net/jira/software/projects/SCRUM/boards/1/timeline?selectedIssue=SCRUM-104), 
+    [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/cardassians/branch/SCRUM-104-refactor-clean-up-ui-component) 
+- `Jira Task: Bruce -  Test and Adjust UI for Different Screen Sizes` 
+    - [Scrum-105](https://cs3308-cardassians-spring.atlassian.net/jira/software/projects/SCRUM/boards/1/timeline?selectedIssue=SCRUM-105), 
+    [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/cardassians/branch/SCRUM-105-test-and-adjust-ui-for-differe) 
+<br />
+
+**Rudy** : "..."
+
+- `Jira Task: Rudy -  Create Firestore Database` 
+    - [Scrum-66](...), 
+    [Bitbucket](...) 
+- `Jira Task: Rudy - Add popup window to likes ` 
+    - [Scrum-67](...), 
+    [Bitbucket](...) 
+- `Jira Task: Rudy - Connect Database to frontend` 
+    - [Scrum-68](...), 
+    [Bitbucket](...)
+- `Jira Task: Rudy - Implement CRUD Operations` 
+    - [Scrum-75](...), 
+    [Bitbucket](...) 
+<br />
+
+
+**Jennifer** :" Implemented the nutrition API and made minor additions to overall UI on app"
+
+- `Jira Task: Jennifer -  Implement Nutrition Facts API` 
+    - [Scrum-114](https://cs3308-cardassians-spring.atlassian.net/browse/SCRUM-114), 
+    [Bitbucket](https://bitbucket.org/%7B7b060236-ab6d-43fb-9014-c94cb783d0b8%7D/%7B58f61741-515e-4382-bbf3-17af224ae199%7D/pull-requests/44/commits) 
+- `Jira Task: Jennifer -  Implement UI changes to Nutrition Facts` 
+    - [Scrum-115](https://cs3308-cardassians-spring.atlassian.net/browse/SCRUM-115), 
+    [Bitbucket](https://bitbucket.org/%7B7b060236-ab6d-43fb-9014-c94cb783d0b8%7D/%7B58f61741-515e-4382-bbf3-17af224ae199%7D/pull-requests/51/commits) 
+- `Jira Task: Jennifer - Implement Loading Page Animations` 
+    - [Scrum-117](https://cs3308-cardassians-spring.atlassian.net/browse/SCRUM-117?atlOrigin=eyJpIjoiZGNjNzNkZTVjYjAwNGFhMTg4NjRlYmYxY2I1N2E4NjEiLCJwIjoiaiJ9), 
+    [Bitbucket](https://bitbucket.org/%7B7b060236-ab6d-43fb-9014-c94cb783d0b8%7D/%7B58f61741-515e-4382-bbf3-17af224ae199%7D/pull-requests/55/commits)
+ - `Jira Task: Jennifer -  Implement Dark Mode Across App` 
+    - [Scrum-118](https://cs3308-cardassians-spring.atlassian.net/browse/SCRUM-118), 
+    [Bitbucket](https://bitbucket.org/%7B7b060236-ab6d-43fb-9014-c94cb783d0b8%7D/%7B58f61741-515e-4382-bbf3-17af224ae199%7D/pull-requests/62/commits) 
+- `Jira Task: Jennifer -  Nutrition API Unit Testing` 
+    - [Scrum-119](https://cs3308-cardassians-spring.atlassian.net/browse/SCRUM-119), 
+    [Bitbucket](https://bitbucket.org/%7B7b060236-ab6d-43fb-9014-c94cb783d0b8%7D/%7B58f61741-515e-4382-bbf3-17af224ae199%7D/pull-requests/45/commits) 
+ - `Jira Task: Jennifer -  Nutrition Unit Test Plan` 
+    - [Scrum-127](https://cs3308-cardassians-spring.atlassian.net/browse/SCRUM-127), 
+    [Bitbucket](https://bitbucket.org/%7B7b060236-ab6d-43fb-9014-c94cb783d0b8%7D/%7B58f61741-515e-4382-bbf3-17af224ae199%7D/pull-requests/46/commits) 
+<br />
+
+**Aidan** : "Updated scan page to normalize ingredients and only take food items, added an algorithm to recommend users recipes based on the food that they already have in their pantry. Added pantry unit tests"
+
+- `Jira Task: Aidan - Make algorithm to show recipes by number of matched ingredients` 
+    - [Scrum-106](https://cs3308-cardassians-spring.atlassian.net/jira/software/projects/SCRUM/boards/1?selectedIssue=SCRUM-106), 
+    [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/cardassians/commits/2079cf820614889626c415f5e46a727b29b3202a) 
+- `Jira Task: Research API usage for mealDB` 
+    - [Scrum-100](https://cs3308-cardassians-spring.atlassian.net/jira/software/projects/SCRUM/boards/1?selectedIssue=SCRUM-100), 
+    [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/cardassians/commits/4f171581eaa5d3b39dd55cbf2ba3f721e22ebcac) 
+- `Jira Task: Aidan - Update API call to include ingredients` 
+    - [Scrum-101](https://cs3308-cardassians-spring.atlassian.net/jira/software/projects/SCRUM/boards/1?selectedIssue=SCRUM-101), 
+    [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/cardassians/commits/9b2c97e009c52a27b8f28b66ae87bb71b523524a) 
+- `Jira Task: Aidan - Pantry Unit Testing` 
+    - [Scrum-126](https://cs3308-cardassians-spring.atlassian.net/jira/software/projects/SCRUM/boards/1?selectedIssue=SCRUM-126), 
+    [Bitbucket](https://bitbucket.org/cs3398-cardassians-s25/cardassians/commits/5da21cd11b379cd68458a06bce952d0ff1b6d4ec) 
+<br />
+
+
+### Sprint 3 Next Steps ###
+- Next steps could be to Unit test the Loading page to make sure its functioning appropriately and to add input error handling for the pantry page.
+- Next steps could be to condense CSS templates into a master template file that acts across the entire app, instead of individual CSS templates for each page. This would make working on the UI easier and more intuitive for future modifications and additions.
+
+
+### Reports
+![Burnup Chart for Sprint 1](images/Burnup_Chart.png)
+![Burnup Chart for Sprint 2](images/sprint2chart.png)
+![Burnup Chart for Sprint 2](images/Sprint3Burnup.png)
+
+## Visuals
+> will change later on
+<!-- If you have screenshots you'd like to share, include them here. -->
+
+Sprint 3 Visuals
+![Food Tinder Loading](images/Sprint2/loading.png)
+![Swipe Page](images/Sprint2/swipe.png)
+![Matched Screen](images/Sprint2/matched.png)
+![Liked Page](images/Sprint2/liked.png)
+![Receipt Page](images/Sprint2/receipt.png)
+![Pantry Page](images/Sprint2/pantry.png)
+
 
 ## Usage
 How does one go about using it?
