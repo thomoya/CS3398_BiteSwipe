@@ -328,6 +328,8 @@ Sprint 3 Visuals
 ![Matched Screen](images/Sprint3/Matched.png)
 ![Liked Page](images/Sprint2/liked.png)
 ![Liked Page](images/Sprint3/SuperBites.png)
+![Liked Page](images/Sprint3/Receipt.png)
+![Liked Page](images/Sprint3/Nutrition.png)
 ![Receipt Page](images/Sprint2/receipt.png)
 ![Pantry Page](images/Sprint2/pantry.png)
 
