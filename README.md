@@ -325,8 +325,9 @@ Sprint 2 Visuals
 Sprint 3 Visuals
 ![Food Tinder Loading](images/Sprint2/loading.png)
 ![Swipe Page](images/Sprint2/swipe.png)
-![Matched Screen](images/Sprint2/matched.png)
+![Matched Screen](images/Sprint3/Matched.png)
 ![Liked Page](images/Sprint2/liked.png)
+![Liked Page](images/Sprint3/SuperBites.png)
 ![Receipt Page](images/Sprint2/receipt.png)
 ![Pantry Page](images/Sprint2/pantry.png)
 
@@ -339,7 +340,7 @@ How does one go about using it?
 
 
 ## Project Status
-Project is: _in progress_ .
+Project is: complete.
 
 
 ## Room for Improvement
